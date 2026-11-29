@@ -733,7 +733,7 @@
   box-shadow: 0 3px 8px #14271f38;
 }
 .world-party-options button {
-  min-width: 44px; min-height: 44px; padding: 0 .55em;
+  min-width: 46px; min-height: 46px; padding: 0 .55em;
   border: 0; border-radius: 6px; background: transparent; color: #24392e;
   font: inherit; cursor: pointer; touch-action: manipulation;
 }
