@@ -172,16 +172,18 @@ async function visit(base, width, version) {
       const geometry = await frame.evaluate(el => {
         const props = [...el.querySelectorAll("button.world-object")];
         const flags = [...el.querySelectorAll("[data-place-experience]")];
-        const centerHits = controls => controls.every(button => {
-          const rect=button.getBoundingClientRect();
+        const hitAtCenter = (button, surface=button) => {
+          const rect=surface.getBoundingClientRect();
           return button.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
-        });
+        };
         const overlap = (x,y) => x.left<y.right && y.left<x.right && x.top<y.bottom && y.top<x.bottom;
         const rects=flags.map(el => el.getBoundingClientRect());
-        return {hitFlags:centerHits(flags),smallPropHits:centerHits(props.filter(p => ["kettle","led_lantern"].includes(p.dataset.inspect))),
+        return {hitFlags:flags.every(b=>hitAtCenter(b)),blockedProps:props
+          .filter(b=>!hitAtCenter(b)||!hitAtCenter(b,b.querySelector("img")))
+          .map(b=>b.dataset.chairPose||b.dataset.inspect),
           flagTargetSizes:rects.map(r=>[Math.round(r.width),Math.round(r.height)]),flagsOverlap:overlap(...rects)};
       });
-      assert(geometry.hitFlags && geometry.smallPropHits && !geometry.flagsOverlap, JSON.stringify(geometry));
+      assert(geometry.hitFlags && !geometry.blockedProps.length && !geometry.flagsOverlap, JSON.stringify(geometry));
       assert(geometry.flagTargetSizes.every(([w,h])=>w>=44 && h>=44));
       await marker("coffee").focus(); await page.keyboard.press("Space");
       assert.equal(await marker("coffee").getAttribute("aria-pressed"),"false");

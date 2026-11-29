@@ -82,11 +82,11 @@
 }
 [data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="original"] img,
 [data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="angled"] img{
-  filter:brightness(.74) sepia(.22);
+  filter:brightness(.61) sepia(.22);
 }
 [data-studio-time="night"] .world-frame[data-lantern-glow="true"] [data-inspect="tent"] img,
 [data-studio-time="night"] .world-frame[data-lantern-glow="true"] [data-mini-role="tent"] img{
-  filter:brightness(.65) saturate(.79);
+  filter:brightness(.53) saturate(.79);
 }
 [data-studio-time="night"] .world-object[data-deferred="true"] img{
   filter:brightness(.32) saturate(.45);
@@ -565,14 +565,14 @@
 }
 .world-frame[data-table-placed="true"] { --kettle-base: var(--tabletop); }
 [data-studio-time="evening"] .world-frame {
-  --shadow-projection: matrix(1, 0, -.76, .18, 0, 0);
-  --shadow-density: .38;
+  --shadow-projection: matrix(1, 0, -.67, .18, 0, 0);
+  --shadow-density: .36;
 }
 [data-studio-time="night"] .world-frame {
   --shadow-projection: matrix(1, 0, .28, .10, 0, 0);
   --shadow-density: .34;
 }
-.world-pack { left: 62%; top: 69%; width: 5.4%; }
+.world-pack { left: 44%; top: 71%; width: 4.7%; }
 .world-object { z-index: 2; }
 .world-object img { position: relative; transform-origin: 50% 97%; }
 .world-caption { z-index: 3; }
@@ -587,6 +587,7 @@
   border-radius: 0;
   /* Reuse the photograph in the same request mode as its visible layer. */
   background: var(--art) center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to top, #000 6%, #000b 58%, #0005);
   filter: brightness(0) blur(.12cqw);
   opacity: var(--shadow-density);
   transform-origin: 50% 100%;
@@ -636,7 +637,7 @@
 }
 .world-site[data-place-experience="bonfire"] {
   left: var(--fire-x);
-  bottom: calc(100% - var(--fire-base) + max(29px, var(--fire-height)));
+  bottom: calc(100% - var(--fire-base) + max(34px, var(--fire-height)) + 4px);
 }
 .world-site-label {
   display: inline-flex; align-items: center; gap: .4em;
@@ -682,7 +683,7 @@
 .world-site[data-place-stay] { left: var(--tent-x); bottom: calc(100% - var(--tent-top)); }
 @container (max-width: 450px) {
   .world-site[data-place-experience="coffee"] {
-    bottom: max(calc(100% - var(--kettle-base) + 29px), calc(100% - var(--fire-base) + max(29px, var(--fire-height)) + 46px));
+    bottom: max(calc(100% - var(--kettle-base) + 29px), calc(100% - var(--fire-base) + max(34px, var(--fire-height)) + 50px));
   }
 }
 @media(max-width:360px) {

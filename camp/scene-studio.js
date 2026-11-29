@@ -51,13 +51,13 @@ export function resolveCampStudio(answers={},step=0,previewTime=null){
 const props = {
   tent: ["テント", "泊まる場所", 26, 73, 30],
   table: ["テーブル", "食事と調理の台", 52, 84, 15],
-  fire_pit: ["焚き火台", "火を囲む場所", 71, 86, 9.6],
+  fire_pit: ["焚き火台", "火を囲む場所", 68.5, 86, 9.6],
   led_lantern: ["ランタン", "足元の明かり", 43, 88, 2.6],
   kettle: ["ケトル", "お湯を沸かす道具", 52, 85, 3],
   chair: ["チェア", "くつろぐ場所", 33, 86, 10.5]
 };
 // The nearer seats open toward the table; the two rear seats are smaller on the same plane.
-const seats = [[33,86,10.5,"mirrored-near"],[78,77,7.9,"original"],[16,80,8.6,"mirrored"],[88,88,10.8,"angled"]];
+const seats = [[33,86,10.5,"mirrored-near"],[82,75,7.9,"original"],[16,80,8.6,"mirrored"],[89,88,10.8,"angled"]];
 // The transparent WebPs are tightly cropped. Reserving their real aspect ratios
 // keeps both the photographic prop and its cast shadow anchored before decode.
 const dimensions = {tent:[435,282],chair:[270,321],table:[364,234],kettle:[315,420],fire_pit:[274,240],led_lantern:[195,420]};
