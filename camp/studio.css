@@ -679,6 +679,13 @@
 .studio-mobile-feedback-preview :is(.studio-image,.world-tint,.world-light-spill,.world-object img) { transition: none; }
 .studio-mobile-feedback-preview .world-object { min-width: 0; min-height: 0; width: var(--w); }
 .studio-scene[data-motion-quality="still"] :is(.world-object img, .world-tint, .studio-image, .world-light-spill) { transition: none; }
+/* At thumbnail scale the footprint is only a few pixels. Keep the contact
+   shadow and avoid filtering a second copy of every prop photograph. */
+.studio-mobile-feedback-preview .world-object::before {
+  width: 76%; height: 9%; aspect-ratio: auto; border-radius: 50%;
+  background: #312b22; filter: none;
+  transform: translateX(-50%) skewX(-18deg);
+}
 .world-site[data-place-stay] { left: 31%; bottom: calc(29% + 28cqw); }
 @media(max-width:360px) {
   .world-light-picker { gap: 4px; }
