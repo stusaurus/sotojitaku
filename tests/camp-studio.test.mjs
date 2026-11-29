@@ -72,10 +72,10 @@ test("small gear retains world-relative size while exposing an independent hit t
  const a={...base,experiences:["coffee"]};
  const gear=[{id:"kettle",quantity:1,status:"buy"},{id:"led_lantern",quantity:1,status:"owned"}];
  const html=renderCampStudioScene({answers:a,step:5,gear});
- for(const id of ["kettle","led_lantern"]){
+ for(const [id,width] of [["kettle",3],["led_lantern",2.6]]){
    const button=html.match(new RegExp('<button class="world-object"[^>]*data-inspect="'+id+'"[^>]*>'))?.[0];
    assert(button,"expected "+id+" world object");
-   assert.match(button,/--w:5%;--visual-width:5cqw/);
+   assert.ok(button.includes(`--w:${width}%;--visual-width:${width}cqw`));
  }
 });
 

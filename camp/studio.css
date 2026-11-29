@@ -1,13 +1,13 @@
 .sim-visual:has(.studio-scene){background:#182d28;display:grid;align-content:center;padding-top:65px;box-sizing:border-box}
 .studio-scene{color:#fbf7eb;background:#182d28;min-width:0;width:100%;font-family:var(--sans)}
-.world-frame{position:relative;aspect-ratio:1.56;overflow:hidden;isolation:isolate;background:linear-gradient(#96b6bb,#637c6c 55%,#82775e)}
+.world-frame{position:relative;aspect-ratio:3/2;overflow:hidden;isolation:isolate;background:linear-gradient(#94b5cf,#53787b 48%,#72895d 65%,#586442)}
 .studio-image,.world-tint{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
-.studio-image{object-fit:cover;object-position:center;transition:filter .6s}
-.world-frame[data-season="autumn"] .studio-image{filter:sepia(.42) saturate(1.2)}
-.world-frame[data-season="summer"] .studio-image{filter:saturate(1.35)}
-.world-tint{background:#f9cb86;mix-blend-mode:multiply;opacity:.12;transition:background .6s,opacity .6s}
-[data-studio-time="evening"] .world-tint{background:#e79d79;opacity:.65}
-[data-studio-time="night"] .world-tint{background:#243951;opacity:.9}
+.studio-image{object-fit:cover;object-position:35% 43%;transition:filter .6s}
+.world-frame[data-season="autumn"] .studio-image{filter:sepia(.15) saturate(1.04)}
+.world-frame[data-season="summer"] .studio-image{filter:saturate(1.08)}
+.world-tint{background:#fff0d9;mix-blend-mode:multiply;opacity:.15;transition:background .6s,opacity .6s}
+[data-studio-time="evening"] .world-tint{background:linear-gradient(180deg,#b8a5bd,#f8c29a 41%,#e2b099 53%,#a59a8b 78%,#837f7b);opacity:.8}
+[data-studio-time="night"] .world-tint{background:linear-gradient(180deg,#243953,#42556a 42%,#30485b 56%,#213340 72%,#1b2931);opacity:.96}
 .world-object,.world-pack{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-100%);padding:0;border:none;background:none;cursor:pointer}
 .world-object img,.world-pack{display:block;width:100%;filter:drop-shadow(3px 3px 2px #30271966);transition:filter .6s}
 .world-pack{width:9%;left:49%;top:73%;pointer-events:none}
@@ -43,13 +43,12 @@
 .world-caption{gap:8px}.studio-chip-row{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.studio-scene *{transition:none!important;animation:none!important}}
-.world-pack{left:66%;top:70%}
 [data-studio-time="night"] :is([data-inspect="fire_pit"],[data-inspect="led_lantern"]) img{filter:brightness(.9)}
 [data-studio-time="night"] :is([data-inspect="fire_pit"],[data-inspect="led_lantern"]):before{left:-45%;width:190%;height:50%;opacity:.7;background:radial-gradient(ellipse,#f5ac5866,transparent 72%);filter:blur(3px)}
 .world-object[data-deferred="true"]{opacity:.55}
 .world-dialog small{display:block;color:#435346;font-size:12px;line-height:1.6}
 .world-note meter{display:block;max-width:220px;width:100%}
-.world-stars{position:absolute;inset:0 0 83%;opacity:0;pointer-events:none;background:radial-gradient(circle at 9% 21%,#fff9 1px,transparent 1.4px),radial-gradient(circle at 21% 65%,#fff7 .7px,transparent 1px),radial-gradient(circle at 44% 12%,#fff9 1px,transparent 1.3px),radial-gradient(circle at 66% 34%,#fff8 .8px,transparent 1px);background-size:27% 59%,37% 100%,44% 71%,63% 75%;transition:opacity .55s}
+.world-stars{position:absolute;inset:0 23% 80% 23%;opacity:0;pointer-events:none;mask-image:radial-gradient(ellipse at 50% 26%,#000 34%,transparent 77%);background:radial-gradient(circle at 9% 21%,#fff9 1px,transparent 1.4px),radial-gradient(circle at 21% 65%,#fff7 .7px,transparent 1px),radial-gradient(circle at 44% 12%,#fff9 1px,transparent 1.3px),radial-gradient(circle at 66% 34%,#fff8 .8px,transparent 1px);background-size:27% 59%,37% 100%,44% 71%,63% 75%;transition:opacity .55s}
 [data-studio-time="night"] .world-stars{opacity:.9}
 .finished-world{background:#182d28;padding:76px max(0px,calc((100% - 920px)/2)) 0}
 .finished-copy{padding:26px 5%;color:#fbf7eb}
@@ -64,12 +63,12 @@
   transition:opacity .6s ease;
 }
 .world-fire-spill{
-  left:73%;top:88%;width:59%;height:42%;
+  left:var(--fire-x);top:var(--fire-base);width:38%;height:19%;
   transform:translate(-50%,-50%);
   background:radial-gradient(ellipse at 50% 54%,#ffb65a9c 0%,#ff8d315c 28%,#f3772223 54%,transparent 74%);
 }
 .world-lantern-spill{
-  left:40%;top:88%;width:37%;height:35%;
+  left:var(--lantern-x);top:var(--lantern-base);width:23%;height:13%;
   transform:translate(-50%,-50%);
   background:radial-gradient(ellipse,#ffe2a88f 0%,#eebd6761 33%,transparent 72%);
 }
@@ -81,8 +80,8 @@
 [data-studio-time="night"] .world-frame[data-lantern-glow="true"] :is([data-inspect="led_lantern"],[data-mini-role="led_lantern"]) img{
   filter:brightness(1.03) saturate(1.06) drop-shadow(0 0 11px #ffb65a9c);
 }
-[data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="mirrored"] img,
-[data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="mirrored-near"] img{
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="original"] img,
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="angled"] img{
   filter:brightness(.74) sepia(.22);
 }
 [data-studio-time="night"] .world-frame[data-lantern-glow="true"] [data-inspect="tent"] img,
@@ -112,7 +111,7 @@
     width:42%;min-width:118px;max-width:160px;flex:0 0 42%;overflow:hidden;
     border-radius:11px;background:#182d28;pointer-events:none;isolation:isolate;
   }
-  .studio-mobile-feedback-preview .world-frame{width:100%;aspect-ratio:1.56}
+  .studio-mobile-feedback-preview .world-frame{width:100%}
   .studio-mobile-feedback-preview .world-caption{display:none}
   .studio-mobile-feedback-preview .world-object{
     cursor:default;pointer-events:none;
@@ -124,6 +123,9 @@
   .studio-mobile-feedback-eyebrow{font-size:9px;font-weight:700;letter-spacing:.14em;color:#687d6d}
   .studio-mobile-feedback-copy strong{font-size:12px;line-height:1.5}
   .studio-mobile-feedback-count{font-size:11px;color:#506857}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .world-frame{aspect-ratio:1.44}
 }
 @media(max-width:360px){
   .studio-mobile-feedback{gap:8px;padding:7px}
@@ -163,7 +165,7 @@
     overflow:hidden;border-radius:11px;
     background:#182d28;pointer-events:none;isolation:isolate
   }
-  .studio-mobile-feedback-preview .world-frame{width:100%;aspect-ratio:1.56}
+  .studio-mobile-feedback-preview .world-frame{width:100%;aspect-ratio:1.9}
   .studio-mobile-feedback-preview .world-caption{display:none}
   .studio-mobile-feedback-preview .world-object{pointer-events:none}
   .studio-mobile-feedback-copy{
@@ -187,6 +189,7 @@
   }
   .studio-scene{width:100%}
   .studio-scene .world-frame{aspect-ratio:1.9}
+  .studio-mobile-feedback-preview .world-frame{aspect-ratio:1.9}
   .simulator:has(.studio-scene) .question-sheet{
     margin:0;padding:32px clamp(40px,8vw,88px) 80px;border-radius:0
   }
@@ -414,9 +417,8 @@
 }
 
 
-/* Sprint 11 | one camera, three honest atmospheres. The ground and the
-   still lake remain the same WebP; tint-reflected mist is composited behind
-   the tappable props. These layers create zero network requests. */
+/* The far bank sits at 43% of the source; object-position keeps it there
+   when a wide frame crops the sky. Let the photograph carry the wave detail. */
 .world-atmosphere{
   position:absolute;
   inset:0;
@@ -424,54 +426,36 @@
   overflow:hidden;
   pointer-events:none;
   opacity:.82;
+  --mist-light:#f4f3e936;
+  --water-light:#dcecf123;
   transition:opacity .6s ease;
 }
 .world-atmosphere::before{
   content:"";
   position:absolute;
-  inset:29% 0 38%;
-  background:linear-gradient(180deg,transparent 2%,#f7f4e81c 36%,#e5eff442 54%,transparent 94%);
-  filter:blur(9px);
+  inset:39% 27% 54% 4%;
+  background:radial-gradient(ellipse at 43% 56%,var(--mist-light),transparent 69%);
 }
 .world-atmosphere::after{
   content:"";
   position:absolute;
-  inset:42% 9% 42%;
-  border-radius:55%;
-  background:
-    linear-gradient(180deg,transparent 18%,#f6e8c01c 44%,transparent 74%),
-    repeating-linear-gradient(177deg,transparent 0 9px,#f5efdd16 10px 11px,transparent 12px 21px);
-  filter:blur(3px);
-  transform:skewX(-9deg);
+  inset:43% 19% 40% 6%;
+  background:radial-gradient(ellipse at 40% 44%,var(--water-light),transparent 67%);
 }
 .world-frame[data-season="spring"] .world-atmosphere{opacity:.92}
 .world-frame[data-season="summer"] .world-atmosphere{opacity:.47}
 .world-frame[data-season="autumn"] .world-atmosphere{opacity:.72}
-[data-studio-time="evening"] .world-atmosphere::before{
-  background:linear-gradient(180deg,transparent 4%,#dfae7d1c 28%,#ffd5a54c 53%,transparent 95%);
-}
-[data-studio-time="evening"] .world-atmosphere::after{
-  background:
-    linear-gradient(180deg,transparent 18%,#eaa46c4d 44%,transparent 76%),
-    repeating-linear-gradient(177deg,transparent 0 9px,#ffdaa024 10px 11px,transparent 12px 21px);
-}
-[data-studio-time="night"] .world-atmosphere::before{
-  background:linear-gradient(180deg,transparent 4%,#779eb013 39%,#94b9c52d 59%,transparent 95%);
-}
-[data-studio-time="night"] .world-atmosphere::after{
-  background:
-    linear-gradient(180deg,transparent 18%,#a0bfda23 44%,transparent 76%),
-    repeating-linear-gradient(177deg,transparent 0 9px,#8aafbf16 10px 11px,transparent 12px 21px);
-}
+[data-studio-time="evening"] .world-atmosphere{--mist-light:#ffdbab54;--water-light:#f7c79d43}
+[data-studio-time="night"] .world-atmosphere{--mist-light:#8caabe22;--water-light:#83a4bd19}
 /* Chosen morning coffee has a subtle trail above the already illustrated
    kettle. Its visibility follows the temporary time preview without adding
    a second scene, new controls, sound, persistence or heat certification. */
 .world-coffee-steam{
   position:absolute;
-  left:54.5%;
-  top:52%;
-  width:5%;
-  height:15%;
+  left:var(--kettle-x);
+  width:var(--kettle-size);
+  height:8%;
+  transform:translateX(-52%);
   z-index:2;
   opacity:0;
   pointer-events:none;
@@ -575,29 +559,24 @@
    the actual photographs onto that ground plane. The table surface and steam
    follow the pixel geometry of the furniture even on a wider tablet frame. */
 .world-frame {
-  --tabletop: calc(83% - 9.5cqw);
-  --kettle-base: 84%;
-  --shadow-projection: matrix(1, 0, -.47, .17, 0, 0);
-  --shadow-density: .30;
+  --kettle-base: var(--kettle-ground);
+  --shadow-projection: matrix(1, 0, -.43, .14, 0, 0);
+  --shadow-density: .26;
 }
 .world-frame[data-table-placed="true"] { --kettle-base: var(--tabletop); }
 [data-studio-time="evening"] .world-frame {
-  --shadow-projection: matrix(1, 0, -.96, .22, 0, 0);
-  --shadow-density: .43;
+  --shadow-projection: matrix(1, 0, -.76, .18, 0, 0);
+  --shadow-density: .38;
 }
 [data-studio-time="night"] .world-frame {
   --shadow-projection: matrix(1, 0, .28, .10, 0, 0);
   --shadow-density: .34;
 }
-[data-studio-time="evening"] .world-tint {
-  background: linear-gradient(110deg, #ffa775, #e2b697 49%, #94a6b1);
-  opacity: .69;
-}
-.world-pack { left: 68%; top: 70%; width: 8%; }
+.world-pack { left: 62%; top: 69%; width: 5.4%; }
 .world-object { z-index: 2; }
 .world-object img { position: relative; transform-origin: 50% 97%; }
 .world-caption { z-index: 3; }
-.world-coffee-steam { top: auto; bottom: calc(100% - var(--kettle-base) + 5.2cqw); }
+.world-coffee-steam { bottom: calc(100% - var(--kettle-base) + var(--kettle-size)); }
 :is([data-inspect="kettle"], [data-mini-role="kettle"]) { top: var(--kettle-base); }
 .world-frame .world-object::before {
   bottom: 0;
@@ -608,17 +587,28 @@
   border-radius: 0;
   /* Reuse the photograph in the same request mode as its visible layer. */
   background: var(--art) center / 100% 100% no-repeat;
-  filter: brightness(0);
+  filter: brightness(0) blur(.12cqw);
   opacity: var(--shadow-density);
   transform-origin: 50% 100%;
   transform: translateX(-50%) var(--shadow-projection);
   pointer-events: none;
 }
+.world-frame .world-object::after {
+  /* Local contact stays under the feet in all three light settings. The
+     button itself supplies the larger hit area for small photographed gear. */
+  pointer-events: none;
+  z-index: -1;
+  inset: auto auto -.15cqw 50%;
+  width: min(72%, var(--visual-width));
+  height: clamp(1px, .62cqw, 5px);
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, #24291ca8, transparent 71%);
+}
+.world-frame .world-object[data-chair-pose^="mirrored"]::before {
+  transform: translateX(-50%) var(--shadow-projection) scaleX(-1);
+}
 .world-frame :is([data-inspect="kettle"], [data-mini-role="kettle"])::before {
   --shadow-projection: matrix(1, 0, -.3, .12, 0, 0);
-}
-[data-studio-time="night"] .world-frame .world-object[data-chair-pose^="mirrored"]::before {
-  --shadow-projection: matrix(-1, 0, -.40, .13, 0, 0);
 }
 .world-object[data-departing] { pointer-events: none; }
 
@@ -627,8 +617,8 @@
 .world-sites { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .world-site {
   position: absolute;
-  left: 55%;
-  bottom: max(calc(17% + 23cqw), calc(12% + 13cqw + 52px));
+  left: var(--kettle-x);
+  bottom: calc(100% - var(--kettle-base) + max(29px, 5cqw));
   transform: translateX(-50%);
   display: grid;
   place-items: center;
@@ -644,7 +634,10 @@
   touch-action: manipulation;
   pointer-events: auto;
 }
-.world-site[data-place-experience="bonfire"] { left: 73%; bottom: calc(12% + 13cqw); }
+.world-site[data-place-experience="bonfire"] {
+  left: var(--fire-x);
+  bottom: calc(100% - var(--fire-base) + max(29px, var(--fire-height)));
+}
 .world-site-label {
   display: inline-flex; align-items: center; gap: .4em;
   padding: .48em .73em .48em .56em;
@@ -686,7 +679,12 @@
   background: #312b22; filter: none;
   transform: translateX(-50%) skewX(-18deg);
 }
-.world-site[data-place-stay] { left: 31%; bottom: calc(29% + 28cqw); }
+.world-site[data-place-stay] { left: var(--tent-x); bottom: calc(100% - var(--tent-top)); }
+@container (max-width: 450px) {
+  .world-site[data-place-experience="coffee"] {
+    bottom: max(calc(100% - var(--kettle-base) + 29px), calc(100% - var(--fire-base) + max(29px, var(--fire-height)) + 46px));
+  }
+}
 @media(max-width:360px) {
   .world-light-picker { gap: 4px; }
   .world-light-label, .world-list { white-space: nowrap; }

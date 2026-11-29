@@ -69,9 +69,8 @@ try{
     assert.equal(await page.locator('.studio-mobile-feedback [data-inspect]').count(),0);
     await snap("mobile-live-feedback");
   }
-  // The old ::after looked 44px wide, but the button itself was only 5% of
-  // the scene. Test the ACTUAL hit rectangle and unchanged camera-scale sprite.
-  for(const id of ["led_lantern","kettle"]){
+  // The small photographs use world scale; their buttons still admit a full fingertip.
+  for(const [id,scale] of [["led_lantern",.026],["kettle",.03]]){
     const prop=page.locator('.sim-visual .world-object[data-inspect="'+id+'"]').first();
     await prop.waitFor();
     const box=await prop.evaluate(el=>{
@@ -81,7 +80,7 @@ try{
       return {hitWidth:btn.width,hitHeight:btn.height,spriteWidth:img.width,frameWidth:frame.width};
     });
     assert(box.hitWidth>=43.5&&box.hitHeight>=43.5,id+": actual tap rectangle must be at least 44px");
-    assert(Math.abs(box.spriteWidth-box.frameWidth*.05)<2,id+": sprite scale must not grow with tap area");
+    assert(Math.abs(box.spriteWidth-box.frameWidth*scale)<2,id+": sprite scale must not grow with tap area");
     await prop.click();
     assert.match(await page.locator('.world-dialog[open]').innerText(),new RegExp(id==="kettle"?"ケトル":"ランタン"));
     await page.keyboard.press("Escape");

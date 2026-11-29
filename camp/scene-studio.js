@@ -49,18 +49,27 @@ export function resolveCampStudio(answers={},step=0,previewTime=null){
 
 // Positions are contact points in a single camera frame (percent from top left).
 const props = {
-  tent: ["テント", "泊まる場所", 31, 71, 43],
-  table: ["テーブル", "食事と調理の台", 54, 83, 19],
-  fire_pit: ["焚き火台", "火を囲む場所", 73, 88, 14],
-  led_lantern: ["ランタン", "足元の明かり", 40, 89, 5],
-  kettle: ["ケトル", "お湯を沸かす道具", 55, 68, 5],
-  chair: ["チェア", "くつろぐ場所", 19, 85, 14]
+  tent: ["テント", "泊まる場所", 26, 73, 30],
+  table: ["テーブル", "食事と調理の台", 52, 84, 15],
+  fire_pit: ["焚き火台", "火を囲む場所", 71, 86, 9.6],
+  led_lantern: ["ランタン", "足元の明かり", 43, 88, 2.6],
+  kettle: ["ケトル", "お湯を沸かす道具", 52, 85, 3],
+  chair: ["チェア", "くつろぐ場所", 33, 86, 10.5]
 };
-// Alternate mirror/tilt poses keep the reused chair artwork varied without changing the camera.
-const seats = [[20,84,13,"original"],[85,78,12,"mirrored"],[10,76,10,"angled"],[91,90,15,"mirrored-near"]];
+// The nearer seats open toward the table; the two rear seats are smaller on the same plane.
+const seats = [[33,86,10.5,"mirrored-near"],[78,77,7.9,"original"],[16,80,8.6,"mirrored"],[88,88,10.8,"angled"]];
 // The transparent WebPs are tightly cropped. Reserving their real aspect ratios
 // keeps both the photographic prop and its cast shadow anchored before decode.
 const dimensions = {tent:[435,282],chair:[270,321],table:[364,234],kettle:[315,420],fire_pit:[274,240],led_lantern:[195,420]};
+// Put flags, steam and pools of light on the same coordinates as their props.
+// Heights measured on a sprite use frame-width units; ground positions use frame-height percentages.
+const anchors = [
+  `--tent-x:${props.tent[2]}%;--tent-top:calc(${props.tent[3]}% - ${props.tent[4] * dimensions.tent[1] / dimensions.tent[0]}cqw)`,
+  `--tabletop:calc(${props.table[3]}% - ${props.table[4] * .49}cqw)`,
+  `--kettle-x:${props.kettle[2]}%;--kettle-ground:${props.kettle[3]}%;--kettle-size:${props.kettle[4]}cqw`,
+  `--fire-x:${props.fire_pit[2]}%;--fire-base:${props.fire_pit[3]}%;--fire-height:${props.fire_pit[4] * dimensions.fire_pit[1] / dimensions.fire_pit[0]}cqw`,
+  `--lantern-x:${props.led_lantern[2]}%;--lantern-base:${props.led_lantern[3]}%`
+].join(";");
 const siteChoices = ["coffee","bonfire"];
 const statuses = {owned:"手持ち",rent:"レンタル予定・予約要確認",buy:"購入予定・未購入",skip:"今回は見送り",undecided:"用意の仕方は未定"};
 const asset = name => './world/'+name+'.webp';
@@ -80,7 +89,7 @@ export function projectWorld(answers,step,gear,partyChosen=false){
     for(const seat of seats.slice(0,count))add("chair",...seat);
   }
   if(step>=5){add("fire_pit");add("table");add("kettle");}
-  return items.sort((a,b)=>(a.id==="kettle"?84:a.y)-(b.id==="kettle"?84:b.y));
+  return items.sort((a,b)=>a.y-b.y);
 }
 
 export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[],unlocked=[],cost=null,partyChosen=false,review=false}={}){
@@ -117,8 +126,8 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   const packing=step>=4 ? (answers.transport==="no_car"?"pack":"trunk") : null;
   const budget=step===6&&cost ? `道具の概算 ¥${cost.total.toLocaleString("ja-JP")} ／ ${cost.limit===null?"上限設定なし":"予算 ¥"+cost.limit.toLocaleString("ja-JP")}` : "";
   return `<section class="studio-scene" data-studio-time="${view.time}" data-studio-variant="${view.variant}" aria-label="キャンプ風景のプレビュー">
-    <div class="world-frame" data-season="${season}" data-fire-glow="${fireGlow}" data-lantern-glow="${lanternGlow}" data-table-placed="${placed.some(item=>item.id==="table")}">
-      <img class="studio-image" src="${asset("lake")}" alt="森と山に囲まれた湖畔のキャンプサイト" decoding="async">
+    <div class="world-frame" data-season="${season}" data-fire-glow="${fireGlow}" data-lantern-glow="${lanternGlow}" data-table-placed="${placed.some(item=>item.id==="table")}" style="${anchors}">
+      <img class="studio-image" src="./world/lake.webp?v=aa8b5e170fca" width="1536" height="1024" alt="松の木陰から、草地と湖の向こうに森と雪の残る山並みを望むキャンプサイト" decoding="async">
       <div class="world-tint"></div><div class="world-atmosphere" aria-hidden="true"></div><div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
       ${packing?`<img class="world-pack" src="${asset(packing)}" alt="${packing==="pack"?"背負って運ぶ荷物":"車に積む収納箱"}">`:""}
       ${objects}${markers}

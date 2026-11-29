@@ -17,7 +17,7 @@ try{
     await context.route(/googletagmanager|google-analytics|fonts.googleapis|fonts.gstatic/,route=>route.abort());
     if(slowLake){
       // Deliberately slow ONLY the new world image, not the diagnosis JSON or fonts.
-      await context.route("**/camp/world/lake.webp",async route=>{
+      await context.route(/\/camp\/world\/lake\.webp(?:\?|$)/,async route=>{
         await new Promise(resolve=>setTimeout(resolve,1200));
         await route.continue();
       });
@@ -106,8 +106,7 @@ try{
         };
       });
       assert.equal(stats.layoutOverflow,false,"horizontal overflow");
-      // The nine photographic layers together are 512,768 bytes. One more
-      // network request can otherwise hide behind the same unique URL count.
+      // A repeated transfer can hide behind the same unique URL count.
       assert(stats.worldEncodedBytes<=525000,"world art reloaded: "+JSON.stringify(stats.worldRequests));
       assert(stats.worldUniqueUrls<=9,"unintended extra world asset requests");
       assert(stats.twoFrameFeedbackSamples.length>=3,"two-frame response not recorded");
