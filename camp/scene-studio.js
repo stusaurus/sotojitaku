@@ -57,7 +57,7 @@ const props = {
   chair: ["チェア", "くつろぐ場所", 33, 86, 10.5]
 };
 // The nearer seats open toward the table; the two rear seats are smaller on the same plane.
-const seats = [[33,86,10.5,"mirrored-near"],[82,75,7.9,"original"],[16,80,8.6,"mirrored"],[89,88,10.8,"angled"]];
+const seats = [[33,86,10.5,"mirrored-near"],[82,75,7.9,"original"],[16,80,8.6,"mirrored"],[91,88,10.8,"angled"]];
 // The transparent WebPs are tightly cropped. Reserving their real aspect ratios
 // keeps both the photographic prop and its cast shadow anchored before decode.
 const dimensions = {tent:[435,282],chair:[270,321],table:[364,234],kettle:[315,420],fire_pit:[274,240],led_lantern:[195,420]};
