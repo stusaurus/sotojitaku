@@ -1,14 +1,19 @@
 .sim-visual:has(.studio-scene){background:#182d28;display:grid;align-content:center;padding-top:65px;box-sizing:border-box}
 .studio-scene{color:#fbf7eb;background:#182d28;min-width:0;width:100%;font-family:var(--sans)}
 .world-frame{position:relative;aspect-ratio:3/2;overflow:hidden;isolation:isolate;background:linear-gradient(#94b5cf,#53787b 48%,#72895d 65%,#586442)}
+.world-landscape{position:absolute;inset:0;isolation:isolate;pointer-events:none}
 .studio-image,.world-tint{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 .studio-image{object-fit:cover;object-position:35% 43%;transition:filter .6s}
 .world-frame[data-season="autumn"]{--photo-grade:sepia(.15) saturate(1.04)}
 .world-frame[data-season="summer"]{--photo-grade:saturate(1.08)}
 .studio-image,.shore-photo-plane > i{filter:var(--photo-grade,none)}
-.world-tint{background:#fff0d9;mix-blend-mode:multiply;opacity:.15;transition:background .6s,opacity .6s}
-[data-studio-time="evening"] .world-tint{background:linear-gradient(180deg,#b8a5bd,#f8c29a 41%,#e2b099 53%,#a59a8b 78%,#837f7b);opacity:.8}
-[data-studio-time="night"] .world-tint{background:linear-gradient(180deg,#243953,#42556a 42%,#30485b 56%,#213340 72%,#1b2931);opacity:.96}
+.world-tint{background:#fff0d9;mix-blend-mode:multiply;opacity:.15;transition:opacity .6s}
+.world-tint::before,.world-tint::after{content:"";position:absolute;inset:0;opacity:0;transition:inherit}
+.world-tint::before{background:linear-gradient(180deg,#b8a5bd,#f8c29a 41%,#e2b099 53%,#a59a8b 78%,#837f7b)}
+.world-tint::after{background:linear-gradient(180deg,#243953,#42556a 42%,#30485b 56%,#213340 72%,#1b2931)}
+[data-studio-time="evening"] .world-tint{opacity:.8}
+[data-studio-time="night"] .world-tint{opacity:.96}
+[data-studio-time="evening"] .world-tint::before,[data-studio-time="night"] .world-tint::after{opacity:1}
 .world-object,.world-pack{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-100%);padding:0;border:none;background:none;cursor:pointer}
 .world-object img,.world-pack{display:block;width:100%;filter:drop-shadow(3px 3px 2px #30271966);transition:filter .6s}
 .world-pack{width:9%;left:49%;top:73%;pointer-events:none}
@@ -505,17 +510,22 @@
   --glint-left:40%; --glint-width:32%;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-shore-motion {
+  .studio-scene[data-shore-play] .world-shore-motion {
     display:block;
   }
   .shore-water { animation: shore-waves 6.4s ease-in-out -2s infinite alternate; }
   .shore-pine { animation: shore-needles 8.7s ease-in-out -1s infinite alternate; }
   .shore-reeds { animation: shore-breeze 5.3s ease-in-out -3s infinite alternate; }
-  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-atmosphere::before {
+  .studio-scene[data-shore-play] .world-atmosphere::before {
     animation: shore-mist 19s ease-in-out -7s infinite alternate;
   }
-  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-atmosphere::after {
+  .studio-scene[data-shore-play] .world-atmosphere::after {
     animation: shore-glints 5.7s ease-in-out -3s infinite alternate;
+  }
+  .studio-scene[data-shore-play="paused"] .shore-photo-plane > i,
+  .studio-scene[data-shore-play="paused"] .world-atmosphere::before,
+  .studio-scene[data-shore-play="paused"] .world-atmosphere::after {
+    animation-play-state:paused;
   }
   @keyframes shore-waves {
     from { transform:translateX(-.32%) scaleY(.975); }
@@ -832,4 +842,12 @@
 .world-party-options button[aria-pressed="true"] { background: #284737; color: #fff9e8; }
 .world-party :is(summary, button):focus-visible {
   outline: 3px solid #ffc975; outline-offset: 1px; box-shadow: 0 0 0 5px #243d31;
+}
+
+/* Cache the already graded cloth and its projected shadow as one small surface
+   while the water moves underneath. Hit geometry stays on the same button. */
+@media (prefers-reduced-motion:no-preference) {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] button.world-object {
+    will-change: transform;
+  }
 }

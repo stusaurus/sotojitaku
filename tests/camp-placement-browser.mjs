@@ -350,10 +350,29 @@ async function testMotion(cores) {
     await page.locator('[data-scene-preview="morning"]').click();
     const steam=frame.locator(".world-coffee-steam");
     assert.equal(await steam.evaluate(el=>getComputedStyle(el,"::before").animationName !== "none"),cores===4);
+    const scene=page.locator(".sim-visual .studio-scene");
+    const shoreCount=()=>frame.evaluate(el=>el.getAnimations({subtree:true})
+      .filter(a=>a.animationName?.startsWith("shore-")&&a.playState==="running").length);
+    const waitShore=()=>page.waitForFunction(()=>document.querySelector(".sim-visual .studio-scene")?.dataset.shorePlay==="running");
+    assert.equal(await page.locator(".studio-mobile-feedback-preview .world-shore-motion").count(),0);
     if(cores===4){
+      await waitShore();
+      assert.equal(await shoreCount(),5,"three photographic details, bank haze and reflections");
+      await page.emulateMedia({reducedMotion:"reduce"});
+      assert.equal(await shoreCount(),0);
+      await page.emulateMedia({reducedMotion:"no-preference"});
+      await waitShore();
+      assert.equal(await shoreCount(),5);
       await page.locator('[data-experience="easy"]').scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector(".studio-scene").dataset.inView==="false");
       assert.equal(await steam.evaluate(el=>getComputedStyle(el,"::before").animationName),"none");
+      assert.equal(await shoreCount(),0,"scrolling the primary photograph away stops its motion");
+      await frame.scrollIntoViewIfNeeded();
+      await waitShore();
+      assert.equal(await shoreCount(),5);
+    }else{
+      assert.equal(await scene.getAttribute("data-shore-play"),null);
+      assert.equal(await shoreCount(),0);
     }
     results.push({engine,profile:cores===4?"regular-motion":"low-capability",tentAnimated:Boolean(motion)});
   } finally { await browser.close(); }

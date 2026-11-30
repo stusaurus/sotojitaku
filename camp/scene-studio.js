@@ -127,11 +127,14 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   const budget=step===6&&cost ? `道具の概算 ¥${cost.total.toLocaleString("ja-JP")} ／ ${cost.limit===null?"上限設定なし":"予算 ¥"+cost.limit.toLocaleString("ja-JP")}` : "";
   return `<section class="studio-scene" data-studio-time="${view.time}" data-studio-variant="${view.variant}" aria-label="キャンプ風景のプレビュー">
     <div class="world-frame" data-season="${season}" data-fire-glow="${fireGlow}" data-lantern-glow="${lanternGlow}" data-table-placed="${placed.some(item=>item.id==="table")}" style="${anchors}">
-      <img class="studio-image" src="./world/lake.webp?v=aa8b5e170fca" width="1536" height="1024" alt="松の木陰から、草地と湖の向こうに森と雪の残る山並みを望むキャンプサイト" decoding="async">
-      <div class="world-shore-motion" aria-hidden="true">
-        <div class="shore-photo-plane"><i class="shore-water"></i><i class="shore-pine"></i><i class="shore-reeds"></i></div>
+      <div class="world-landscape">
+        <img class="studio-image" src="./world/lake.webp?v=aa8b5e170fca" width="1536" height="1024" alt="松の木陰から、草地と湖の向こうに森と雪の残る山並みを望むキャンプサイト" decoding="async">
+        <div class="world-shore-motion" aria-hidden="true">
+          <div class="shore-photo-plane"><i class="shore-water"></i><i class="shore-pine"></i><i class="shore-reeds"></i></div>
+        </div>
+        <div class="world-tint"></div><div class="world-atmosphere" aria-hidden="true"></div>
       </div>
-      <div class="world-tint"></div><div class="world-atmosphere" aria-hidden="true"></div><div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
+      <div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
       ${packing?`<img class="world-pack" src="${asset(packing)}" alt="${packing==="pack"?"背負って運ぶ荷物":"車に積む収納箱"}">`:""}
       ${objects}${markers}
       <div class="world-caption"><span>湖畔のサイト</span><small class="studio-chip-row">${!step&&!partyChosen?"同行者を選ぶと、設営が始まります":view.chips.join("　·　")}</small></div>
@@ -150,12 +153,47 @@ let observedScene=null;
 let sceneObserver=null;
 let reducedMotion=null;
 let frameInView=false;
+let shoreTimer;
+let lightTransitionEnd=0;
+
+// Leave the first frames after a selection to the gear and light transition.
+// Once underway the breeze resumes at its previous phase after the last input.
+function settleShore(){
+  clearTimeout(shoreTimer);
+  if(!observedScene)return;
+  if(!frameInView||document.hidden||reducedMotion?.matches||observedScene.dataset.motionQuality!=="normal"){
+    delete observedScene.dataset.shorePlay;
+    return;
+  }
+  if(observedScene.dataset.shorePlay==="running")observedScene.dataset.shorePlay="paused";
+  shoreTimer=setTimeout(()=>{observedScene.dataset.shorePlay="running";},700);
+}
 
 function syncSceneVisibility(){
   if(observedScene)observedScene.dataset.inView=String(frameInView&&!document.hidden);
+  settleShore();
+}
+
+function prepareSceneInput(event){
+  if(!frameInView||!observedScene)return;
+  const control=event.target.closest?.(".simulator button,.studio-scene button,.world-party summary");
+  if(!control)return;
+  settleShore();
+  if(control.dataset.scenePreview&&control.dataset.scenePreview!==observedScene.dataset.studioTime){
+    lightTransitionEnd=performance.now()+600;
+  }else if(performance.now()<lightTransitionEnd&&control.matches("[data-place-experience],[data-experience]")){
+    // The user has started placing gear during a light crossfade. Resolve its
+    // final grade once before drawing the new gear and its contact shadows.
+    lightTransitionEnd=0;
+    const frame=observedScene.querySelector(".world-frame");
+    for(const animation of frame.getAnimations?.({subtree:true})||[]){
+      if(animation.transitionProperty)animation.finish();
+    }
+  }
 }
 
 function finishPlacementOnReduce({matches}){
+  settleShore();
   if(!matches||!observedScene)return;
   for(const animation of observedScene.getAnimations?.({subtree:true})||[]){
     if(animation.id==="camp-placement")animation.cancel();
@@ -167,6 +205,8 @@ export function observeCampScene(root){
   const scene=root.querySelector(".studio-scene");
   if(scene===observedScene)return;
   sceneObserver?.disconnect();
+  clearTimeout(shoreTimer);
+  lightTransitionEnd=0;
   observedScene=scene;
   frameInView=false;
   if(!scene)return;
@@ -176,13 +216,14 @@ export function observeCampScene(root){
     reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotion.addEventListener("change",finishPlacementOnReduce);
     document.addEventListener("visibilitychange",syncSceneVisibility);
+    document.addEventListener("click",prepareSceneInput,{capture:true,passive:true});
   }
   const lowPower=navigator.connection?.saveData||navigator.hardwareConcurrency<=2||navigator.deviceMemory<=2;
   scene.dataset.motionQuality=lowPower?"still":"normal";
   if(!("IntersectionObserver" in window))return;
   sceneObserver??=new IntersectionObserver(entries=>{
     for(const entry of entries){
-      if(entry.target.parentElement!==observedScene)continue;
+      if(!observedScene||entry.target.parentElement!==observedScene)continue;
       frameInView=entry.isIntersecting&&entry.intersectionRatio>0;
       syncSceneVisibility();
     }
@@ -353,10 +394,11 @@ export function syncMobileWorldFeedback(root,change=null){
   const miniLayers=thumbnailLayers.get(miniature);
   const desired=new Set();
   for(const layer of frame.children){
-    if(layer.dataset.siteStep||layer.dataset.departing||layer.matches(".world-caption,.world-shore-motion"))continue;
+    if(layer.dataset.siteStep||layer.dataset.departing||layer.classList.contains("world-caption"))continue;
     let visual=miniLayers.get(layer);
     if(!visual){
       visual=layer.classList.contains("world-object")?sceneryCopy(layer):layer.cloneNode(true);
+      if(visual.classList.contains("world-landscape"))visual.querySelector(".world-shore-motion").remove();
       if(visual.tagName==="IMG")visual.alt="";
       miniLayers.set(layer,visual);
     }
