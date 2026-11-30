@@ -3,8 +3,9 @@
 .world-frame{position:relative;aspect-ratio:3/2;overflow:hidden;isolation:isolate;background:linear-gradient(#94b5cf,#53787b 48%,#72895d 65%,#586442)}
 .studio-image,.world-tint{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
 .studio-image{object-fit:cover;object-position:35% 43%;transition:filter .6s}
-.world-frame[data-season="autumn"] .studio-image{filter:sepia(.15) saturate(1.04)}
-.world-frame[data-season="summer"] .studio-image{filter:saturate(1.08)}
+.world-frame[data-season="autumn"]{--photo-grade:sepia(.15) saturate(1.04)}
+.world-frame[data-season="summer"]{--photo-grade:saturate(1.08)}
+.studio-image,.shore-photo-plane > i{filter:var(--photo-grade,none)}
 .world-tint{background:#fff0d9;mix-blend-mode:multiply;opacity:.15;transition:background .6s,opacity .6s}
 [data-studio-time="evening"] .world-tint{background:linear-gradient(180deg,#b8a5bd,#f8c29a 41%,#e2b099 53%,#a59a8b 78%,#837f7b);opacity:.8}
 [data-studio-time="night"] .world-tint{background:linear-gradient(180deg,#243953,#42556a 42%,#30485b 56%,#213340 72%,#1b2931);opacity:.96}
@@ -417,8 +418,49 @@
 }
 
 
-/* The far bank sits at 43% of the source; object-position keeps it there
-   when a wide frame crops the sky. Let the photograph carry the wave detail. */
+/* Track the same 3:2 cover crop and 35% 43% focal point as the photograph.
+   Only three small, feathered pieces move. Their source coordinates are
+   percentages of the uncropped photo, including in short landscape frames. */
+.world-shore-motion {
+  display: none;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shore-photo-plane {
+  position: absolute;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  left: 35%; top: 43%;
+  translate: -35% -43%;
+}
+.shore-photo-plane > i {
+  position: absolute;
+  left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  background-image: var(--lake-photo);
+  background-repeat: no-repeat;
+  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position: calc(100% * var(--x) / (100 - var(--w))) calc(100% * var(--y) / (100 - var(--h)));
+  mask-image: radial-gradient(ellipse, black 48%, transparent 72%);
+}
+.shore-water {
+  --x: 19; --y: 46; --w: 70; --h: 14;
+  transform-origin: 46% 0;
+}
+.shore-pine {
+  --x: 5; --y: .2; --w: 25; --h: 18;
+  transform-origin: 6% 32%;
+}
+.shore-reeds {
+  --x: 87; --y: 47; --w: 17; --h: 17;
+  transform-origin: 65% 94%;
+}
+
+/* Distant haze stays at the far bank. A few broken crests pick up the
+   sky in the open water; the photograph supplies the rest of the detail. */
 .world-atmosphere{
   position:absolute;
   inset:0;
@@ -427,7 +469,10 @@
   pointer-events:none;
   opacity:.82;
   --mist-light:#f4f3e936;
-  --water-light:#dcecf123;
+  --water-light:#dfedf52c;
+  --crest-light:#e8f5fba6;
+  --glint-left:19%;
+  --glint-width:52%;
   transition:opacity .6s ease;
 }
 .world-atmosphere::before{
@@ -439,14 +484,62 @@
 .world-atmosphere::after{
   content:"";
   position:absolute;
-  inset:43% 19% 40% 6%;
-  background:radial-gradient(ellipse at 40% 44%,var(--water-light),transparent 67%);
+  left:var(--glint-left); width:var(--glint-width); top:44%; height:14%;
+  background:
+    radial-gradient(ellipse 5% 1.6% at 22% 73%,var(--crest-light),transparent),
+    radial-gradient(ellipse 3% 1.1% at 32% 70%,var(--crest-light),transparent),
+    radial-gradient(ellipse 7% 1.8% at 42% 85%,var(--crest-light),transparent),
+    radial-gradient(ellipse 4% 1.3% at 54% 61%,var(--crest-light),transparent),
+    radial-gradient(ellipse 3% 1.1% at 60% 48%,var(--crest-light),transparent),
+    radial-gradient(ellipse at 40% 58%,var(--water-light),transparent 68%);
 }
 .world-frame[data-season="spring"] .world-atmosphere{opacity:.92}
 .world-frame[data-season="summer"] .world-atmosphere{opacity:.47}
 .world-frame[data-season="autumn"] .world-atmosphere{opacity:.72}
-[data-studio-time="evening"] .world-atmosphere{--mist-light:#ffdbab54;--water-light:#f7c79d43}
-[data-studio-time="night"] .world-atmosphere{--mist-light:#8caabe22;--water-light:#83a4bd19}
+[data-studio-time="evening"] .world-atmosphere{
+  --mist-light:#ffe0b25b; --water-light:#f2c89249; --crest-light:#ffdc9cbb;
+  --glint-left:12%; --glint-width:66%;
+}
+[data-studio-time="night"] .world-atmosphere{
+  --mist-light:#97b1c322; --water-light:#93b2d31b; --crest-light:#b8d5eb60;
+  --glint-left:40%; --glint-width:32%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-shore-motion {
+    display:block;
+  }
+  .shore-water { animation: shore-waves 6.4s ease-in-out -2s infinite alternate; }
+  .shore-pine { animation: shore-needles 8.7s ease-in-out -1s infinite alternate; }
+  .shore-reeds { animation: shore-breeze 5.3s ease-in-out -3s infinite alternate; }
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-atmosphere::before {
+    animation: shore-mist 19s ease-in-out -7s infinite alternate;
+  }
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-atmosphere::after {
+    animation: shore-glints 5.7s ease-in-out -3s infinite alternate;
+  }
+  @keyframes shore-waves {
+    from { transform:translateX(-.32%) scaleY(.975); }
+    to { transform:translateX(.48%) scaleY(1.025); }
+  }
+  @keyframes shore-needles {
+    0%, 18% { transform:rotate(-.28deg); }
+    68% { transform:rotate(.65deg); }
+    100% { transform:rotate(.38deg); }
+  }
+  @keyframes shore-breeze {
+    0%, 12% { transform:skewX(-1.1deg); }
+    72% { transform:skewX(1.35deg); }
+    100% { transform:skewX(.9deg); }
+  }
+  @keyframes shore-mist {
+    from { transform:translateX(-1.6%); opacity:.70; }
+    to { transform:translateX(2%); opacity:1; }
+  }
+  @keyframes shore-glints {
+    from { transform:translate(-.5%,-.8%) scaleX(.97); opacity:.48; }
+    to { transform:translate(.7%,1%) scaleX(1.035); opacity:.92; }
+  }
+}
 /* Chosen morning coffee has a subtle trail above the already illustrated
    kettle. Its visibility follows the temporary time preview without adding
    a second scene, new controls, sound, persistence or heat certification. */

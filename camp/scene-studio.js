@@ -128,6 +128,9 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   return `<section class="studio-scene" data-studio-time="${view.time}" data-studio-variant="${view.variant}" aria-label="キャンプ風景のプレビュー">
     <div class="world-frame" data-season="${season}" data-fire-glow="${fireGlow}" data-lantern-glow="${lanternGlow}" data-table-placed="${placed.some(item=>item.id==="table")}" style="${anchors}">
       <img class="studio-image" src="./world/lake.webp?v=aa8b5e170fca" width="1536" height="1024" alt="松の木陰から、草地と湖の向こうに森と雪の残る山並みを望むキャンプサイト" decoding="async">
+      <div class="world-shore-motion" aria-hidden="true">
+        <div class="shore-photo-plane"><i class="shore-water"></i><i class="shore-pine"></i><i class="shore-reeds"></i></div>
+      </div>
       <div class="world-tint"></div><div class="world-atmosphere" aria-hidden="true"></div><div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
       ${packing?`<img class="world-pack" src="${asset(packing)}" alt="${packing==="pack"?"背負って運ぶ荷物":"車に積む収納箱"}">`:""}
       ${objects}${markers}
@@ -146,6 +149,11 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
 let observedScene=null;
 let sceneObserver=null;
 let reducedMotion=null;
+let frameInView=false;
+
+function syncSceneVisibility(){
+  if(observedScene)observedScene.dataset.inView=String(frameInView&&!document.hidden);
+}
 
 function finishPlacementOnReduce({matches}){
   if(!matches||!observedScene)return;
@@ -160,21 +168,26 @@ export function observeCampScene(root){
   if(scene===observedScene)return;
   sceneObserver?.disconnect();
   observedScene=scene;
+  frameInView=false;
   if(!scene)return;
+  scene.style.setProperty("--lake-photo",`url("${scene.querySelector(".studio-image").src}")`);
+  syncSceneVisibility();
   if(!reducedMotion){
     reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotion.addEventListener("change",finishPlacementOnReduce);
+    document.addEventListener("visibilitychange",syncSceneVisibility);
   }
   const lowPower=navigator.connection?.saveData||navigator.hardwareConcurrency<=2||navigator.deviceMemory<=2;
   scene.dataset.motionQuality=lowPower?"still":"normal";
-  if(!("IntersectionObserver" in window)){
-    scene.dataset.inView="true";
-    return;
-  }
+  if(!("IntersectionObserver" in window))return;
   sceneObserver??=new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.target===observedScene)entry.target.dataset.inView=String(entry.isIntersecting);
-  });
-  sceneObserver.observe(scene);
+    for(const entry of entries){
+      if(entry.target.parentElement!==observedScene)continue;
+      frameInView=entry.isIntersecting&&entry.intersectionRatio>0;
+      syncSceneVisibility();
+    }
+  },{threshold:[0,.001]});
+  sceneObserver.observe(scene.querySelector(".world-frame"));
 }
 
 function canAnimate(scene){
@@ -340,7 +353,7 @@ export function syncMobileWorldFeedback(root,change=null){
   const miniLayers=thumbnailLayers.get(miniature);
   const desired=new Set();
   for(const layer of frame.children){
-    if(layer.dataset.siteStep||layer.dataset.departing||layer.classList.contains("world-caption"))continue;
+    if(layer.dataset.siteStep||layer.dataset.departing||layer.matches(".world-caption,.world-shore-motion"))continue;
     let visual=miniLayers.get(layer);
     if(!visual){
       visual=layer.classList.contains("world-object")?sceneryCopy(layer):layer.cloneNode(true);
