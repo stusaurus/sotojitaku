@@ -357,19 +357,39 @@ async function testMotion(cores) {
     assert.equal(await page.locator(".studio-mobile-feedback-preview .world-shore-motion").count(),0);
     if(cores===4){
       await waitShore();
-      assert.equal(await shoreCount(),5,"three photographic details, bank haze and reflections");
+      assert.equal(await shoreCount(),1,"one shared clock drives the shore");
+      const movement=await frame.evaluate(async el=>{
+        const landscape=el.querySelector(".world-landscape");
+        const clock=landscape.getAnimations().find(a=>a.animationName==="shore-clock");
+        clock.pause();
+        await clock.ready;
+        const sample=ms=>{
+          clock.currentTime=ms;
+          const air=el.querySelector(".world-atmosphere");
+          return [...el.querySelectorAll(".shore-photo-plane > i")].map(p=>getComputedStyle(p).transform)
+            .concat(getComputedStyle(air,"::before").opacity,getComputedStyle(air,"::after").opacity);
+        };
+        const first=sample(1400),second=sample(5100);
+        clock.play();
+        return first.map((v,i)=>v!==second[i]);
+      });
+      assert.deepEqual(movement,[true,true,true,true,true],"waves, pine, reeds, haze and glints all move");
       await page.emulateMedia({reducedMotion:"reduce"});
       assert.equal(await shoreCount(),0);
       await page.emulateMedia({reducedMotion:"no-preference"});
       await waitShore();
-      assert.equal(await shoreCount(),5);
+      assert.equal(await shoreCount(),1);
       await page.locator('[data-experience="easy"]').scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector(".studio-scene").dataset.inView==="false");
       assert.equal(await steam.evaluate(el=>getComputedStyle(el,"::before").animationName),"none");
       assert.equal(await shoreCount(),0,"scrolling the primary photograph away stops its motion");
       await frame.scrollIntoViewIfNeeded();
       await waitShore();
-      assert.equal(await shoreCount(),5);
+      assert.equal(await shoreCount(),1);
+      await page.setViewportSize({width:1440,height:900});
+      await page.waitForFunction(()=>!document.querySelector(".studio-mobile-feedback-preview").firstElementChild);
+      await page.setViewportSize({width:390,height:844});
+      await page.waitForSelector('.studio-mobile-feedback-preview [data-mini-role="kettle"]',{state:"attached"});
     }else{
       assert.equal(await scene.getAttribute("data-shore-play"),null);
       assert.equal(await shoreCount(),0);

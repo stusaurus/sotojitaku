@@ -509,46 +509,41 @@
   --mist-light:#97b1c322; --water-light:#93b2d31b; --crest-light:#b8d5eb60;
   --glint-left:40%; --glint-width:32%;
 }
+/* These details travel less than a pixel between adjacent samples. A single
+   stepped phase updates the five surfaces together, including after an input
+   pause. Integer wave frequencies meet seamlessly at the end of the loop. */
+@property --shore-phase {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
 @media (prefers-reduced-motion:no-preference) {
-  .studio-scene[data-shore-play] .world-shore-motion {
-    display:block;
+  .studio-scene[data-shore-play] .world-landscape {
+    animation:shore-clock 96s steps(480,end) infinite;
   }
-  .shore-water { animation: shore-waves 6.4s ease-in-out -2s infinite alternate; }
-  .shore-pine { animation: shore-needles 8.7s ease-in-out -1s infinite alternate; }
-  .shore-reeds { animation: shore-breeze 5.3s ease-in-out -3s infinite alternate; }
+  .studio-scene[data-shore-play="paused"] .world-landscape { animation-play-state:paused; }
+  .studio-scene[data-shore-play] .world-shore-motion { display:block; }
+  .shore-water {
+    --wave: sin(var(--shore-phase) * 8 + 24deg);
+    transform:translateX(calc(.1% + .4% * var(--wave))) scaleY(calc(1 + .025 * var(--wave)));
+  }
+  .shore-pine {
+    transform:rotate(calc(.16deg + .43deg * sin(var(--shore-phase) * 6 - 32deg) + .14deg * sin(var(--shore-phase) * 11)));
+  }
+  .shore-reeds {
+    transform:skewX(calc(.1deg + 1.1deg * sin(var(--shore-phase) * 9 + 65deg) + .22deg * sin(var(--shore-phase) * 16)));
+  }
   .studio-scene[data-shore-play] .world-atmosphere::before {
-    animation: shore-mist 19s ease-in-out -7s infinite alternate;
+    --drift: sin(var(--shore-phase) * 2 - 33deg);
+    transform:translateX(calc(1.8% * var(--drift)));
+    opacity:calc(.85 + .15 * var(--drift));
   }
   .studio-scene[data-shore-play] .world-atmosphere::after {
-    animation: shore-glints 5.7s ease-in-out -3s infinite alternate;
+    --glint: sin(var(--shore-phase) * 8 - 36deg);
+    transform:translate(calc(.64% * var(--glint)),calc(.9% * var(--glint))) scaleX(calc(1 + .03 * var(--glint)));
+    opacity:calc(.7 + .22 * var(--glint));
   }
-  .studio-scene[data-shore-play="paused"] .shore-photo-plane > i,
-  .studio-scene[data-shore-play="paused"] .world-atmosphere::before,
-  .studio-scene[data-shore-play="paused"] .world-atmosphere::after {
-    animation-play-state:paused;
-  }
-  @keyframes shore-waves {
-    from { transform:translateX(-.32%) scaleY(.975); }
-    to { transform:translateX(.48%) scaleY(1.025); }
-  }
-  @keyframes shore-needles {
-    0%, 18% { transform:rotate(-.28deg); }
-    68% { transform:rotate(.65deg); }
-    100% { transform:rotate(.38deg); }
-  }
-  @keyframes shore-breeze {
-    0%, 12% { transform:skewX(-1.1deg); }
-    72% { transform:skewX(1.35deg); }
-    100% { transform:skewX(.9deg); }
-  }
-  @keyframes shore-mist {
-    from { transform:translateX(-1.6%); opacity:.70; }
-    to { transform:translateX(2%); opacity:1; }
-  }
-  @keyframes shore-glints {
-    from { transform:translate(-.5%,-.8%) scaleX(.97); opacity:.48; }
-    to { transform:translate(.7%,1%) scaleX(1.035); opacity:.92; }
-  }
+  @keyframes shore-clock { from { --shore-phase:0deg; } to { --shore-phase:1turn; } }
 }
 /* Chosen morning coffee has a subtle trail above the already illustrated
    kettle. Its visibility follows the temporary time preview without adding

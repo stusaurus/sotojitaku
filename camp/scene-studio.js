@@ -371,6 +371,7 @@ export function updateQuestionScene(container,html){
 
 // The mapping belongs to this thumbnail. Leaving question six releases it.
 const thumbnailLayers=new WeakMap();
+let thumbnailLayout;
 
 /**
  * An inert, cached-image copy of the live scene. It is only presented beside the
@@ -381,6 +382,27 @@ export function syncMobileWorldFeedback(root,change=null){
   const preview=root.querySelector(".studio-mobile-feedback-preview");
   const scene=root.querySelector(".sim-visual .studio-scene");
   if(!preview||!scene)return;
+  if(change){
+    const status=root.querySelector(".studio-mobile-feedback-count");
+    if(status){
+      // textContent avoids interpreting localized option labels as markup.
+      status.textContent=change.label+(change.selected?"を追加":"を解除")+
+        "（計"+change.count+"件）";
+      status.closest(".studio-mobile-feedback")?.setAttribute(
+        "data-choice-feedback",change.selected?"add":"remove");
+    }
+  }
+
+  // The sticky preview exists in the mobile and short-landscape layouts.
+  // A resize into either layout must immediately show the current choices.
+  if(!thumbnailLayout){
+    thumbnailLayout=matchMedia("(max-width: 900px) and (orientation: portrait), (max-width: 960px) and (max-height: 540px) and (orientation: landscape)");
+    thumbnailLayout.addEventListener("change",()=>syncMobileWorldFeedback(document));
+  }
+  if(!thumbnailLayout.matches){
+    if(preview.firstElementChild)preview.replaceChildren();
+    return;
+  }
   const frame=scene.querySelector(".world-frame");
   let miniature=preview.firstElementChild;
   if(!miniature){
@@ -409,15 +431,5 @@ export function syncMobileWorldFeedback(root,change=null){
   for(const layer of desired){
     if(layer!==cursor)miniature.insertBefore(layer,cursor);
     cursor=layer.nextElementSibling;
-  }
-  if(change){
-    const status=root.querySelector(".studio-mobile-feedback-count");
-    if(status){
-      // textContent avoids interpreting localized option labels as markup.
-      status.textContent=change.label+(change.selected?"を追加":"を解除")+
-        "（計"+change.count+"件）";
-      status.closest(".studio-mobile-feedback")?.setAttribute(
-        "data-choice-feedback",change.selected?"add":"remove");
-    }
   }
 }
