@@ -891,7 +891,7 @@
 }
 .world-flame-tip { display: none; }
 @media(prefers-reduced-motion:no-preference) {
-  .studio-scene[data-in-view="true"][data-motion-quality="normal"] [data-inspect="fire_pit"] > img {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] [data-inspect="fire_pit"] > .world-surface {
     clip-path: inset(31% 0 0);
   }
   .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-flame-tip {
