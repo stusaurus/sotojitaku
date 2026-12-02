@@ -4,6 +4,8 @@ import { chromium, webkit } from "playwright";
 
 // Serve each revision separately, then run with both origins (see README).
 const engine = process.env.STUDIO_ENGINE || "chromium";
+const lighting = process.env.STUDIO_TIME || "morning";
+assert(["morning", "evening", "night"].includes(lighting), "Unknown lighting preview");
 const urls = {before: process.env.PLACEMENT_BASELINE, after: process.env.CAMP_BASE};
 const revisions = Object.keys(urls).filter(key => urls[key]);
 assert(revisions.length, "Set CAMP_BASE or PLACEMENT_BASELINE");
@@ -57,7 +59,7 @@ async function visit(revision, width, round) {
       else await page.mouse.click(p.x,p.y);
     }
     const marker = id => '[data-place-experience="' + id + '"]';
-    const time = '[data-scene-preview="morning"]';
+    const time = '[data-scene-preview="' + lighting + '"]';
     await press("#main [data-start]");
     await press('[data-answer="family"]');
     await press("[data-next]"); await press("[data-next]");
