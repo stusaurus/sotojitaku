@@ -2,67 +2,6 @@
   "version": 1,
   "products": [
     {
-      "category": "burner",
-      "itemCode": "cheeky:10427303",
-      "model": "ST-350",
-      "query": "ST-350",
-      "family": "burner-st-350",
-      "name": "SOTO レギュレーターストーブ TriTrail ST-350",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 8100,
-      "spec": {
-        "fuel_type": "CB",
-        "ignition_type": "圧電点火方式",
-        "weight": 135
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/cheeky/u523500/",
-        "specification": "https://shop.shinfuji.co.jp/products/st-350",
-        "fields": {
-          "fuel_type": "https://shop.shinfuji.co.jp/products/st-350",
-          "ignition_type": "https://shop.shinfuji.co.jp/products/st-350",
-          "weight": "https://shop.shinfuji.co.jp/products/st-350"
-        }
-      },
-      "scores": {
-        "fit": 0.94,
-        "beginner": 0.9,
-        "comfort": 0.78,
-        "portability": 1,
-        "value": 0.84,
-        "trust": 0.97
-      },
-      "traits": [
-        "compact",
-        "value"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-11-27T09:03:46.296963+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 45970539055",
-      "itemUrl": "https://item.rakuten.co.jp/cheeky/u523500/",
-      "specSummary": "約135g / CB缶 / 圧電点火方式 / 屋外専用。",
-      "identityTerms": [
-        "レギュレーターストーブ",
-        "TriTrail",
-        "ST-350"
-      ],
-      "lookupName": true,
-      "brand": "SOTO",
-      "price": 8100,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00s4gao.7cx6m1c7.g00s4gao.7cx6n30e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcheeky%2Fu523500%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcheeky%2Fi%2F10427303%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cheeky/cabinet/23251-23500/u523500.jpg?_ex=128x128",
-      "verifiedAt": "2026-11-27T09:03:46.296963+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "led_lantern",
       "itemCode": "sorabostore:10004141",
       "model": "2000038854",
@@ -239,352 +178,6 @@
       "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r0loo.7cx6md7f.g00r0loo.7cx6n3c8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpassageshop%2F10012178%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpassageshop%2Fi%2F10012178%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
       "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/passageshop/cabinet/kihon35/p10012178-rankin.jpg?_ex=128x128",
       "verifiedAt": "2026-11-29T07:56:31.002338+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "sleeping_bag",
-      "itemCode": "naturum-outdoor:10241000",
-      "model": "2000034774",
-      "query": "2000034774",
-      "family": "coleman-2000034774",
-      "name": "コールマン Coleman シュラフ パフォーマーIII/C5 オレンジ 2000034774",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 6380,
-      "spec": {
-        "comfort_temperature": 5,
-        "weight": 1400,
-        "packed_size": "φ24×41cm"
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
-        "specification": "https://ec.coleman.co.jp/category/240/2000034774.html",
-        "fields": {
-          "comfort_temperature": "https://ec.coleman.co.jp/category/240/2000034774.html",
-          "weight": "https://ec.coleman.co.jp/category/240/2000034774.html",
-          "packed_size": "https://ec.coleman.co.jp/category/240/2000034774.html"
-        }
-      },
-      "scores": {
-        "fit": 0.9,
-        "beginner": 0.85,
-        "comfort": 0.85,
-        "portability": 0.55,
-        "value": 0.8,
-        "trust": 0.9
-      },
-      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
-      "specSummary": "快適使用温度5℃以上 / 約1.4kg / 収納φ24×41cm。現地の最低気温を必ず確認。",
-      "identityTerms": [
-        "パフォーマーIII/C5",
-        "2000034774"
-      ],
-      "traits": [
-        "value",
-        "easy"
-      ],
-      "price": 5490,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F2941537%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10241000%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/029415/37_1.jpg?_ex=128x128",
-      "reviewCount": null,
-      "reviewAverage": null,
-      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "tent",
-      "itemCode": "naturum-outdoor:10712574",
-      "model": "2206745",
-      "query": "2206745",
-      "family": "tent-2206745",
-      "name": "Coleman タフドーム VI/3025 2206745",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 37680,
-      "spec": {
-        "capacity": 5,
-        "weight": 9000,
-        "packed_size": "約φ23×70cm"
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
-        "specification": "https://ec.coleman.co.jp/item/2206745.html",
-        "fields": {
-          "capacity": "https://ec.coleman.co.jp/item/2206745.html",
-          "weight": "https://ec.coleman.co.jp/item/2206745.html",
-          "packed_size": "https://ec.coleman.co.jp/item/2206745.html"
-        }
-      },
-      "scores": {
-        "fit": 0.98,
-        "beginner": 0.95,
-        "comfort": 0.9,
-        "portability": 0.38,
-        "value": 0.86,
-        "trust": 0.96
-      },
-      "traits": [
-        "balanced"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
-      "specSummary": "定員4〜5人 / 約9kg / 収納約φ23×70cm。アルミ合金メインポールの定番ドーム。",
-      "identityTerms": [
-        "タフドーム",
-        "2206745"
-      ],
-      "price": 37680,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3454294%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10712574%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/034542/94_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "chair",
-      "itemCode": "naturum-outdoor:10639044",
-      "model": "2190857",
-      "query": "2190857",
-      "family": "chair-2190857",
-      "name": "Coleman ヒーリングチェアNX オリーブ 2190857",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 5280,
-      "spec": {
-        "weight": 2500,
-        "packed_size": "約25×14×65cm",
-        "load_capacity": 100
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
-        "specification": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
-        "fields": {
-          "weight": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
-          "packed_size": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
-          "load_capacity": "https://ec.coleman.co.jp/category/CAMP/2190857.html"
-        }
-      },
-      "scores": {
-        "fit": 0.96,
-        "beginner": 0.96,
-        "comfort": 0.96,
-        "portability": 0.66,
-        "value": 0.88,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "comfort"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
-      "specSummary": "約2.5kg / 収納約25×14×65cm / 耐荷重約100kg。背もたれも折れて比較的コンパクト。",
-      "identityTerms": [
-        "ヒーリングチェアNX",
-        "2190857"
-      ],
-      "price": 5280,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3360729%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10639044%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/033607/29_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "cooler",
-      "itemCode": "naturum-outdoor:10744086",
-      "model": "2238149",
-      "query": "2238149",
-      "family": "cooler-2238149",
-      "name": "Coleman アルティメイトアイスクーラーII 25L アイスブルー 2238149",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 6990,
-      "spec": {
-        "capacity_l": 25,
-        "weight": 1300
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000041/",
-        "specification": "https://ec.coleman.co.jp/category/NEWPRODUCT/2238149.html",
-        "fields": {
-          "capacity_l": "https://ec.coleman.co.jp/category/NEWPRODUCT/2238149.html",
-          "weight": "https://ec.coleman.co.jp/category/NEWPRODUCT/2238149.html"
-        }
-      },
-      "scores": {
-        "fit": 0.97,
-        "beginner": 0.96,
-        "comfort": 0.94,
-        "portability": 0.9,
-        "value": 0.92,
-        "trust": 0.96
-      },
-      "traits": [
-        "comfort",
-        "compact",
-        "value"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000041/",
-      "specSummary": "容量約25L / 約1.3kg。",
-      "identityTerms": [
-        "アルティメイトアイスクーラーII",
-        "25L",
-        "2238149"
-      ],
-      "price": 6990,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F10000041%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10744086%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/100000/41_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "fire_pit",
-      "itemCode": "kanedestore:10014957",
-      "model": "2000037404",
-      "query": "2000037404",
-      "family": "fire_pit-2000037404",
-      "name": "Coleman ファイアーディスクソロ 2000037404",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4869,
-      "spec": {
-        "weight": 900,
-        "packed_size": "約φ32×10cm",
-        "capacity": 1
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
-        "specification": "https://ec.coleman.co.jp/item/2000037404.html",
-        "fields": {
-          "weight": "https://ec.coleman.co.jp/item/2000037404.html",
-          "packed_size": "https://ec.coleman.co.jp/item/2000037404.html"
-        }
-      },
-      "scores": {
-        "fit": 0.93,
-        "beginner": 0.97,
-        "comfort": 0.76,
-        "portability": 0.98,
-        "value": 0.94,
-        "trust": 0.95
-      },
-      "traits": [
-        "compact",
-        "easy",
-        "value"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
-      "itemUrl": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
-      "specSummary": "約0.9kg / 収納約φ32×10cm。火気ルールと消火用品を確認。",
-      "identityTerms": [
-        "ファイアーディスクソロ"
-      ],
-      "price": 5299,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upfzo.7cx6m64d.g00upfzo.7cx6nddd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanedestore%2Fkaaaf5196875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkanedestore%2Fi%2F10014957%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kanedestore/cabinet/onesell024/kaaaf5196875_0.jpg?_ex=128x128",
-      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "hot_sandwich_maker",
-      "itemCode": "sorabostore:10004146",
-      "model": "1709435",
-      "query": "1709435",
-      "family": "hot_sandwich_maker-1709435",
-      "name": "Coleman ホットサンドイッチクッカー 1709435",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4011,
-      "spec": {
-        "heat_source": "direct_flame",
-        "weight": 550
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-        "specification": "https://ec.coleman.co.jp/item/1709435.html",
-        "fields": {
-          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
-          "weight": "https://ec.coleman.co.jp/item/1709435.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.96,
-        "comfort": 0.9,
-        "portability": 0.9,
-        "value": 0.82,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "compact"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
-      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
-      "identityTerms": [
-        "ホットサンド",
-        "クッカー"
-      ],
-      "lookupName": true,
-      "brand": "Coleman",
-      "price": 4591,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
-      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
     },
@@ -1001,6 +594,413 @@
       "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "sleeping_bag",
+      "itemCode": "naturum-outdoor:10241000",
+      "model": "2000034774",
+      "query": "2000034774",
+      "family": "coleman-2000034774",
+      "name": "コールマン Coleman シュラフ パフォーマーIII/C5 オレンジ 2000034774",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 6380,
+      "spec": {
+        "comfort_temperature": 5,
+        "weight": 1400,
+        "packed_size": "φ24×41cm"
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
+        "specification": "https://ec.coleman.co.jp/category/240/2000034774.html",
+        "fields": {
+          "comfort_temperature": "https://ec.coleman.co.jp/category/240/2000034774.html",
+          "weight": "https://ec.coleman.co.jp/category/240/2000034774.html",
+          "packed_size": "https://ec.coleman.co.jp/category/240/2000034774.html"
+        }
+      },
+      "scores": {
+        "fit": 0.9,
+        "beginner": 0.85,
+        "comfort": 0.85,
+        "portability": 0.55,
+        "value": 0.8,
+        "trust": 0.9
+      },
+      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
+      "specSummary": "快適使用温度5℃以上 / 約1.4kg / 収納φ24×41cm。現地の最低気温を必ず確認。",
+      "identityTerms": [
+        "パフォーマーIII/C5",
+        "2000034774"
+      ],
+      "traits": [
+        "value",
+        "easy"
+      ],
+      "price": 5490,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F2941537%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10241000%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/029415/37_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "tent",
+      "itemCode": "naturum-outdoor:10712574",
+      "model": "2206745",
+      "query": "2206745",
+      "family": "tent-2206745",
+      "name": "Coleman タフドーム VI/3025 2206745",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 37680,
+      "spec": {
+        "capacity": 5,
+        "weight": 9000,
+        "packed_size": "約φ23×70cm"
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+        "specification": "https://ec.coleman.co.jp/item/2206745.html",
+        "fields": {
+          "capacity": "https://ec.coleman.co.jp/item/2206745.html",
+          "weight": "https://ec.coleman.co.jp/item/2206745.html",
+          "packed_size": "https://ec.coleman.co.jp/item/2206745.html"
+        }
+      },
+      "scores": {
+        "fit": 0.98,
+        "beginner": 0.95,
+        "comfort": 0.9,
+        "portability": 0.38,
+        "value": 0.86,
+        "trust": 0.96
+      },
+      "traits": [
+        "balanced"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+      "specSummary": "定員4〜5人 / 約9kg / 収納約φ23×70cm。アルミ合金メインポールの定番ドーム。",
+      "identityTerms": [
+        "タフドーム",
+        "2206745"
+      ],
+      "price": 37680,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3454294%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10712574%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/034542/94_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "chair",
+      "itemCode": "naturum-outdoor:10639044",
+      "model": "2190857",
+      "query": "2190857",
+      "family": "chair-2190857",
+      "name": "Coleman ヒーリングチェアNX オリーブ 2190857",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 5280,
+      "spec": {
+        "weight": 2500,
+        "packed_size": "約25×14×65cm",
+        "load_capacity": 100
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
+        "specification": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
+        "fields": {
+          "weight": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
+          "packed_size": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
+          "load_capacity": "https://ec.coleman.co.jp/category/CAMP/2190857.html"
+        }
+      },
+      "scores": {
+        "fit": 0.96,
+        "beginner": 0.96,
+        "comfort": 0.96,
+        "portability": 0.66,
+        "value": 0.88,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "comfort"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
+      "specSummary": "約2.5kg / 収納約25×14×65cm / 耐荷重約100kg。背もたれも折れて比較的コンパクト。",
+      "identityTerms": [
+        "ヒーリングチェアNX",
+        "2190857"
+      ],
+      "price": 5280,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3360729%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10639044%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/033607/29_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "cooler",
+      "itemCode": "naturum-outdoor:10744086",
+      "model": "2238149",
+      "query": "2238149",
+      "family": "cooler-2238149",
+      "name": "Coleman アルティメイトアイスクーラーII 25L アイスブルー 2238149",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 6990,
+      "spec": {
+        "capacity_l": 25,
+        "weight": 1300
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000041/",
+        "specification": "https://ec.coleman.co.jp/category/NEWPRODUCT/2238149.html",
+        "fields": {
+          "capacity_l": "https://ec.coleman.co.jp/category/NEWPRODUCT/2238149.html",
+          "weight": "https://ec.coleman.co.jp/category/NEWPRODUCT/2238149.html"
+        }
+      },
+      "scores": {
+        "fit": 0.97,
+        "beginner": 0.96,
+        "comfort": 0.94,
+        "portability": 0.9,
+        "value": 0.92,
+        "trust": 0.96
+      },
+      "traits": [
+        "comfort",
+        "compact",
+        "value"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-11-30T08:58:52.920781+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46386300840",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000041/",
+      "specSummary": "容量約25L / 約1.3kg。",
+      "identityTerms": [
+        "アルティメイトアイスクーラーII",
+        "25L",
+        "2238149"
+      ],
+      "price": 6990,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F10000041%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10744086%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/100000/41_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-11-30T08:58:52.920781+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "fire_pit",
+      "itemCode": "kanedestore:10014957",
+      "model": "2000037404",
+      "query": "2000037404",
+      "family": "fire_pit-2000037404",
+      "name": "Coleman ファイアーディスクソロ 2000037404",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4869,
+      "spec": {
+        "weight": 900,
+        "packed_size": "約φ32×10cm",
+        "capacity": 1
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
+        "specification": "https://ec.coleman.co.jp/item/2000037404.html",
+        "fields": {
+          "weight": "https://ec.coleman.co.jp/item/2000037404.html",
+          "packed_size": "https://ec.coleman.co.jp/item/2000037404.html"
+        }
+      },
+      "scores": {
+        "fit": 0.93,
+        "beginner": 0.97,
+        "comfort": 0.76,
+        "portability": 0.98,
+        "value": 0.94,
+        "trust": 0.95
+      },
+      "traits": [
+        "compact",
+        "easy",
+        "value"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-02T22:00:30.781846+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46980394122",
+      "itemUrl": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
+      "specSummary": "約0.9kg / 収納約φ32×10cm。火気ルールと消火用品を確認。",
+      "identityTerms": [
+        "ファイアーディスクソロ"
+      ],
+      "price": 5299,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upfzo.7cx6m64d.g00upfzo.7cx6nddd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanedestore%2Fkaaaf5196875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkanedestore%2Fi%2F10014957%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kanedestore/cabinet/onesell024/kaaaf5196875_0.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-02T22:00:30.781846+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "hot_sandwich_maker",
+      "itemCode": "sorabostore:10004146",
+      "model": "1709435",
+      "query": "1709435",
+      "family": "hot_sandwich_maker-1709435",
+      "name": "Coleman ホットサンドイッチクッカー 1709435",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4011,
+      "spec": {
+        "heat_source": "direct_flame",
+        "weight": 550
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+        "specification": "https://ec.coleman.co.jp/item/1709435.html",
+        "fields": {
+          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
+          "weight": "https://ec.coleman.co.jp/item/1709435.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.96,
+        "comfort": 0.9,
+        "portability": 0.9,
+        "value": 0.82,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "compact"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-02T22:00:30.781846+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 46980394122",
+      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
+      "identityTerms": [
+        "ホットサンド",
+        "クッカー"
+      ],
+      "lookupName": true,
+      "brand": "Coleman",
+      "price": 4089,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-02T22:00:30.781846+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "burner",
+      "itemCode": "cheeky:10427303",
+      "model": "ST-350",
+      "query": "ST-350",
+      "family": "burner-st-350",
+      "name": "SOTO レギュレーターストーブ TriTrail ST-350",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 8100,
+      "spec": {
+        "fuel_type": "CB",
+        "ignition_type": "圧電点火方式",
+        "weight": 135
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/cheeky/u523500/",
+        "specification": "https://shop.shinfuji.co.jp/products/st-350",
+        "fields": {
+          "fuel_type": "https://shop.shinfuji.co.jp/products/st-350",
+          "ignition_type": "https://shop.shinfuji.co.jp/products/st-350",
+          "weight": "https://shop.shinfuji.co.jp/products/st-350"
+        }
+      },
+      "scores": {
+        "fit": 0.94,
+        "beginner": 0.9,
+        "comfort": 0.78,
+        "portability": 1,
+        "value": 0.84,
+        "trust": 0.97
+      },
+      "traits": [
+        "compact",
+        "value"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-11-27T09:03:46.296963+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 45970539055",
+      "itemUrl": "https://item.rakuten.co.jp/cheeky/u523500/",
+      "specSummary": "約135g / CB缶 / 圧電点火方式 / 屋外専用。",
+      "identityTerms": [
+        "レギュレーターストーブ",
+        "TriTrail",
+        "ST-350"
+      ],
+      "lookupName": true,
+      "brand": "SOTO",
+      "price": 8100,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00s4gao.7cx6m1c7.g00s4gao.7cx6n30e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcheeky%2Fu523500%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcheeky%2Fi%2F10427303%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cheeky/cabinet/23251-23500/u523500.jpg?_ex=128x128",
+      "verifiedAt": "2026-11-27T09:03:46.296963+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "ok",
@@ -1040,7 +1040,12 @@
     "led_lantern:2218364": "exact_item_not_found",
     "fire_pit:ST-032RS": "rate_limited",
     "tent:2000038429": "exact_item_not_found",
-    "tent:2185614": "exact_item_not_found"
+    "tent:2185614": "exact_item_not_found",
+    "sleeping_bag:2000034774": "seller_browser_fetch_failed",
+    "tent:2206745": "seller_browser_fetch_failed",
+    "chair:2190857": "seller_browser_fetch_failed",
+    "cooler:2238149": "seller_browser_fetch_failed",
+    "burner:ST-350": "seller_browser_fetch_failed"
   },
-  "updatedAt": "2026-12-01T16:38:39.627509+00:00"
+  "updatedAt": "2026-12-02T22:02:59.581257+00:00"
 }
