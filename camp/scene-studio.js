@@ -61,6 +61,33 @@ const seats = [[33,86,10.5,"mirrored-near"],[82,75,7.9,"original"],[16,80,8.6,"m
 // The transparent WebPs are tightly cropped. Reserving their real aspect ratios
 // keeps both the photographic prop and its cast shadow anchored before decode.
 const dimensions = {tent:[435,282],chair:[270,321],table:[364,234],kettle:[315,420],fire_pit:[274,240],led_lantern:[195,420]};
+// Positions on the ground use the existing contact points. Elevations are
+// percentages of the camera width, like the photographed equipment.
+const localLights = [
+  {key:"fire", prop:"fire_pit", elevation:5.1, reach:39},
+  {key:"lamp", prop:"led_lantern", elevation:2.3, reach:32}
+];
+function lightOnProp(light, item, onTable) {
+  const [, , sourceX, sourceY] = props[light.prop];
+  const dx = sourceX - item.x;
+  const dy = (sourceY - item.y) * 1.45;
+  const distance = Math.hypot(Math.max(0, Math.abs(dx) - item.width * .34), dy);
+  const strength = Math.max(0, 1 - (distance / light.reach) ** 2) ** 2;
+  const [artWidth, artHeight] = dimensions[item.id];
+  const height = item.width * artHeight / artWidth;
+  const lift = onTable ? props.table[4] * .49 : 0;
+  const v = Math.max(14, Math.min(115, 100 - 100 * (light.elevation - lift) / height));
+  // The near and left chairs use reversed photographs. Light arrives from
+  // the same side in world space, irrespective of their texture orientation.
+  const mirrored = item.id === "chair" && item.chairPose.startsWith("mirrored");
+  const u = (dx > 0) !== mirrored ? 104 : -4;
+  const length = Math.max(1, Math.hypot(dx, dy));
+  const cast = onTable ? .29 : .80;
+  const projection = `matrix(1,0,${(dx / length * cast).toFixed(3)},${(dy / length * cast * .42).toFixed(3)},0,0)`;
+  const prefix = "--" + light.key;
+  return {shadowStrength: item.id === light.prop ? 0 : strength, css:
+    `${prefix}-weight:${strength.toFixed(3)};${prefix}-u:${u}%;${prefix}-v:${v.toFixed(1)}%;${prefix}-shadow:${projection}`};
+}
 // Put flags, steam and pools of light on the same coordinates as their props.
 // Heights measured on a sprite use frame-width units; ground positions use frame-height percentages.
 const anchors = [
@@ -109,9 +136,13 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   // The fire photograph contains a real flame. Keep the planning row, but never
   // put that photograph on the ground when the engine blocks the activity.
   const placed=items.filter(item=>!item.deferred&&(item.id!=="fire_pit"||fireGlow));
-  const objects=placed.map(({id,name,x,y,width,chairPose,statusKey})=>{
+  const tablePlaced=placed.some(item=>item.id==="table");
+  const objects=placed.map(item=>{
+    const {id,name,x,y,width,chairPose,statusKey}=item;
     const [w,h]=dimensions[id];
-    return `<button class="world-object" data-deferred="false" data-plan-status="${statusKey}"${id==="chair"?` data-chair-pose="${chairPose}"`:""} type="button" data-inspect="${id}" aria-label="${name}の準備を確認" style="--x:${x}%;--y:${y}%;--w:${width}%;--visual-width:${width}cqw;--art:url('${asset(id)}');--ratio:${w}/${h}"><img alt="" src="${asset(id)}" width="${w}" height="${h}">${id==="fire_pit"?'<span class="world-flame-tip" aria-hidden="true"></span>':""}</button>`;
+    const [fire,lamp]=localLights.map(light=>lightOnProp(light,item,id==="kettle"&&tablePlaced));
+    const keyLight=fire.shadowStrength>lamp.shadowStrength?"fire":"lamp";
+    return `<button class="world-object" data-deferred="false" data-plan-status="${statusKey}"${id==="chair"?` data-chair-pose="${chairPose}"`:""} type="button" data-inspect="${id}" aria-label="${name}の準備を確認" style="--x:${x}%;--y:${y}%;--w:${width}%;--visual-width:${width}cqw;--art:url('${asset(id)}');--ratio:${w}/${h};${fire.css};${lamp.css};--key-shadow:var(--${keyLight}-shadow)"><span class="world-surface"><img alt="" src="${asset(id)}" width="${w}" height="${h}"></span>${id==="fire_pit"?'<span class="world-flame-tip" aria-hidden="true"></span>':""}</button>`;
   }).join("");
   const editing=step===5&&!review;
   const placingTent=step===3&&!review;
@@ -126,7 +157,7 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   const packing=step>=4 ? (answers.transport==="no_car"?"pack":"trunk") : null;
   const budget=step===6&&cost ? `道具の概算 ¥${cost.total.toLocaleString("ja-JP")} ／ ${cost.limit===null?"上限設定なし":"予算 ¥"+cost.limit.toLocaleString("ja-JP")}` : "";
   return `<section class="studio-scene" data-studio-time="${view.time}" data-studio-variant="${view.variant}" aria-label="キャンプ風景のプレビュー">
-    <div class="world-frame" data-season="${season}" data-fire-glow="${fireGlow}" data-lantern-glow="${lanternGlow}" data-table-placed="${placed.some(item=>item.id==="table")}" style="${anchors}">
+    <div class="world-frame" data-season="${season}" data-fire-glow="${fireGlow}" data-lantern-glow="${lanternGlow}" data-table-placed="${tablePlaced}" style="${anchors}">
       <div class="world-landscape">
         <img class="studio-image" src="./world/lake.webp?v=aa8b5e170fca" width="1536" height="1024" alt="松の木陰から、草地と湖の向こうに森と雪の残る山並みを望むキャンプサイト" decoding="async">
         <div class="world-shore-motion" aria-hidden="true">
@@ -134,7 +165,7 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
         </div>
         <div class="world-tint"></div><div class="world-atmosphere" aria-hidden="true"></div>
       </div>
-      <div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
+      <div class="world-light-spill world-sun-spill" aria-hidden="true"></div><div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
       ${packing?`<img class="world-pack" src="${asset(packing)}" alt="${packing==="pack"?"背負って運ぶ荷物":"車に積む収納箱"}">`:""}
       ${objects}${markers}
       <div class="world-caption"><span>湖畔のサイト</span><small class="studio-chip-row">${!step&&!partyChosen?"同行者を選ぶと、設営が始まります":view.chips.join("　·　")}</small></div>
@@ -243,11 +274,11 @@ function enterSite(prop){
     prop.animate([{opacity:0},{opacity:1}],{id:"camp-placement",duration:320,easing:"ease-out"});
     return;
   }
-  const image=prop.querySelector("img");
+  const surface=prop.querySelector(".world-surface");
   const tent=prop.dataset.inspect==="tent";
   const timing={id:"camp-placement",duration:tent?520:320,easing:"cubic-bezier(.18,.72,.22,1)"};
   prop.animate([{opacity:0},{opacity:1}],timing);
-  image.animate([
+  surface.animate([
     {scale:tent?".72 .22":".94 .94",translate:tent?"0 0":"0 -5px"},
     {scale:"1 1",translate:"0 0"}
   ],timing);
@@ -262,7 +293,7 @@ function sceneryCopy(button){
   visual.dataset.miniRole=button.dataset.inspect;
   if(button.dataset.chairPose)visual.dataset.chairPose=button.dataset.chairPose;
   visual.setAttribute("aria-hidden","true");
-  visual.append(button.querySelector("img").cloneNode(true));
+  visual.append(button.querySelector(".world-surface").cloneNode(true));
   return visual;
 }
 

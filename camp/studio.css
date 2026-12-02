@@ -15,13 +15,15 @@
 [data-studio-time="night"] .world-tint{opacity:.96}
 [data-studio-time="evening"] .world-tint::before,[data-studio-time="night"] .world-tint::after{opacity:1}
 .world-object,.world-pack{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-100%);padding:0;border:none;background:none;cursor:pointer}
-.world-object img,.world-pack{display:block;width:100%;filter:drop-shadow(3px 3px 2px #30271966);transition:filter .6s}
-.world-pack{width:9%;left:49%;top:73%;pointer-events:none}
+.world-object img,.world-pack{display:block;width:100%}
+.world-object img{filter:brightness(.86) saturate(.93)}
+.world-pack{width:9%;left:49%;top:73%;pointer-events:none;filter:drop-shadow(3px 3px 2px #30271966)}
 .world-object:before{content:"";position:absolute;bottom:0;left:8%;width:89%;height:10%;background:#382f24;opacity:.36;border-radius:50%;filter:blur(2px);transform:skewX(-25deg)}
 .world-object:after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);min-width:44px;min-height:44px}
-[data-studio-time="evening"] :is(.world-object img,.world-pack){filter:sepia(.2) brightness(.81) drop-shadow(4px 2px 2px #33231a66)}
-[data-studio-time="night"] :is(.world-object img,.world-pack){filter:brightness(.44) saturate(.65) drop-shadow(2px 2px 2px #06101599)}
-[data-studio-time="night"] [data-inspect="fire_pit"] img,[data-studio-time="night"] [data-inspect="led_lantern"] img{filter:brightness(.9) drop-shadow(0 0 8px #ffa23c)}
+[data-studio-time="evening"] .world-object img{filter:brightness(.66) saturate(.82)}
+[data-studio-time="night"] .world-object img{filter:brightness(.39) saturate(.69)}
+[data-studio-time="evening"] .world-pack{filter:sepia(.2) brightness(.81) drop-shadow(4px 2px 2px #33231a66)}
+[data-studio-time="night"] .world-pack{filter:brightness(.44) saturate(.65) drop-shadow(2px 2px 2px #06101599)}
 .world-caption{position:absolute;inset:auto 0 0;padding:4% 4% 2%;display:flex;align-items:baseline;gap:12px;pointer-events:none;background:linear-gradient(transparent,#101e1ccf);text-shadow:0 1px 4px #172423}
 .world-caption span{font:500 clamp(17px,2vw,30px) var(--serif)}
 .studio-chip-row{font-size:12px}
@@ -61,46 +63,130 @@
 .finished-copy h1{font-family:var(--serif)}
 
 
-/* Sprint 02 | coherent night illumination. The spill lives on the ground behind props,
-   and only a planned, non-deferred object can illuminate its surroundings. */
-.world-light-spill{
-  position:absolute;z-index:1;pointer-events:none;opacity:0;
-  mix-blend-mode:screen;filter:blur(7px);
-  transition:opacity .6s ease;
+/* A lit patch samples the original grass at the same crop as .studio-image.
+   Its feather controls falloff; the blades, stones and bare ground retain their texture. */
+.world-light-spill {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  left: var(--center-x);
+  top: var(--center-y);
+  width: calc(var(--span-x) * 1%);
+  height: calc(var(--span-y) * 1%);
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse closest-side, #000 6%, #000d 30%, #0006 62%, transparent 100%);
+  opacity: 0;
 }
-.world-fire-spill{
-  left:var(--fire-x);top:var(--fire-base);width:38%;height:19%;
-  transform:translate(-50%,-50%);
-  background:radial-gradient(ellipse at 50% 54%,#ffb65a9c 0%,#ff8d315c 28%,#f3772223 54%,transparent 74%);
+.world-light-spill::before {
+  content: "";
+  position: absolute;
+  width: calc(10000% / var(--span-x));
+  height: calc(10000% / var(--span-y));
+  left: calc(50% - var(--center-x) * 100 / var(--span-x));
+  top: calc(50% - var(--center-y) * 100 / var(--span-y));
+  background: var(--grass-tint) var(--lake-photo) 35% 43% / cover no-repeat;
+  background-blend-mode: multiply;
 }
-.world-lantern-spill{
-  left:var(--lantern-x);top:var(--lantern-base);width:23%;height:13%;
-  transform:translate(-50%,-50%);
-  background:radial-gradient(ellipse,#ffe2a88f 0%,#eebd6761 33%,transparent 72%);
+.world-sun-spill {
+  --center-x: 37%; --center-y: 78%; --span-x: 82; --span-y: 31;
+  --grass-tint: #fff9e7;
+  opacity: .28;
 }
-[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-fire-spill{opacity:.85}
-[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-lantern-spill{opacity:.62}
-[data-studio-time="evening"] .world-frame[data-fire-glow="true"] .world-fire-spill{opacity:.25}
-[data-studio-time="evening"] .world-frame[data-lantern-glow="true"] .world-lantern-spill{opacity:.12}
-[data-studio-time="night"] .world-frame[data-fire-glow="true"] :is([data-inspect="fire_pit"],[data-mini-role="fire_pit"]) img,
-[data-studio-time="night"] .world-frame[data-lantern-glow="true"] :is([data-inspect="led_lantern"],[data-mini-role="led_lantern"]) img{
-  filter:brightness(1.03) saturate(1.06) drop-shadow(0 0 11px #ffb65a9c);
+[data-studio-time="evening"] .world-sun-spill {
+  --grass-tint: #ffcf91;
+  --center-x: 29%; --center-y: 79%; --span-y: 25;
+  opacity: .55;
 }
-[data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="original"] img,
-[data-studio-time="night"] .world-frame[data-fire-glow="true"] [data-chair-pose="angled"] img{
-  filter:brightness(.61) sepia(.22);
+[data-studio-time="night"] .world-sun-spill { opacity: 0; }
+.world-fire-spill {
+  --center-x: var(--fire-x); --center-y: var(--fire-base);
+  --span-x: 48; --span-y: 24;
+  --grass-tint: #ffb679;
 }
-[data-studio-time="night"] .world-frame[data-lantern-glow="true"] [data-inspect="tent"] img,
-[data-studio-time="night"] .world-frame[data-lantern-glow="true"] [data-mini-role="tent"] img{
-  filter:brightness(.53) saturate(.79);
+.world-lantern-spill {
+  --center-x: var(--lantern-x); --center-y: var(--lantern-base);
+  --span-x: 33; --span-y: 17;
+  --grass-tint: #ffedc4;
 }
-[data-studio-time="night"] .world-object[data-deferred="true"] img{
-  filter:brightness(.32) saturate(.45);
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-fire-spill { opacity: .96; }
+[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-lantern-spill { opacity: .84; }
+[data-studio-time="evening"] .world-frame[data-fire-glow="true"] .world-fire-spill { opacity: .28; }
+[data-studio-time="evening"] .world-frame[data-lantern-glow="true"] .world-lantern-spill { opacity: .16; }
+
+/* Reflected light reveals the original weave and wood grain on the facing
+   side. These small photographic layers never extend into transparent pixels. */
+.world-surface {
+  position: relative;
+  z-index: 0;
+  display: block;
+  flex: 0 0 auto;
+  width: min(100%, var(--visual-width));
+  transform-origin: 50% 97%;
+  pointer-events: none;
+  --sun-u: -4%;
+  --sun-mask: radial-gradient(ellipse 122% 109% at var(--sun-u) 13%, #000 13%, #000e 36%, #0006 65%, transparent 100%);
+  --fire-mask: radial-gradient(ellipse 101% 74% at var(--fire-u) var(--fire-v), #000 9%, #000e 30%, #0005 67%, transparent 100%);
+  --lamp-mask: radial-gradient(ellipse 91% 65% at var(--lamp-u) var(--lamp-v), #000 7%, #000d 32%, #0004 71%, transparent 100%);
+  --fire-grade: sepia(.62) saturate(1.62) hue-rotate(-13deg) brightness(1.05);
+  --lamp-grade: sepia(.30) saturate(1.13) brightness(1.06);
 }
-/* Camera-stable mirror and subtle tilt; no arbitrary 3D rotation of a flat asset. */
-.world-object[data-chair-pose="mirrored"] img{transform:scaleX(-1) rotate(-2deg);transform-origin:50% 92%}
-.world-object[data-chair-pose="angled"] img{transform:rotate(-4deg);transform-origin:50% 92%}
-.world-object[data-chair-pose="mirrored-near"] img{transform:scaleX(-1) rotate(2deg);transform-origin:50% 92%}
+.world-surface::before, .world-surface::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--art) center / 100% 100% no-repeat;
+}
+.world-surface::before {
+  content: "";
+  filter: sepia(.12) saturate(1.04) brightness(1.09);
+  mask-image: var(--sun-mask);
+}
+[data-studio-time="evening"] .world-surface::before {
+  filter: sepia(.48) saturate(1.46) hue-rotate(-12deg) brightness(1.04);
+}
+[data-studio-time="night"] .world-surface::before {
+  filter: var(--fire-grade);
+  mask-image: var(--fire-mask);
+  opacity: calc(var(--fire-on, 0) * var(--fire-weight));
+}
+[data-studio-time="night"] .world-surface::after {
+  content: "";
+  filter: var(--lamp-grade);
+  mask-image: var(--lamp-mask);
+  opacity: calc(var(--lamp-on, 0) * var(--lamp-weight));
+}
+.world-frame[data-fire-glow="true"] { --fire-on: 1; }
+.world-frame[data-lantern-glow="true"] { --lamp-on: 1; }
+:is([data-inspect="fire_pit"], [data-mini-role="fire_pit"]) .world-surface {
+  --fire-mask: radial-gradient(ellipse 56% 76% at 50% 28%, #000 32%, #000e 61%, #0003 91%, transparent);
+  --fire-grade: saturate(1.16) brightness(1.24);
+}
+:is([data-inspect="led_lantern"], [data-mini-role="led_lantern"]) .world-surface {
+  --lamp-mask: radial-gradient(ellipse 47% 37% at 50% 62%, #000 35%, #000e 58%, #0004 85%, transparent);
+  --lamp-grade: sepia(.12) saturate(1.18) brightness(1.32);
+}
+/* Camera-stable mirror and tilt; the light and the photograph move together. */
+.world-object[data-chair-pose^="mirrored"] .world-surface { --sun-u: 104%; }
+.world-object[data-chair-pose="mirrored"] .world-surface { transform:scaleX(-1) rotate(-2deg); transform-origin:50% 92%; }
+.world-object[data-chair-pose="angled"] .world-surface { transform:rotate(-4deg); transform-origin:50% 92%; }
+.world-object[data-chair-pose="mirrored-near"] .world-surface { transform:scaleX(-1) rotate(2deg); transform-origin:50% 92%; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-surface img {
+    transition: filter .36s ease-out;
+  }
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-light-spill,
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"][data-studio-time="night"] .world-surface::before,
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"][data-studio-time="night"] .world-surface::after {
+    transition: opacity 200ms ease-out;
+  }
+}
+/* The thumbnail has only a few pixels of turf beneath a source. */
+.studio-mobile-feedback-preview .world-light-spill { background-color: var(--grass-tint); }
+.studio-mobile-feedback-preview .world-light-spill::before { content: none; }
+.studio-mobile-feedback-preview .world-sun-spill { display: none; }
 
 /* A compact live mirror appears only on the long experience chooser, not on
    every step; it stays in sight while users scroll to the lower choices. */
@@ -216,10 +302,8 @@
   touch-action:manipulation;
 }
 .world-object img{
-  width:min(100%,var(--visual-width));
-  max-width:100%;
+  width:100%;
   height:auto;
-  flex:0 0 auto;
   pointer-events:none;
 }
 .world-object::before{
@@ -658,21 +742,33 @@
    follow the pixel geometry of the furniture even on a wider tablet frame. */
 .world-frame {
   --kettle-base: var(--kettle-ground);
-  --shadow-projection: matrix(1, 0, -.43, .14, 0, 0);
-  --shadow-density: .26;
+  --shadow-projection: matrix(1, 0, -.40, -.12, 0, 0);
+  --shadow-density: .29;
 }
 .world-frame[data-table-placed="true"] { --kettle-base: var(--tabletop); }
 [data-studio-time="evening"] .world-frame {
-  --shadow-projection: matrix(1, 0, -.67, .18, 0, 0);
-  --shadow-density: .36;
+  --shadow-projection: matrix(1, 0, -.88, -.23, 0, 0);
+  --shadow-density: .43;
 }
 [data-studio-time="night"] .world-frame {
-  --shadow-projection: matrix(1, 0, .28, .10, 0, 0);
-  --shadow-density: .34;
+  --shadow-projection: matrix(1, 0, -.15, -.035, 0, 0);
+  --shadow-density: .18;
+}
+/* With two sources, the stronger one sets the cast direction at each prop. */
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-object {
+  --shadow-projection: var(--fire-shadow);
+  --shadow-density: calc(.18 + .28 * var(--fire-weight));
+}
+[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-object {
+  --shadow-projection: var(--lamp-shadow);
+  --shadow-density: calc(.18 + .25 * var(--lamp-weight));
+}
+[data-studio-time="night"] .world-frame[data-fire-glow="true"][data-lantern-glow="true"] .world-object {
+  --shadow-projection: var(--key-shadow);
+  --shadow-density: calc(.18 + .23 * max(var(--fire-weight), var(--lamp-weight)));
 }
 .world-pack { left: 44%; top: 71%; width: 4.7%; }
 .world-object { z-index: 2; }
-.world-object img { position: relative; transform-origin: 50% 97%; }
 .world-caption { z-index: 3; }
 .world-coffee-steam { bottom: calc(100% - var(--kettle-base) + var(--kettle-size)); }
 :is([data-inspect="kettle"], [data-mini-role="kettle"]) { top: var(--kettle-base); }
@@ -706,8 +802,11 @@
 .world-frame .world-object[data-chair-pose^="mirrored"]::before {
   transform: translateX(-50%) var(--shadow-projection) scaleX(-1);
 }
-.world-frame :is([data-inspect="kettle"], [data-mini-role="kettle"])::before {
-  --shadow-projection: matrix(1, 0, -.3, .12, 0, 0);
+[data-studio-time="morning"] :is([data-inspect="kettle"], [data-mini-role="kettle"])::before {
+  --shadow-projection: matrix(1, 0, -.24, -.06, 0, 0);
+}
+[data-studio-time="evening"] :is([data-inspect="kettle"], [data-mini-role="kettle"])::before {
+  --shadow-projection: matrix(1, 0, -.46, -.10, 0, 0);
 }
 .world-object[data-departing] { pointer-events: none; }
 
