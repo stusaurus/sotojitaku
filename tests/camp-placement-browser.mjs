@@ -353,7 +353,13 @@ async function testMotion(cores) {
     const scene=page.locator(".sim-visual .studio-scene");
     const shoreCount=()=>frame.evaluate(el=>el.getAnimations({subtree:true})
       .filter(a=>a.animationName?.startsWith("shore-")&&a.playState==="running").length);
-    const waitShore=()=>page.waitForFunction(()=>document.querySelector(".sim-visual .studio-scene")?.dataset.shorePlay==="running");
+    const waitShore=()=>page.waitForFunction(()=>{
+      const scene=document.querySelector(".sim-visual .studio-scene");
+      return scene?.dataset.shorePlay==="running" &&
+        scene.querySelector(".world-landscape").getAnimations().some(
+          animation=>animation.animationName==="shore-clock" && animation.playState==="running"
+        );
+    });
     assert.equal(await page.locator(".studio-mobile-feedback-preview .world-shore-motion").count(),0);
     if(cores===4){
       await waitShore();
@@ -375,6 +381,8 @@ async function testMotion(cores) {
       });
       assert.deepEqual(movement,[true,true,true,true,true],"waves, pine, reeds, haze and glints all move");
       await page.emulateMedia({reducedMotion:"reduce"});
+      // Let the media change listener clear the previous phase before reverting the preference.
+      await page.waitForFunction(()=>!document.querySelector(".sim-visual .studio-scene").hasAttribute("data-shore-play"));
       assert.equal(await shoreCount(),0);
       await page.emulateMedia({reducedMotion:"no-preference"});
       await waitShore();

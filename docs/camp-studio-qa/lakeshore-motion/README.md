@@ -52,7 +52,7 @@ WebKit 390pxの変更前には、最初の測定に484msと473msの2件が含ま
 - 全4環境で7問を完走。必要なマットを見送ると完了操作が無効になり、購入予定に戻すと完了できた。再読込後の回答、印刷処理の呼び出し、共有用テキストの出力を確認した。前後・全環境でテキストは同じ2,135バイトだった。
 - 旧形式のv1保存、装備、安全判定、予算、行程を6プランで照合した。同一カタログ・同一基準日時で、6プラン × 10カテゴリ × 4優先条件の推薦内容が240/240件一致し、180件で商品候補があった。検証条件は [診断比較スクリプト](../sprint-14/compare-plans.mjs) と [計測データ](measurements.json) に記録した。
 - GA4はローカルの `dataLayer` で、診断ステップ完了7件、体験選択2件、時間帯プレビューによる追加ページビュー0件、ダウンロードの保存イベントを確認した。検証中の外部送信は遮断した。
-- 関連するNodeテストは27件合格。実装コミットのブラウザCIはWebKit・Chromiumとも合格。ChromiumのみPlaywrightのインストールで初回が失敗し、同じコミットで再実行して通った。商品カタログの充足度・選択肢の多様性に関するGrowth監査4件は変更前から失敗している。[ブラウザCI](https://github.com/stusaurus/sotojitaku/actions/runs/46452285512) ／ [Growth監査・変更前](https://github.com/stusaurus/sotojitaku/actions/runs/46353247604) ／ [変更後](https://github.com/stusaurus/sotojitaku/actions/runs/46452285478)
+- 関連するNodeテストは27件合格。実装コミットのブラウザCIはWebKit・Chromiumとも合格。Chromiumでは、動きを減らす設定を解除した直後にCSSアニメーションを早く読みすぎる場合があった。テストは、停止時には設定変更イベントの反映を、再開時には実際のCSSアニメーションの開始を待って本数を確認する。商品カタログの充足度・選択肢の多様性に関するGrowth監査4件は変更前から失敗している。[実装のブラウザCI](https://github.com/stusaurus/sotojitaku/actions/runs/46452285512) ／ [Growth監査・変更前](https://github.com/stusaurus/sotojitaku/actions/runs/46353247604) ／ [変更後](https://github.com/stusaurus/sotojitaku/actions/runs/46452285478)
 
 手元で遅延を再計測する際は、上記2コミットのサイトを別々のローカルHTTPポートで配信し、Playwrightと使用するブラウザを用意する。次はWebKitで本計測を行う例。Chromiumは `STUDIO_ENGINE=chromium`、複合操作の追加試行は `COMPOUND_ONLY=1 REPEATS=8` とし、記録先を分ける。停止・再開、低性能端末、縮小プレビューの幅切替は [既存ブラウザテスト](../../../tests/camp-placement-browser.mjs) でも確認できる。
 
