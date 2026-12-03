@@ -49,3 +49,21 @@
 2. リポジトリで使用するNode版Playwrightを用意し、`STUDIO_ENGINE=chromium` または `webkit` で `node docs/camp-studio-qa/lakeshore-light/sources.mjs` を実行する。状態別のPNG、画面外停止、再開、撤収・再設営中のフレーム別データが `PROOF_DIR` に出力される。
 3. 同じエンジンで `STUDIO_TIME=morning` または `night`、`REPEATS=4` を設定し、`node docs/camp-studio-qa/lakeshore-motion/measure.mjs` を実行する。次に出力先を変えて `COMPOUND_ONLY=1` で再実行する。単独操作は、画面が落ち着くまで1秒待ってから入力する。
 4. CPUはPythonのPlaywrightとpsutilを用意し、`python docs/camp-studio-qa/lakeshore-light/idle.py docs/camp-studio-qa/lakeshore-light/plan.json` で測る。ブラウザを標準外に置いた場合は、Node側の `BROWSER_BINARY`、Python側の `CHROME_BINARY`、`WEBKIT_BINARY` で実行ファイルを指定できる。
+
+## WebKit 操作応答テストの修正
+
+320pxの失敗ログでは、再読込後のコーヒー・焚き火の入力イベントは3ms・2msで処理され、検査が結果を読んだ時点で両方とも最初の描画フレームが未記録だった。固定の待ち時間とスクリーンショットの完了を、入力後の描画が終わった目印にしていた。 [失敗時の入力記録](https://github.com/stusaurus/sotojitaku/actions/runs/47042967513/job/144035684360)
+
+修正後は再読込したページを前面に出して最初の表示フレームを確認し、朝への切替・2件の連続解除・スクロール・画像準備を実行する。両方のclickに対応する2回目のrequestAnimationFrameを記録してからPNGを撮る。各入力1,200ms未満という上限を維持し、対象がコーヒー・焚き火の順であることも検査する。
+
+値は各操作のclick受信から2回目の描画フレームまでのms。修正コミットのGitHub Actionsとローカルで同じ配置テストを通した。
+
+| 画面幅 | Actions・コーヒー | Actions・焚き火 | ローカル・コーヒー | ローカル・焚き火 |
+| --- | ---: | ---: | ---: | ---: |
+| 320px | 126 | 89 | 244 | 225 |
+| 390px | 133 | 101 | 110 | 86 |
+| 768px | 216 | 193 | 101 | 124 |
+| 1024px | 182 | 161 | 107 | 80 |
+| 1440px | 630 | 606 | 88 | 86 |
+
+照明のCSS・JavaScript・画像と上記の美術比較資料は同一。これらの値は検査で取得した個々の操作時間で、前段の複合操作の中央値とは別の測定である。 [検査の修正](https://github.com/stusaurus/sotojitaku/commit/fc2f9042886e560d88863a12d12d5e6ae24ca28c) ／ [合格したWebKitジョブ](https://github.com/stusaurus/sotojitaku/actions/runs/47043410045/job/144037142248)
