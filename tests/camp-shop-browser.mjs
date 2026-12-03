@@ -32,6 +32,7 @@ for(const engine of [chromium,webkit]){
      await page.clock.setFixedTime(replay);
      await visit('home');
      await click('#main [data-start]');
+     assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('/shop.css'))),false);
      for(let step=0;step<7;step++)await click('[data-next]');
      for(const stage of ['owned','gear','cooking','budget'])await click('#main [data-go="'+stage+'"]');
      await click('[data-complete]');
@@ -62,6 +63,7 @@ for(const engine of [chromium,webkit]){
       await page.locator('.shop-viewer img').evaluate(e=>e.decode());
       await click('.shop-viewer button');
       assert.equal(await page.locator('.shop-viewer').isVisible(),false);
+      assert.equal(await page.evaluate(()=>document.activeElement.hasAttribute('data-shop-enlarge')),true);
       await click('[data-shop-compare]');
       assert.equal(await page.locator('.shop-compare thead th').count(),count);
       await capture('compare');
