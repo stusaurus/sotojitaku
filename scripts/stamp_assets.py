@@ -16,6 +16,7 @@ p=ROOT/'camp/index.html';s=p.read_text()
 for name in ['app.js','style.css']:
  s=re.sub(r'(["\'])((?:\.\./|\./)?'+re.escape(name)+r')(?:\?v=[a-z0-9]+)?(["\'])',lambda m:m[1]+m[2]+'?v='+version('camp/app.js' if name=='app.js' else name)+m[3],s)
 s=re.sub(r'(\./studio\.css)(?:\?v=[a-z0-9]+)?',r'\1?v='+version('camp/studio.css'),s)
+s=re.sub(r'(\./shop\.css)(?:\?v=[a-z0-9]+)?',r'\1?v='+version('camp/shop.css'),s)
 p.write_text(s)
 
 p=ROOT/'index.html';s=p.read_text()

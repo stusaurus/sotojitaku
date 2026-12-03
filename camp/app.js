@@ -62,12 +62,103 @@ function selectedProduct(id){const code=state.selectedProducts?.[id];if(!code)re
 function productUnits(product,quantity){return Math.max(1,Math.ceil(Math.max(1,quantity||1)/Math.max(1,Number(product?.spec?.persons_per_unit)||1)));}function pickedSummary(){const rows=plan(state,data).filter(g=>g.status==='buy').map(g=>({gear:g,product:selectedProduct(g.id)})).filter(x=>x.product).map(x=>({...x,units:productUnits(x.product,x.gear.quantity)}));return {rows,total:rows.reduce((s,x)=>s+x.product.price*x.units,0)};}
 function missing(){const p=plan(state,data),picked=pickedSummary(),isRecommendable=id=>data.equipment.categories.some(c=>c.id===id),mainBuy=p.filter(g=>g.status==='buy'&&isRecommendable(g.id)),supplyBuy=p.filter(g=>g.status==='buy'&&!isRecommendable(g.id)),unpicked=mainBuy.filter(g=>!selectedProduct(g.id)).length;return shell('そろえる道具','JUST WHAT YOU NEED',`<div class="purchase-progress"><div><p class="eyebrow">YOUR BUY LIST</p><strong>${picked.rows.length} / ${mainBuy.length}</strong><span>主要道具の商品まで決まりました</span></div>${picked.rows.length?`<button class="secondary" data-go="shopping">買うものリストを見る${arrow}</button>`:''}</div><div class="recipes-tabs" role="tablist">${['buy','owned','rent'].map(s=>`<button role="tab" aria-selected="${gearTab===s}" data-gear-tab="${s}">${statusLabels[s]} ${p.filter(g=>g.status===s).length}</button>`).join('')}</div>${p.filter(g=>g.status===gearTab).map(g=>{const recommendable=isRecommendable(g.id),selected=recommendable?selectedProduct(g.id):null;return `<article class="gear-row"><div><h3>${g.label}${g.quantity>1?' ×'+g.quantity+'人分':''}</h3><p class="muted">${gearTab==='rent'?'貸出先・価格・在庫を事前に確認':gearTab==='owned'?'新しく買わなくて大丈夫':recommendable?(selected?`選択済み：${esc(selected.name)}`:'計画目安 '+yen(g.estimate)):'準備チェックリスト / 主要商品としての比較はしません'}</p></div>${gearTab==='buy'&&recommendable?`<button class="${selected?'picked-button':'secondary'}" data-product="${g.id}">${selected?'✓ 商品を選択済み':'おすすめを決める'}${arrow}</button>`:gearTab==='buy'?'<span class="supply-chip">準備する</span>':`<button class="back" data-go="gear">見直す →</button>`}</article>`;}).join('')||'<p class="note">この用意の仕方の道具はありません。</p>'}${gearTab==='buy'&&mainBuy.length?`<p class="note">${unpicked?`あと${unpicked}カテゴリの商品を決めると、楽天へ直行できる買い物リストが完成します。`:'主要道具の商品まで決まりました。買うものリストから楽天の商品ページへ順番に進めます。'}</p>`:''}${gearTab==='buy'&&supplyBuy.length?`<section class="supply-guide"><p class="eyebrow">SMALL ITEMS</p><h2>小物は、探し回らなくて大丈夫。</h2><p>低単価の消耗品や安全小物は、無理に特定商品へ誘導せず準備漏れ防止のリストにしています。手持ち・キャンプ場売店・身近なお店でそろえてOKです。燃料だけは、選んだ器具の対応規格を必ず確認してください。</p><div class="supply-list">${supplyBuy.map(g=>`<span>✓ ${esc(g.label)}${g.quantity>1?' ×'+g.quantity:''}</span>`).join('')}</div></section>`:''}${picked.rows.length?primary('買うものリストへ','data-go="shopping"'):secondary('過ごし方に戻る','data-go="schedule"')}`,'主要道具は商品まで。<br>小物は、準備漏れなく。','complete');}
 const depts=[['stay','泊まる','朝まで眠れる、自分の場所。','sleep_comfort'],['relax','くつろぐ','木陰のひと休みと、外の食卓。','relax'],['cooking','料理する','外で味わう、いつものひと皿。','cooking'],['bonfire','焚き火','火を囲む、静かな時間。','bonfire'],['night','夜を過ごす','灯りをともして、ゆっくりと。','stargazing']];
-function store(){return shell('道具から、広がる休日。','THE CAMP STORE',`<div class="store-grid">${depts.map(([id,t,d,img])=>`<button class="store-item" data-dept="${id}">${image(img)}<h2>${t}${arrow}</h2><p>${d}</p></button>`).join('')}</div><p class="note">商品を先に眺めるのではなく、人数・季節・移動・予算から合うものだけを絞ります。キャンプをつくると、さらに正確な提案になります。</p>${primary('自分のキャンプから考える','data-start')}`,'価格を比べる前に、どんな時間を過ごしたい？','home');}
+function store(){
+ return `<div class="page shop-page shop-directory"><button class="back" data-go="home">← ホーム</button>
+  <div class="shop-directory-heading"><p class="eyebrow">THE CAMP STORE</p><h1>キャンプの道具売り場</h1><p>どんな時間を過ごしたいですか？</p></div>
+  <div class="shop-departments">${depts.map(([id,title,description,img])=>`<button data-dept="${id}">${image(img)}<span><strong>${title} ${arrow}</strong><small>${description}</small></span></button>`).join('')}</div>
+  <p class="shop-fine">売り場の風景は利用場面のイメージです。各商品には販売店の商品画像を表示します。</p>
+  ${secondary(state.finished?'わたしのキャンプから道具を選ぶ':'自分のキャンプから考える',state.finished?'data-go="missing"':'data-start')}</div>${footer()}`;
+}
 function productPreference(id){return state.productPrefs?.[id]||defaultPreference(id,state.answers);}
-function preferenceSelector(c){const cfg=data.productPreferences.categories[c.id];if(!cfg)return '';const selected=productPreference(c.id);return `<section class="preference-box"><div><p class="eyebrow">ONE MORE CHOICE</p><h2>${esc(cfg.question)}</h2><p class="muted">最初の7問で条件は絞れています。ここだけ選ぶと、順位をあなた向けに調整します。</p></div><div class="preference-options">${cfg.options.map(o=>`<button data-product-pref="${o.id}" data-category="${c.id}" aria-pressed="${selected===o.id}"><strong>${esc(o.label)}</strong><span>${esc(o.hint)}</span></button>`).join('')}</div></section>`;}
-function productCard(p,c,index,single=false){const selected=state.selectedProducts?.[c.id]===p.itemCode,qty=productQuantity(c.id),hero=index===0;return `<article class="product-card ${hero?'hero-pick':''} ${selected?'is-selected':''}"><div class="product-card-head"><p class="badge">${single?'確認できた掲載候補1件':esc(p.badge)}</p>${hero&&!single?`<span class="match-score">${p.matchScore}<small>/100</small><em>あなた適合</em></span>`:''}</div><img src="${esc(p.image)}" alt="${esc(p.name)}" width="500" height="350" loading="lazy"><div class="why-fit">${p.matchReasons.map(x=>`<span>✓ ${esc(x)}</span>`).join('')}</div><h2>${esc(p.name)}</h2><p class="muted">${qty>1?`1点 ${yen(p.price)} / ${qty}人分なら ${yen(p.totalPrice)}`:`1点 ${yen(p.price)}`} ${p.shipping==='included'?'・送料込み':''}</p><p class="price">${yen(p.totalPrice)}<small class="muted"> ${qty>1?'今回必要な数量の合計':'確認時点の参考価格'}</small></p>${Number.isFinite(p.reviewAverage)&&Number.isFinite(p.reviewCount)&&p.reviewCount>0?`<p class="product-trust"><strong>★ ${Number(p.reviewAverage).toFixed(2)}</strong><span>楽天レビュー ${Number(p.reviewCount).toLocaleString('ja-JP')}件</span></p>`:''}${p.budgetStatus==='over'?'<p class="budget-over">必要条件は満たしますが、この道具の予算配分は超えます。</p>':''}<p class="muted">販売確認 ${esc(p.verifiedAt.slice(0,10))}<br>${esc(p.specSummary||'仕様は販売ページで再確認してください。')}</p><p class="muted">確認時点の税込参考価格です。送料・在庫・最終金額は楽天でご確認ください。</p><div class="product-actions"><a class="primary" href="${esc(p.affiliateUrl)}" data-affiliate="${esc(p.itemCode)}" data-category="${c.id}" target="_blank" rel="sponsored nofollow noopener">${hero?'楽天で価格・在庫を確認':'楽天の商品ページへ'}${arrow}</a><button class="${selected?'picked-button':'secondary'}" data-select-product="${esc(p.itemCode)}" data-category="${c.id}">${selected?'✓ 買うものリストに選択済み':'これにする'}${arrow}</button></div></article>`;}
-function productsPage(){const c=data.equipment.categories.find(c=>c.id===currentCategory);if(!c)return store();const ctx=productBudgetContext(c.id),pref=productPreference(c.id),recs=recommend(data.products.products,currentCategory,state.answers,data.equipment,data.rules,{...ctx,preference:pref});presentedProductCount=recs.length;const choice=eligibleChoiceCopy(recs.length);return shell(`${c.label}、<br>${choice.showPreferences?'あなたならこれ。':'掲載候補を確認。'}`,'CHOSEN FOR YOUR CAMP',`${image(depts.find(d=>d[0]===c.department)?.[3]||'relax','この道具で、楽しめるキャンプの時間','recommendation-scene')}${meta()}<p class="muted">人数・季節・宿泊・移動・やりたいこと・予算で掲載候補を絞り込みます。表示件数は市場全体の取扱数ではありません。</p>${choice.showPreferences?preferenceSelector(c):''}${choice.note?`<p class="note" data-choice-single>${esc(choice.note)}</p>`:''}<div class="category-options">${data.equipment.categories.map(g=>`<button aria-pressed="${g.id===c.id}" data-product="${g.id}">${g.label}</button>`).join('')}</div>${recs.length?`<section class="top-pick"><p class="eyebrow">${esc(choice.eyebrow)}</p><h2>${esc(choice.title)}</h2>${productCard(recs[0],c,0,choice.status==='single')}</section>${recs.length>1?`<section class="alternatives"><div class="section-head"><div><p class="eyebrow">ALTERNATIVES</p><h2>比べるなら、この2つまで。</h2></div><p class="muted">候補を増やしすぎず、違いがあるものだけ。</p></div>${recs.slice(1).map((p,i)=>productCard(p,c,i+1)).join('')}</section>`:''}`:`<section class="empty-products">${image(depts.find(d=>d[0]===c.department)?.[3]||'relax')}<h2>今は、無理に買わない方がいい。</h2><p>あなたの条件を満たし、販売状態まで確認できる商品がありません。検索結果を丸投げせず、このカテゴリは購入候補を表示しません。</p><p>${categoryGuide(c.id)}</p><button class="secondary" data-go="gear">今回は借りる・見直す${arrow}</button></section>`}<p class="muted">商品は本体・販売条件・仕様・適合・楽天の商品ページを確認できたものだけを掲載します。リンクにはアフィリエイト広告を含む場合があります。</p>${secondary('足りない道具へ戻る','data-go="missing"')}`,'検索し直さなくて大丈夫。<br>条件に合うものだけを、少なく。','missing');}
-function shopping(){const p=plan(state,data),picked=pickedSummary(),buy=p.filter(g=>g.status==='buy'&&data.equipment.categories.some(c=>c.id===g.id)),unpicked=buy.filter(g=>!selectedProduct(g.id));return shell('買うものまで、<br>決まりました。','YOUR CAMP SHOPPING LIST',`${meta()}<div class="shopping-total"><p>選んだ商品の合計</p><strong>${yen(picked.total)}</strong><span>${picked.rows.length}カテゴリ</span></div>${picked.rows.map(({gear,product,units},i)=>`<article class="shopping-item"><span class="shopping-index">${String(i+1).padStart(2,'0')}</span><img src="${esc(product.image)}" alt="" width="160" height="120" loading="lazy"><div><p class="eyebrow">${esc(gear.label)}${gear.quantity>1?' ×'+gear.quantity:''}</p><h2>${esc(product.name)}</h2><p>${yen(product.price*units)}</p></div><a class="primary" href="${esc(product.affiliateUrl)}" data-affiliate="${esc(product.itemCode)}" data-category="${gear.id}" target="_blank" rel="sponsored nofollow noopener">これを楽天で買う${arrow}</a><button class="back" data-product="${gear.id}">商品を選び直す →</button></article>`).join('')||'<p class="note">まだ商品を選んでいません。</p>'}${unpicked.length?`<section class="unfinished"><h2>あと${unpicked.length}つ、商品を決める</h2>${unpicked.map(g=>`<button class="secondary" data-product="${g.id}">${g.label}のおすすめを見る${arrow}</button>`).join('')}</section>`:'<p class="note">購入予定の主要道具は、商品まで選べています。価格・在庫は楽天の商品ページで最終確認してください。</p>'}${secondary('足りない道具へ戻る','data-go="missing"')}`,'楽天で探し直さず、選んだ商品へそのまま。','missing');}
+function preferenceSelector(c){
+ const cfg=data.productPreferences.categories[c.id];
+ if(!cfg)return '';
+ const selected=productPreference(c.id);
+ return `<fieldset class="shop-priorities"><legend>${esc(cfg.question)}</legend><div>${cfg.options.map(o=>
+  `<button type="button" data-product-pref="${esc(o.id)}" data-category="${esc(c.id)}" aria-pressed="${selected===o.id}" title="${esc(o.hint)}"><span aria-hidden="true"></span>${esc(o.label)}</button>`
+ ).join('')}</div></fieldset>`;
+}
+
+const shopSpecFields={
+ tent:[['定員','capacity','人まで']],sleeping_bag:[['快適使用温度','comfort_temperature','℃']],
+ mat:[['長さ','length',' cm'],['幅','width',' cm']],chair:[['耐荷重','load_capacity',' kg']],
+ table:[['天板・高さ','table_size','']],cooler:[['容量','capacity_l',' L']],
+ led_lantern:[['明るさ','brightness_lm',' lm'],['点灯時間','runtime_hours',' 時間']],
+ burner:[['燃料','fuel_type','']],hot_sandwich_maker:[['熱源','heat_source','']]
+};
+function shopSpecs(c){
+ return [...(shopSpecFields[c.id]||[]),['重量','weight',' g'],['収納時','packed_size','']];
+}
+function shopSpecValue(spec,key,unit){
+ const value=spec[key];
+ if(value==null||value==='')return '';
+ if(key==='weight' && Number.isFinite(value) && value>=1000)return (value/1000)+' kg';
+ if(key==='heat_source' && value==='direct_flame')return '直火';
+ return value+unit;
+}
+function shopFacts(c,s){
+ const facts=shopSpecs(c).map(([label,key,unit])=>[label,shopSpecValue(s,key,unit)]).filter(([,value])=>value);
+ return facts.length?`<dl class="shop-facts">${facts.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`:'';
+}
+
+function productCard(p,c,index,single=false){
+ const selected=state.selectedProducts?.[c.id]===p.itemCode,hero=index===0;
+ const photo=new URL(p.image);
+ photo.searchParams.set('_ex','600x600');
+ const planned=plan(state,data).some(g=>g.id===c.id&&g.status==='buy');
+ const review=Number.isFinite(p.reviewAverage)&&p.reviewCount>0?`楽天レビュー ${Number(p.reviewAverage).toFixed(2)} / 5（${Number(p.reviewCount).toLocaleString('ja-JP')}件）`:'';
+ return `<article class="shop-item ${hero?'shop-feature':'shop-alternate'}">
+  <figure class="shop-photo"><img src="${esc(photo.href)}" data-original-photo="${esc(p.image)}" alt="${esc(p.name)}の商品画像" width="600" height="600" loading="${hero?'eager':'lazy'}" decoding="async"><button type="button" class="shop-enlarge" data-shop-enlarge aria-haspopup="dialog" aria-label="${esc(p.name)}の画像を拡大">拡大 ↗</button><figcaption>販売店の商品画像</figcaption></figure>
+  <div class="shop-item-body"><p class="shop-kicker">${single?'確認できた掲載候補1件':esc(p.badge)}</p>
+   <h2 tabindex="-1">${esc(p.name)}</h2>
+   <p class="shop-price">${yen(p.totalPrice)} <small>税込目安${p.units>1?` · ${p.units}点分（1点 ${yen(p.price)}）`: ' · 1点'}${p.shipping==='included'?' · 送料込み':''}</small></p>
+   ${shopFacts(c,p.spec)}
+   ${p.budgetStatus==='over'?'<p class="shop-over">この道具に配分した予算を超えています。</p>':''}
+   <div class="shop-fit"><h3>このプランに合う理由</h3><ul>${p.matchReasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <details class="shop-spec"><summary>仕様・販売情報</summary><p>${esc(p.specSummary||'仕様は販売ページでご確認ください。')}</p>${hero&&!single?`<p>診断との適合度 ${esc(p.matchScore)} / 100</p>`:''}${review?`<p>${esc(review)}</p>`:''}</details>
+   <div class="shop-actions"><button class="primary" data-select-product="${esc(p.itemCode)}" data-category="${esc(c.id)}" aria-pressed="${selected}">${selected?'✓ 候補に保存済み':'この道具を候補に保存'}</button>
+    <a class="secondary" href="${esc(p.affiliateUrl)}" data-affiliate="${esc(p.itemCode)}" data-category="${esc(c.id)}" target="_blank" rel="sponsored nofollow noopener">楽天で価格・在庫を見る ↗</a></div>
+   ${selected&&planned?'<button class="back" data-go="shopping">買うものリストを見る →</button>':''}
+   <p class="shop-fine">販売確認 ${esc(p.verifiedAt.slice(0,10))} · 広告リンクを含みます。<br>送料・在庫・最終金額は販売店でご確認ください。</p>
+  </div></article>`;
+}
+
+function shopComparison(recs,c){
+ if(recs.length<2)return '';
+ const rows=[['今回の価格目安',p=>yen(p.totalPrice)]];
+ for(const [label,key,unit] of shopSpecs(c)){
+  if(recs.some(p=>shopSpecValue(p.spec,key,unit)))rows.push([label,p=>shopSpecValue(p.spec,key,unit)||'記載なし']);
+ }
+ return `<details class="shop-compare"><summary>候補${recs.length}点の価格・仕様を比べる</summary>
+  <div class="shop-comparison"><table><caption>${esc(c.label)}の掲載候補</caption>
+  <thead><tr><td></td>${recs.map(p=>`<th scope="col">${esc(p.name)}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(([label,read])=>`<tr><th scope="row">${label}</th>${recs.map(p=>`<td>${esc(read(p)??'記載なし')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+}
+
+function productsPage(){
+ const c=data.equipment.categories.find(c=>c.id===currentCategory);
+ if(!c)return store();
+ const ctx=productBudgetContext(c.id),pref=productPreference(c.id);
+ const recs=recommend(data.products.products,currentCategory,state.answers,data.equipment,data.rules,{...ctx,preference:pref});
+ presentedProductCount=recs.length;
+ const choice=eligibleChoiceCopy(recs.length);
+ const dept=depts.find(d=>d[0]===c.department);
+ const moment=state.finished && schedule(state,data).find(m=>m.gear.includes(c.id));
+ return `<div class="page shop-page">
+  <nav class="shop-nav" aria-label="売り場内の移動"><button class="back" data-go="store">← 道具売り場</button>
+   <label>カテゴリ <select data-shop-category>${data.equipment.categories.map(g=>`<option value="${esc(g.id)}" ${g.id===c.id?'selected':''}>${esc(g.label)}</option>`).join('')}</select></label></nav>
+  <header class="shop-landscape"><div class="shop-heading"><p>${esc(dept?.[1]||'キャンプ')}道具</p><h1>${esc(c.label)}を選ぶ</h1><span>${moment?esc(moment.time+'　'+moment.title):esc(dept?.[2]||'')}</span></div>
+   <div class="shop-scenery"><img src="./world/lake.webp?v=aa8b5e170fca" width="1536" height="1024" alt=""><span>キャンプ風景イメージ</span></div></header>
+  <div class="shop-plan"><strong>${state.finished?'あなたのプラン':'表示条件'}</strong>${meta()}${choice.showPreferences?'<button class="shop-jump" data-shop-compare>比べる ↓</button>':''}</div>
+  ${recs.length?`${productCard(recs[0],c,0,choice.status==='single')}
+   ${choice.note?`<p class="note" data-choice-single>${esc(choice.note)}</p>`:''}
+   ${choice.showPreferences?preferenceSelector(c):''}${shopComparison(recs,c)}
+   ${recs.length>1?`<section class="shop-alternatives"><h2>ほかの道具と比べる</h2>${recs.slice(1).map((p,i)=>productCard(p,c,i+1)).join('')}</section>`:''}`:
+   `<section class="shop-empty"><h2>いま紹介できる${esc(c.label)}はありません</h2><p>この条件で、価格・販売状況まで確認できる掲載候補は0件です。</p><h3>準備のポイント</h3><p>${categoryGuide(c.id)}</p>${secondary('手持ち・レンタルの予定を見直す','data-go="gear"')}</section>`}
+  ${recs.length?`<dialog class="shop-viewer" aria-labelledby="shop-viewer-name"><form method="dialog"><button autofocus>閉じる ×</button></form><img alt=""><h2 id="shop-viewer-name"></h2><p>販売店の商品画像</p></dialog>`:''}
+  <div class="shop-exit">${secondary('そろえる道具に戻る','data-go="missing"')}</div></div>${footer()}`;
+}
+function shopping(){const p=plan(state,data),picked=pickedSummary(),buy=p.filter(g=>g.status==='buy'&&data.equipment.categories.some(c=>c.id===g.id)),unpicked=buy.filter(g=>!selectedProduct(g.id));return shell('買うものまで、<br>決まりました。','YOUR CAMP SHOPPING LIST',`${meta()}<div class="shopping-total"><p>選んだ商品の合計</p><strong>${yen(picked.total)}</strong><span>${picked.rows.length}カテゴリ</span></div>${picked.rows.map(({gear,product,units},i)=>`<article class="shopping-item"><span class="shopping-index">${String(i+1).padStart(2,'0')}</span><img src="${esc(product.image)}" alt="" width="160" height="120" loading="lazy"><div><p class="eyebrow">${esc(gear.label)}${gear.quantity>1?' ×'+gear.quantity:''}</p><h2>${esc(product.name)}</h2><p>${yen(product.price*units)}</p></div><a class="primary" href="${esc(product.affiliateUrl)}" data-affiliate="${esc(product.itemCode)}" data-category="${gear.id}" target="_blank" rel="sponsored nofollow noopener">楽天で価格・在庫を確認${arrow}</a><button class="back" data-product="${gear.id}">商品を選び直す →</button></article>`).join('')||'<p class="note">まだ商品を選んでいません。</p>'}${unpicked.length?`<section class="unfinished"><h2>あと${unpicked.length}つ、商品を決める</h2>${unpicked.map(g=>`<button class="secondary" data-product="${g.id}">${g.label}のおすすめを見る${arrow}</button>`).join('')}</section>`:'<p class="note">購入予定の主要道具は、商品まで選べています。価格・在庫は楽天の商品ページで最終確認してください。</p>'}${secondary('足りない道具へ戻る','data-go="missing"')}`,'楽天で探し直さず、選んだ商品へそのまま。','missing');}
 function categoryGuide(id){return {tent:`${totalPeople(state.answers)}人が眠れる定員と、初心者でも設営できる構造を確認。`,sleeping_bag:'快適使用温度と現地の最低気温を比較。春・秋や標高の高い場所は冷え込みに注意。',mat:'全員分の寝床と断熱性を確認。寝袋とマットは一緒に用意しましょう。',fire_pit:'本体だけでなく、耐熱シート・火ばさみ・耐熱グローブ・消火用の水も。',burner:'器具に対応する燃料を用意し、必ず屋外で使用。',cooler:'人数と食材量に合う容量に、十分な保冷剤を。',hot_sandwich_maker:'直火対応かを確認。電気式は今回の提案対象外です。'}[id]||'人数・重さ・収納サイズと、使いやすさを確認しましょう。';}
 function experiences(){return shell('やりたいことから、<br>休日をつくろう。','WHAT WOULD YOU LOVE?',`<div class="experience-grid">${data.questions.questions[5].options.filter(o=>o.id!=='easy').map(experienceTile).join('')}</div><div class="button-row">${primary('選んだ時間でキャンプをつくる','data-experience-start')}</div>`,'大切にしたい時間を、いくつでも。','home');}
 function guide(){const rows=[['必要なものは、希望から決まる','泊まるならテント・寝袋・マット・灯り。BBQなら保冷・燃料・網。最初から全部買う必要はありません。'],['予算は、買う・借りる・持っているで整える','まず安全と宿泊の基本を残し、高価で借りやすい道具をレンタルへ。道具予算にはキャンプ場代・食費・交通費を含みません。'],['ファミリーの準備','全員の寝床と灯り、人数に合うテント・食卓・保冷容量を確認。火の周りでは子どもから目を離さず、安定した器具を使いましょう。'],['テント・寝袋・マットを選ぶ','テントの定員と収納サイズ、寝袋の快適使用温度、マットの断熱性。季節だけでなく標高・現地の予報を確認してください。'],['料理・BBQを楽しむ','生肉や魚は十分に保冷して運び、中心まで加熱。肉に触れたトングをそのまま食事に使わず、手洗いと分別も準備。'],['焚き火と灯り','キャンプ場のルールを確認し、テントから火を離す。消火用品を用意し、完全に消火するまでそばを離れない。テント内で火気は使いません。'],['朝ごはんとコーヒー','パンとスープでも、ドリップバッグでも十分。ゆっくり起きて、撤収の時間も残しておきましょう。'],['天気と出発前の確認','荒天・強風なら延期や中止を。施設の営業・設備・受付・消灯・撤収時刻を確認。初回は穏やかな日に設備のあるキャンプ場から。']];return shell('はじめての準備を、<br>気楽に、ていねいに。','YOUR FIRST CAMP',rows.map(([t,d])=>`<details class="accordion"><summary>${t}</summary><p>${d}</p></details>`).join('')+primary('わたしのキャンプをつくる','data-start'),'','home');}
@@ -83,6 +174,17 @@ function restart(){return shell('キャンプを、新しくつくる？','A NEW
 function unlockEvents(){const ids=readiness(state,data).unlocked;for(const id of ids)if(!lastUnlocked.has(id))track('ability_unlock',{ability_id:id});lastUnlocked=new Set(ids);}
 function closeMenu(){$('#menu').hidden=true;$('.menu-toggle').setAttribute('aria-expanded','false');}
 function changeAnswer(id){scenePreviewTime=null;const q=data.questions.questions[qIndex];state.answers[q.id]=id;if(q.id==='party_type'){state.studioPartyChosen=true;if(id==='solo'){state.answers.adults=1;state.answers.children=0;}else if(id==='family'){state.answers.adults=2;state.answers.children=2;}else{state.answers.adults=2;state.answers.children=0;}}state.finished=false;persist();track('simulator_answer',{question_id:q.id,answer_id:id});render();}
+main.addEventListener('change',event=>{
+ const select=event.target.closest('[data-shop-category]');
+ if(select){currentCategory=select.value;go('products');}
+});
+main.addEventListener('error',event=>{
+ const img=event.target;
+ if(!img.matches?.('.shop-photo img'))return;
+ if(img.dataset.originalPhoto && img.src!==img.dataset.originalPhoto){img.src=img.dataset.originalPhoto;return;}
+ img.hidden=true;
+ img.parentNode.querySelector('figcaption').textContent='商品画像を読み込めませんでした';
+},true);
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;if(!data||!state){e.preventDefault();return;}
  if(t.matches('.menu-toggle')){const open=$('#menu').hidden;$('#menu').hidden=!open;t.setAttribute('aria-expanded',String(open));return;}
  if(t.dataset.go){e.preventDefault();if(t.dataset.question!==undefined)qIndex=Number(t.dataset.question);go(t.dataset.go);return;}
@@ -147,8 +249,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.hasAttribute('data-daytrip')){state.answers.stay='daytrip';state.answers.experiences=state.answers.experiences.filter(x=>!['sleep_comfort','stargazing'].includes(x));state.recipes=state.recipes.filter(id=>data.recipes.recipes.find(r=>r.id===id)?.meal!=='breakfast');persist();render();return;}
  if(t.hasAttribute('data-complete')){const r=readiness(state,data);if(!r.canComplete)return;state.finished=true;state.stage='complete';persist();track('simulator_complete',{experience_count:r.unlocked.length,estimate:costs(state,data).total});track('schedule_generated',{moment_count:schedule(state,data).length});go('complete');return;}
  if(t.dataset.gearTab){gearTab=t.dataset.gearTab;render();return;}
- if(t.dataset.productPref){state.productPrefs=state.productPrefs||{};state.productPrefs[t.dataset.category]=t.dataset.productPref;persist();track('product_preference',{category_id:t.dataset.category,preference:t.dataset.productPref});render();return;}
- if(t.dataset.selectProduct){state.selectedProducts=state.selectedProducts||{};state.selectedProducts[t.dataset.category]=t.dataset.selectProduct;persist();const selection=purchaseSelectionContext(t.dataset.category,plan(state,data));track('product_select',{category_id:t.dataset.category,product_id:t.dataset.selectProduct,planned_buy:selection.plannedBuy?1:0});render();toast(selection.message);return;}
+ if(t.hasAttribute('data-shop-enlarge')){
+  const photo=t.parentNode.querySelector('img'),dialog=main.querySelector('.shop-viewer');
+  dialog.querySelector('img').src=photo.currentSrc||photo.src;
+  dialog.querySelector('h2').textContent=t.closest('article').querySelector('h2').textContent;
+  dialog.showModal();return;
+ }
+ if(t.hasAttribute('data-shop-compare')){const compare=main.querySelector('.shop-compare');if(compare){compare.open=true;compare.querySelector('summary').focus();}return;}
+ if(t.dataset.productPref){state.productPrefs=state.productPrefs||{};state.productPrefs[t.dataset.category]=t.dataset.productPref;persist();track('product_preference',{category_id:t.dataset.category,preference:t.dataset.productPref});render();
+  main.querySelector('.shop-feature h2')?.focus();return;}
+ if(t.dataset.selectProduct){state.selectedProducts=state.selectedProducts||{};state.selectedProducts[t.dataset.category]=t.dataset.selectProduct;persist();const selection=purchaseSelectionContext(t.dataset.category,plan(state,data));track('product_select',{category_id:t.dataset.category,product_id:t.dataset.selectProduct,planned_buy:selection.plannedBuy?1:0});render();main.querySelector('[data-select-product][aria-pressed="true"]')?.focus({preventScroll:true});toast(selection.message);return;}
  if(t.dataset.product){currentCategory=t.dataset.product;go('products');return;}
  if(t.dataset.dept){currentCategory=data.equipment.categories.find(c=>c.department===t.dataset.dept)?.id||'tent';go('products');return;}
  if(t.hasAttribute('data-experience-start')){if(!state.answers.experiences.length){toast('やりたい時間をひとつ選んでください。');return;}qIndex=0;track('simulator_start',{source:'experience'});persist();go('question');return;}
