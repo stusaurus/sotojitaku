@@ -136,7 +136,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: var(--art) center / 100% 100% no-repeat;
+  background: var(--art) var(--art-x, 50%) center / var(--art-size, 100% 100%) no-repeat;
 }
 .world-surface::before {
   content: "";
@@ -166,6 +166,17 @@
 :is([data-inspect="led_lantern"], [data-mini-role="led_lantern"]) .world-surface {
   --lamp-mask: radial-gradient(ellipse 47% 37% at 50% 62%, #000 35%, #000e 58%, #0004 85%, transparent);
   --lamp-grade: sepia(.12) saturate(1.18) brightness(1.32);
+}
+/* The four seats share a horizontal photograph strip. Each surface, light
+   and cast shadow samples the same seat without another image request. */
+.world-object[data-chair-pose] { --art-size: 400% 100%; --art-x: 0%; }
+.world-object[data-chair-pose="original"] { --art-x: calc(100% / 3); }
+.world-object[data-chair-pose="mirrored"] { --art-x: calc(200% / 3); }
+.world-object[data-chair-pose="angled"] { --art-x: 100%; }
+.world-object[data-chair-pose] img {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: var(--art-x) center;
 }
 /* Camera-stable mirror and tilt; the light and the photograph move together. */
 .world-object[data-chair-pose^="mirrored"] .world-surface { --sun-u: 104%; }
@@ -380,6 +391,13 @@
   width:100%;height:100%;
   object-fit:contain;
   filter:drop-shadow(1px 3px 2px #192d2740);
+}
+[data-world-row="chair"] .world-detail-thumb img {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 270 / 321;
+  object-fit: cover;
+  object-position: left;
 }
 .world-detail-content{
   display:flex;
@@ -780,7 +798,7 @@
   aspect-ratio: var(--ratio);
   border-radius: 0;
   /* Reuse the photograph in the same request mode as its visible layer. */
-  background: var(--art) center / 100% 100% no-repeat;
+  background: var(--art) var(--art-x, 50%) center / var(--art-size, 100% 100%) no-repeat;
   mask-image: linear-gradient(to top, #000 6%, #000b 58%, #0005);
   filter: brightness(0) blur(.12cqw);
   opacity: var(--shadow-density);
