@@ -44,7 +44,15 @@ RECOVERY_GAPS = (
     ("tent", "2185614"),
     ("tent", "2000036439"),
 )
-ALLOWED_TARGETS = CANDIDATES + PRIORITY_GAPS + RECOVERY_GAPS
+# Previously audited fixed seller SKUs for the actual December fit gaps.
+# No current stock, price, or availability is implied by this list.
+FIT_GAPS = (
+    ("mat", "1124667"),       # 514 g; no-car weight ceiling is 1,500 g
+    ("cooler", "2244060"),    # 30 L
+    ("cooler", "2238145"),    # 35 L
+    ("cooler", "2000037321"), # 26 L
+)
+ALLOWED_TARGETS = CANDIDATES + PRIORITY_GAPS + RECOVERY_GAPS + FIT_GAPS
 MAX_EXTRA_API_CALLS = 3
 REQUIRED_ORIGINAL_AUDIT = (
     "audited", "bodyConfirmed", "fixedVariant", "available", "priceAudit",
@@ -129,7 +137,28 @@ def prioritize_recovery_targets(catalog, observed):
                 + renew[MAX_EXTRA_API_CALLS - 1:] + missing_gaps
                 + list(CANDIDATES) + list(PRIORITY_GAPS)
                 + list(RECOVERY_GAPS))
-    return tuple(dict.fromkeys(base))
+    # A category can have live listings yet fail the fit/choice audit.
+    # Keep burner and empty-category protection intact, plus the first two
+    # aging renewals. Use an existing slot for these real observed fit gaps.
+    live = [p for p in current.values() if valid_existing(p, observed)]
+    mats = [p for p in live if p.get("category") == "mat"
+            and isinstance(p.get("spec", {}).get("weight"), (int, float))]
+    coolers = [p for p in live if p.get("category") == "cooler"
+               and isinstance(p.get("spec", {}).get("capacity_l"), (int, float))]
+    missing_fit = []
+    if mats and not any(p["spec"]["weight"] <= 1500 for p in mats):
+        missing_fit.extend(target for target in FIT_GAPS if target[0] == "mat")
+    if coolers and len({p.get("family") or p.get("model") for p in coolers
+                        if p["spec"]["capacity_l"] >= 24}) < 2:
+        missing_fit.extend(target for target in FIT_GAPS if target[0] == "cooler")
+    missing_fit = [target for target in missing_fit
+                   if not valid_existing(current.get(target, {}), observed)]
+    if (missing_fit and not missing_burner
+            and not (len(renew) >= MAX_EXTRA_API_CALLS and empty_category_probes)):
+        gap = missing_fit[observed.date().toordinal() % len(missing_fit)]
+        protected = [target for target in renew if target != gap][:MAX_EXTRA_API_CALLS-1]
+        base = protected + [gap] + base
+    return tuple(dict.fromkeys(base + list(FIT_GAPS)))
 
 
 def refresh_extra(audits_doc, existing, equipment, *, primary_report,
