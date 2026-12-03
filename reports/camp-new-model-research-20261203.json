@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "type": "research_only_new_model_candidates_not_for_publication",
+  "reviewDate": "2026-12-03",
+  "note": "メーカー/国内正規取扱店の公開ページから転記した参考仕様・税込参考価格。検索キャッシュを含むため実売価格・在庫を証明しない。監査済み商品データに直接混入させない。",
+  "products": [
+    {
+      "category": "mat",
+      "brand": "CAPTAIN STAG",
+      "model": "UB-3005",
+      "name": "インフレーティングマット",
+      "jan": "4560464230536",
+      "spec": {
+        "length": 188,
+        "width": 58,
+        "weight": 900,
+        "thickness_cm": 2.5
+      },
+      "referencePrice": 6380,
+      "source": "https://www.captainstag.net/products/UB-3005.html",
+      "priority": "車なし重量条件の候補",
+      "remainingChecks": [
+        "断熱性能・季節適合",
+        "固定SKU・実価格・在庫・送料・画像・アフィリエイト照合",
+        "推薦スコア監査"
+      ],
+      "verifiedForPublication": false,
+      "status": "required_spec_fields_documented"
+    },
+    {
+      "category": "chair",
+      "brand": "Helinox",
+      "model": "1822221",
+      "name": "チェアワン",
+      "spec": {
+        "weight": 965,
+        "packed_size": "35.5×11×11cm",
+        "load_capacity": 145
+      },
+      "referencePrice": 15800,
+      "source": "https://webshop.montbell.jp/goods/disp.php?product_id=1822221",
+      "priority": "携帯性重視の候補",
+      "notes": "重量は収納袋込み、耐荷重は静荷重。色違いの固定SKUを区別。",
+      "remainingChecks": [
+        "固定SKU・実価格・在庫・送料・画像・アフィリエイト照合",
+        "推薦スコア監査"
+      ],
+      "verifiedForPublication": false,
+      "status": "required_spec_fields_documented"
+    },
+    {
+      "category": "cooler",
+      "brand": "LOGOS",
+      "model": "81670090",
+      "name": "ハイパー氷点下クーラーXL",
+      "spec": {
+        "capacity_l": 40,
+        "weight": 1950
+      },
+      "referencePrice": 15400,
+      "source": "https://www.logos.ne.jp/products/info/952",
+      "priority": "車移動の家族用大容量候補",
+      "notes": "容量は目安。保冷剤別売り、保冷性能は使用条件に依存。",
+      "remainingChecks": [
+        "固定SKU・実価格・在庫・送料・画像・アフィリエイト照合",
+        "推薦スコア監査"
+      ],
+      "verifiedForPublication": false,
+      "status": "required_spec_fields_documented"
+    },
+    {
+      "category": "mat",
+      "brand": "CAPTAIN STAG",
+      "model": "M-3318",
+      "name": "EVAフォームマット56×182cm",
+      "jan": "4976790733182",
+      "spec": {
+        "length": 182,
+        "width": 56,
+        "thickness_cm": 2
+      },
+      "referencePrice": 6050,
+      "source": "https://www.captainstag.net/products/M-3318.html",
+      "priority": "低価格帯・フォーム型の候補",
+      "remainingChecks": [
+        "メーカー根拠による重量",
+        "断熱性能・季節適合",
+        "単一規格の固定SKU（シングル/ワイド選択販売は不可）・実価格・在庫・送料・画像・アフィリエイト照合",
+        "推薦スコア監査"
+      ],
+      "verifiedForPublication": false,
+      "status": "missing_required_spec"
+    }
+  ]
+}
