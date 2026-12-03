@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-03",
+  "baseline": "b9c198079dc7db8566d9445204050c9de5b187f3",
+  "testedCommit": "588e211a7335747e589a5dc50eb3413d49b6364c",
+  "sourcePngCommit": "c90b6590cf1d8f2a3399a4fa31274881f1f814a8",
+  "plan": "../lakeshore-light/plan.json",
+  "comparisons": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "input": "touch",
+      "times": [
+        "morning",
+        "evening",
+        "night"
+      ],
+      "comparison": "chromium-390.webp",
+      "hitsBefore": 11,
+      "hitsAfter": 11,
+      "targets": [
+        "tent",
+        "original",
+        "mirrored",
+        "table",
+        "kettle",
+        "mirrored-near",
+        "fire_pit",
+        "led_lantern",
+        "angled",
+        "coffee",
+        "bonfire"
+      ],
+      "maximumImageOrTargetRectDeltaCssPx": 0.0,
+      "markerRectsIdentical": true,
+      "chairTextureUrls": 1,
+      "uniqueChairCrops": 4,
+      "allGearLightShadowSourcesMatch": true,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "input": "mouse",
+      "times": [
+        "morning",
+        "evening",
+        "night"
+      ],
+      "comparison": "chromium-1440.webp",
+      "hitsBefore": 11,
+      "hitsAfter": 11,
+      "targets": [
+        "tent",
+        "original",
+        "mirrored",
+        "table",
+        "kettle",
+        "mirrored-near",
+        "fire_pit",
+        "led_lantern",
+        "angled",
+        "coffee",
+        "bonfire"
+      ],
+      "maximumImageOrTargetRectDeltaCssPx": 0.0,
+      "markerRectsIdentical": true,
+      "chairTextureUrls": 1,
+      "uniqueChairCrops": 4,
+      "allGearLightShadowSourcesMatch": true,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "input": "touch",
+      "times": [
+        "morning",
+        "evening",
+        "night"
+      ],
+      "comparison": "webkit-390.webp",
+      "hitsBefore": 11,
+      "hitsAfter": 11,
+      "targets": [
+        "tent",
+        "original",
+        "mirrored",
+        "table",
+        "kettle",
+        "mirrored-near",
+        "fire_pit",
+        "led_lantern",
+        "angled",
+        "coffee",
+        "bonfire"
+      ],
+      "maximumImageOrTargetRectDeltaCssPx": 0.0,
+      "markerRectsIdentical": true,
+      "chairTextureUrls": 1,
+      "uniqueChairCrops": 4,
+      "allGearLightShadowSourcesMatch": true,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "input": "mouse",
+      "times": [
+        "morning",
+        "evening",
+        "night"
+      ],
+      "comparison": "webkit-1440.webp",
+      "hitsBefore": 11,
+      "hitsAfter": 11,
+      "targets": [
+        "tent",
+        "original",
+        "mirrored",
+        "table",
+        "kettle",
+        "mirrored-near",
+        "fire_pit",
+        "led_lantern",
+        "angled",
+        "coffee",
+        "bonfire"
+      ],
+      "maximumImageOrTargetRectDeltaCssPx": 0.0,
+      "markerRectsIdentical": true,
+      "chairTextureUrls": 1,
+      "uniqueChairCrops": 4,
+      "allGearLightShadowSourcesMatch": true,
+      "errors": []
+    }
+  ],
+  "existingPlacementTest": {
+    "chromium": {
+      "widths": {
+        "320": [
+          20,
+          31
+        ],
+        "390": [
+          28,
+          30
+        ],
+        "768": [
+          25,
+          31
+        ],
+        "1024": [
+          24,
+          19
+        ],
+        "1440": [
+          20,
+          22
+        ]
+      },
+      "order": [
+        "coffee",
+        "bonfire"
+      ],
+      "unit": "milliseconds from physical click capture to second animation frame",
+      "thresholdExclusiveMs": 1200,
+      "extended390": {
+        "settledTapCount": 16,
+        "settledTapMaxMs": 32
+      },
+      "profiles": {
+        "regular-motion": true,
+        "low-capability": false
+      }
+    },
+    "webkit": {
+      "widths": {
+        "320": [
+          141,
+          99
+        ],
+        "390": [
+          258,
+          233
+        ],
+        "768": [
+          114,
+          107
+        ],
+        "1024": [
+          111,
+          89
+        ],
+        "1440": [
+          162,
+          144
+        ]
+      },
+      "order": [
+        "coffee",
+        "bonfire"
+      ],
+      "unit": "milliseconds from physical click capture to second animation frame",
+      "thresholdExclusiveMs": 1200,
+      "extended390": {
+        "settledTapCount": 16,
+        "settledTapMaxMs": 73,
+        "restoredTapCount": 14,
+        "restoredTapMaxMs": 130
+      },
+      "profiles": {
+        "regular-motion": true,
+        "low-capability": false
+      }
+    }
+  },
+  "existingChromiumPerformanceTest": [
+    {
+      "width": 390,
+      "slowLake": false,
+      "result": "PASS",
+      "worldEncodedBytes": 518614,
+      "worldUniqueUrls": 9,
+      "cls": 0,
+      "sceneImageReadyAfterStartMs": 47,
+      "maxTwoFrameFeedbackMs": 35
+    },
+    {
+      "width": 1440,
+      "slowLake": false,
+      "result": "PASS",
+      "worldEncodedBytes": 518614,
+      "worldUniqueUrls": 9,
+      "cls": 0,
+      "sceneImageReadyAfterStartMs": 44,
+      "maxTwoFrameFeedbackMs": 31
+    },
+    {
+      "width": 390,
+      "slowLake": true,
+      "result": "PASS",
+      "worldEncodedBytes": 518614,
+      "worldUniqueUrls": 9,
+      "cls": 0,
+      "sceneImageReadyAfterStartMs": 1246,
+      "maxTwoFrameFeedbackMs": 30
+    }
+  ],
+  "worldAssetBudget": {
+    "baselineBytes": 509742,
+    "candidateBytes": 518614,
+    "maxBytes": 525000,
+    "maxUrls": 9,
+    "baselineSource": "https://github.com/stusaurus/sotojitaku/actions/runs/47044058213/job/144039321217"
+  },
+  "webkitDeviceProfiles": [
+    {
+      "device": "iPhone SE",
+      "status": "PASS",
+      "sceneResourceCount": 9,
+      "sceneResourceBytes": 518614,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPhone 13",
+      "status": "PASS",
+      "sceneResourceCount": 9,
+      "sceneResourceBytes": 518614,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPhone 13 landscape",
+      "status": "PASS",
+      "sceneResourceCount": 9,
+      "sceneResourceBytes": 518614,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPad Mini",
+      "status": "PASS",
+      "sceneResourceCount": 9,
+      "sceneResourceBytes": 518614,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPad Mini landscape",
+      "status": "PASS",
+      "sceneResourceCount": 9,
+      "sceneResourceBytes": 518614,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "diagnosticStatePreserved": true
+    }
+  ],
+  "campTargetedNodeTests": {
+    "passed": 27,
+    "failed": 0
+  },
+  "ci": "https://github.com/stusaurus/sotojitaku/actions/runs/47069548958"
+}
