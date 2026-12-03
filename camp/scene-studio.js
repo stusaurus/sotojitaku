@@ -94,8 +94,8 @@ const anchors = [
   `--tent-x:${props.tent[2]}%;--tent-top:calc(${props.tent[3]}% - ${props.tent[4] * dimensions.tent[1] / dimensions.tent[0]}cqw)`,
   `--tabletop:calc(${props.table[3]}% - ${props.table[4] * .49}cqw)`,
   `--kettle-x:${props.kettle[2]}%;--kettle-ground:${props.kettle[3]}%;--kettle-size:${props.kettle[4]}cqw`,
-  `--fire-x:${props.fire_pit[2]}%;--fire-base:${props.fire_pit[3]}%;--fire-height:${props.fire_pit[4] * dimensions.fire_pit[1] / dimensions.fire_pit[0]}cqw`,
-  `--lantern-x:${props.led_lantern[2]}%;--lantern-base:${props.led_lantern[3]}%`
+  `--fire-x:${props.fire_pit[2]}cqw;--fire-base:${props.fire_pit[3]}cqh;--fire-height:${props.fire_pit[4] * dimensions.fire_pit[1] / dimensions.fire_pit[0]}cqw`,
+  `--lantern-x:${props.led_lantern[2]}cqw;--lantern-base:${props.led_lantern[3]}cqh`
 ].join(";");
 const siteChoices = ["coffee","bonfire"];
 const statuses = {owned:"手持ち",rent:"レンタル予定・予約要確認",buy:"購入予定・未購入",skip:"今回は見送り",undecided:"用意の仕方は未定"};

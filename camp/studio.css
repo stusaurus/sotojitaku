@@ -77,25 +77,25 @@
   transform: translate(-50%, -50%);
   mask-image: radial-gradient(ellipse closest-side, #000 6%, #000d 30%, #0006 62%, transparent 100%);
   opacity: 0;
-}
-.world-light-spill::before {
-  content: "";
-  position: absolute;
-  width: calc(10000% / var(--span-x));
-  height: calc(10000% / var(--span-y));
-  left: calc(50% - var(--center-x) * 100 / var(--span-x));
-  top: calc(50% - var(--center-y) * 100 / var(--span-y));
-  background: var(--grass-tint) var(--lake-photo) 35% 43% / cover no-repeat;
+  /* Sample the same 3:2 cover crop as the lake, relative to this pool's
+     top-left corner. Blend only the pixels inside the pool's bounds. */
+  --photo-width: max(100cqw, 150cqh);
+  --photo-height: max(100cqh, calc(100cqw / 1.5));
+  background: var(--grass-tint) var(--lake-photo) no-repeat;
+  background-size: var(--photo-width) var(--photo-height);
+  background-position:
+    calc((100cqw - var(--photo-width)) * .35 + var(--span-x) * .5cqw - var(--center-x))
+    calc((100cqh - var(--photo-height)) * .43 + var(--span-y) * .5cqh - var(--center-y));
   background-blend-mode: multiply;
 }
 .world-sun-spill {
-  --center-x: 37%; --center-y: 78%; --span-x: 82; --span-y: 31;
+  --center-x: 37cqw; --center-y: 78cqh; --span-x: 82; --span-y: 31;
   --grass-tint: #fff9e7;
   opacity: .28;
 }
 [data-studio-time="evening"] .world-sun-spill {
   --grass-tint: #ffcf91;
-  --center-x: 29%; --center-y: 79%; --span-y: 25;
+  --center-x: 29cqw; --center-y: 79cqh; --span-y: 25;
   opacity: .55;
 }
 [data-studio-time="night"] .world-sun-spill { opacity: 0; }
@@ -195,8 +195,7 @@
   }
 }
 /* The thumbnail has only a few pixels of turf beneath a source. */
-.studio-mobile-feedback-preview .world-light-spill { background-color: var(--grass-tint); }
-.studio-mobile-feedback-preview .world-light-spill::before { content: none; }
+.studio-mobile-feedback-preview .world-light-spill { background: var(--grass-tint); }
 .studio-mobile-feedback-preview .world-sun-spill { display: none; }
 
 /* A compact live mirror appears only on the long experience chooser, not on
@@ -302,8 +301,8 @@
 /* Accessible prop interaction: retain the original percentages and photographic
    composition, but give real button elements (not ::after shadows) a >=44px
    pointer/keyboard target. Sprite widths remain in camera-relative cqw units.
-   This needs the world-frame inline size to define stable container units. */
-.world-frame{container-type:inline-size}
+   The frame aspect ratio reserves both axes for crop and hit-area units. */
+.world-frame{container-type:size}
 .world-object{
   width:max(44px,var(--w));
   min-height:44px;
@@ -621,7 +620,8 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .studio-scene[data-shore-play] .world-landscape {
-    animation:shore-clock 96s steps(480,end) infinite;
+    /* Keep the 96s wave cycle; coalesce subpixel movement into 3.75 paints/s. */
+    animation:shore-clock 96s steps(360,end) infinite;
   }
   .studio-scene[data-shore-play="paused"] .world-landscape { animation-play-state:paused; }
   .studio-scene[data-shore-play] .world-shore-motion { display:block; }
