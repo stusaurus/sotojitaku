@@ -98,14 +98,20 @@ async function visit(base, width, version) {
     const events = () => page.evaluate(() => window.dataLayer.filter(entry => entry[0] === "event").map(entry => ({
       name:entry[1], answer:entry[2]?.answer_id, selected:entry[2]?.selected
     })));
-    const photo = async (label, viewport=false) => {
+    const preparePhoto = async () => {
       await page.evaluate(() => scrollTo({top:0, behavior:"instant"}));
       await page.waitForFunction(()=>[...document.querySelectorAll(".sim-visual .world-frame img")]
         .every(img=>img.complete&&img.naturalWidth>0),null,{polling:50});
+    };
+    const savePhoto = async (label, viewport=false) => {
       // Finish the real placement/light transitions before comparing stills.
       await page.waitForTimeout(680);
       const filename = out+"/"+engine+"-"+width+"-"+version+"-"+label;
       await captureFrame(page,frame,filename,viewport);
+    };
+    const photo = async (label, viewport=false) => {
+      await preparePhoto();
+      await savePhoto(label,viewport);
     };
     await page.goto(base+"camp/?test=1");
     await click("#main [data-start]");
@@ -202,6 +208,12 @@ async function visit(base, width, version) {
     }
     const planned = JSON.parse(await stored());
     await page.reload();
+    await page.bringToFront();
+    // A loaded WebKit document can accept a synthetic tap before its first
+    // display refresh. Start the gesture sequence on a visible camera.
+    await page.waitForFunction(() => new Promise(resolve => {
+      requestAnimationFrame(() => resolve(document.visibilityState === "visible"));
+    }));
     assert.deepEqual(JSON.parse(await stored()).answers, planned.answers);
     await click('[data-scene-preview="morning"]');
     const stable=version==="after"&&width===390?await page.evaluateHandle(()=>{
@@ -217,14 +229,20 @@ async function visit(base, width, version) {
     }):null;
     await press("coffee"); await press("bonfire");
     await click('[data-scene-preview="morning"]');
-    await photo("removed");
-    assert.equal(await frame.locator('button[data-inspect="fire_pit"],button[data-inspect="kettle"]').count(),0);
-    assert.deepEqual(exceptions,[]);
-    const feedback = await page.evaluate(() => window.siteDraw);
-    const firstRemovalTrace=await page.evaluate(()=>window.siteTrace);
+    // Scroll and image readiness are part of the compound interaction. PNG
+    // capture also uses the compositor. Read both real frames before the PNG.
+    await preparePhoto();
+    await page.waitForFunction(() => window.siteDraw.length>=2, null, {polling:20,timeout:1200});
+    const {feedback,firstRemovalTrace}=await page.evaluate(()=>({
+      feedback:window.siteDraw,firstRemovalTrace:window.siteTrace
+    }));
     const responseTrace=JSON.stringify({engine,width,version,twoFrameMs:feedback,clicks:firstRemovalTrace});
     console.log("Placement response "+responseTrace);
+    assert.deepEqual(firstRemovalTrace.map(entry=>entry.id),["coffee","bonfire"],responseTrace);
     assert(feedback.length>=2 && feedback.every(ms=>ms < 1200),responseTrace);
+    assert.equal(await frame.locator('button[data-inspect="fire_pit"],button[data-inspect="kettle"]').count(),0);
+    assert.deepEqual(exceptions,[]);
+    await savePhoto("removed");
     if(stable){
       assert(await stable.evaluate(state=>{
         state.observer.disconnect();
