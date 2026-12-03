@@ -5,10 +5,6 @@ on:
       - scripts/discover_camp_replacement_merchants.py
       - tests/test_discover_camp_replacement_merchants.py
       - .github/workflows/discover-camp-replacement-merchants.yml
-  push:
-    branches: [feat/camp-bounded-merchant-discovery-20261203]
-    paths:
-      - .github/workflows/discover-camp-replacement-merchants.yml
   workflow_dispatch:
     inputs:
       model:
@@ -41,42 +37,14 @@ jobs:
       - name: Verify bounded read-only discovery offline
         run: python -m unittest discover -s tests -p 'test_discover_camp_replacement_merchants.py' -v
       - name: Install ordinary browser
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/camp-bounded-merchant-discovery-20261203')
+        if: github.event_name == 'workflow_dispatch'
         run: python -m pip install playwright==1.55.0
       - name: Research one missing model, never publish
         env:
           REQUESTED_MODEL: ${{ inputs.model }}
-          EVENT_NAME: ${{ github.event_name }}
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/camp-bounded-merchant-discovery-20261203')
+        if: github.event_name == 'workflow_dispatch'
         run: |
-          if [ "$EVENT_NAME" = push ]; then
-            PYTHONPATH=scripts python - <<'PY'
-          import json
-          from pathlib import Path
-          from datetime import datetime, timezone
-          from probe_camp_next_categories import probe_one
-          root = Path(".")
-          audits = json.loads((root / "data/audited-products.json").read_text())["products"]
-          equipment = json.loads((root / "data/equipment.json").read_text())
-          audit = next(a for a in audits if a["category"] == "mat" and a["model"] == "1124667")
-          assert audit["itemCode"] == "import-ss-shop:10048152"
-          assert audit["itemUrl"] == "https://item.rakuten.co.jp/import-ss-shop/1124667/"
-          stamp = datetime.now(timezone.utc).isoformat()
-          row = probe_one(audit, equipment, now=stamp)
-          report = {"schemaVersion": 1, "type": "research_only_original_seller",
-                    "target": {"category": "mat", "model": "1124667"},
-                    "observedAt": stamp, "status": row["status"], "searches": 0,
-                    "maximumWorkerCalls": 1, "exactApiCalls": 1, "sellerCandidates": 1,
-                    "verifiedForPublication": False, "results": [row]}
-          dest = root / "reports/camp-bounded-merchant-discovery.json"
-          dest.parent.mkdir(exist_ok=True)
-          dest.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-          print("CAMP_ORIGINAL_MAT_PROOF", json.dumps({
-              "status": row["status"], "apiStatus": row.get("apiStatus"),
-              "sellerStatus": row.get("sellerStatus"), "apiCurrentPrice": row.get("apiCurrentPrice")
-          }, ensure_ascii=False))
-          PY
-          elif [ -n "$REQUESTED_MODEL" ]; then
+          if [ -n "$REQUESTED_MODEL" ]; then
             python scripts/discover_camp_replacement_merchants.py --model "$REQUESTED_MODEL"
           else
             python scripts/discover_camp_replacement_merchants.py
@@ -99,7 +67,7 @@ jobs:
           PY
           git diff --exit-code -- data/products.json data/audited-products.json
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/camp-bounded-merchant-discovery-20261203')
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: camp-replacement-merchant-research
           path: reports/camp-bounded-merchant-discovery.json
