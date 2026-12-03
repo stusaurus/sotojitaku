@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "type": "reviewed_new_merchant_evidence",
+  "sourceRun": 47099920608,
+  "sourceArtifact": 15715512652,
+  "observedAt": "2026-12-03T11:51:33.753654+00:00",
+  "category": "cooler",
+  "model": "2244060",
+  "oldItemCode": "naturum-outdoor:10744080",
+  "oldItemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000034/",
+  "newItemCode": "naturum:18790072",
+  "newItemUrl": "https://item.rakuten.co.jp/naturum/10000034/",
+  "price": 4290,
+  "shipping": "included",
+  "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pn5fo.7cx6m0ea.g00pn5fo.7cx6n596/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F10000034%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum%2Fi%2F18790072%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+  "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum/cabinet/goods/100000/34_1.jpg?_ex=128x128",
+  "review": "Compared same-run exact API and independent seller proof artifact with existing manufacturer evidence. No review counts transferred between sellers. Candidate registered in Draft only; publication pending CI.",
+  "verifiedForPublication": false
+}

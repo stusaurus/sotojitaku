@@ -1001,6 +1001,64 @@
       "verifiedAt": "2026-11-27T09:03:46.296963+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "cooler",
+      "itemCode": "naturum:18790072",
+      "model": "2244060",
+      "query": "2244060",
+      "family": "cooler-2244060",
+      "name": "Coleman デイリークーラー/30L アイス 2244060",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4290,
+      "spec": {
+        "capacity_l": 30,
+        "weight": 670
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum/10000034/",
+        "specification": "https://ec.coleman.co.jp/item/2244060.html",
+        "fields": {
+          "capacity_l": "https://ec.coleman.co.jp/item/2244060.html",
+          "weight": "https://ec.coleman.co.jp/item/2244060.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.98,
+        "comfort": 0.72,
+        "portability": 0.99,
+        "value": 0.99,
+        "trust": 0.96
+      },
+      "traits": [
+        "compact",
+        "value",
+        "easy"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-03T11:51:33.753654+00:00",
+      "listingAudit": "New merchant fixed SKU, stock and price independently verified with exact official Rakuten Item API and seller page; reviewed evidence artifact 15715512652, GitHub Actions run 47099920608. Original manufacturer specifications retained.",
+      "itemUrl": "https://item.rakuten.co.jp/naturum/10000034/",
+      "specSummary": "容量約30L / 約670g / 折りたたみ可能。家族分を軽く運びたい時のソフトクーラー。",
+      "identityTerms": [
+        "デイリークーラー",
+        "30L",
+        "2244060"
+      ],
+      "price": 4290,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pn5fo.7cx6m0ea.g00pn5fo.7cx6n596/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F10000034%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum%2Fi%2F18790072%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum/cabinet/goods/100000/34_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-03T11:51:33.753654+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "ok",
@@ -1035,7 +1093,6 @@
     "led_lantern:2000037352": "not_reverified",
     "hot_sandwich_maker:UG-3086": "not_reverified",
     "table:2205811": "not_reverified",
-    "cooler:2244060": "not_reverified",
     "cooler:2238145": "not_reverified",
     "led_lantern:2218364": "exact_item_not_found",
     "fire_pit:ST-032RS": "rate_limited",
@@ -1047,5 +1104,5 @@
     "cooler:2238149": "seller_browser_fetch_failed",
     "burner:ST-350": "seller_browser_fetch_failed"
   },
-  "updatedAt": "2026-12-02T22:02:59.581257+00:00"
+  "updatedAt": "2026-12-03T11:51:33.753654+00:00"
 }
