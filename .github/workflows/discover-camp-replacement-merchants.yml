@@ -1,0 +1,36 @@
+name: Discover replacement CAMP merchants (research only)
+on:
+  pull_request:
+    paths:
+      - scripts/discover_camp_replacement_merchants.py
+      - tests/test_discover_camp_replacement_merchants.py
+      - .github/workflows/discover-camp-replacement-merchants.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: camp-replacement-merchant-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify bounded read-only discovery offline
+        run: python -m unittest discover -s tests -p 'test_discover_camp_replacement_merchants.py' -v
+      - name: Install ordinary browser
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m pip install playwright==1.55.0
+      - name: Research one missing model, never publish
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/discover_camp_replacement_merchants.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: camp-replacement-merchant-research
+          path: reports/camp-bounded-merchant-discovery.json
+          retention-days: 14
