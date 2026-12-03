@@ -99,7 +99,22 @@ const anchors = [
 ].join(";");
 const siteChoices = ["coffee","bonfire"];
 const statuses = {owned:"手持ち",rent:"レンタル予定・予約要確認",buy:"購入予定・未購入",skip:"今回は見送り",undecided:"用意の仕方は未定"};
-const asset = name => './world/'+name+'.webp';
+// Four photographed seats share the established footprints and inspection control.
+const chairArt = {
+  "mirrored-near": "chair",
+  original: "chair-olive-front",
+  mirrored: "chair-wood-back",
+  angled: "chair-olive-back"
+};
+const artVersion = {
+  "tent": "7d805c32c9af",
+  "table": "40f4fc3b20ac",
+  "chair": "3f626a1cd7e9",
+  "chair-wood-back": "81049c7e7bb2",
+  "chair-olive-front": "87c8609aa952",
+  "chair-olive-back": "bd9b9a8ab258"
+};
+const asset = name => './world/'+name+'.webp'+(artVersion[name]?'?v='+artVersion[name]:'');
 const escapeSceneText = value => String(value??"").replace(/[&<>"\']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
 export function projectWorld(answers,step,gear,partyChosen=false){
@@ -140,9 +155,10 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   const objects=placed.map(item=>{
     const {id,name,x,y,width,chairPose,statusKey}=item;
     const [w,h]=dimensions[id];
+    const photo=asset(id==="chair"?chairArt[chairPose]:id);
     const [fire,lamp]=localLights.map(light=>lightOnProp(light,item,id==="kettle"&&tablePlaced));
     const keyLight=fire.shadowStrength>lamp.shadowStrength?"fire":"lamp";
-    return `<button class="world-object" data-deferred="false" data-plan-status="${statusKey}"${id==="chair"?` data-chair-pose="${chairPose}"`:""} type="button" data-inspect="${id}" aria-label="${name}の準備を確認" style="--x:${x}%;--y:${y}%;--w:${width}%;--visual-width:${width}cqw;--art:url('${asset(id)}');--ratio:${w}/${h};${fire.css};${lamp.css};--key-shadow:var(--${keyLight}-shadow)"><span class="world-surface"><img alt="" src="${asset(id)}" width="${w}" height="${h}"></span>${id==="fire_pit"?'<span class="world-flame-tip" aria-hidden="true"></span>':""}</button>`;
+    return `<button class="world-object" data-deferred="false" data-plan-status="${statusKey}"${id==="chair"?` data-chair-pose="${chairPose}"`:""} type="button" data-inspect="${id}" aria-label="${name}の準備を確認" style="--x:${x}%;--y:${y}%;--w:${width}%;--visual-width:${width}cqw;--art:url('${photo}');--ratio:${w}/${h};${fire.css};${lamp.css};--key-shadow:var(--${keyLight}-shadow)"><span class="world-surface"><img alt="" src="${photo}" width="${w}" height="${h}"></span>${id==="fire_pit"?'<span class="world-flame-tip" aria-hidden="true"></span>':""}</button>`;
   }).join("");
   const editing=step===5&&!review;
   const placingTent=step===3&&!review;
