@@ -100,7 +100,9 @@ def prioritize_recovery_targets(catalog, observed):
         offer.get("category") for offer in current.values()
         if valid_existing(offer, observed)
     }
-    empty_category_probes = [target for target in ALLOWED_TARGETS
+    # Keep the established empty-category reservation independent of the
+    # new fit-only pool. FIT_GAPS has its own evidence-based priority below.
+    empty_category_probes = [target for target in CANDIDATES + PRIORITY_GAPS + RECOVERY_GAPS
                             if target not in current
                             and target[0] not in live_categories]
     # A genuine live snapshot with NO burner must try a burner seller even
