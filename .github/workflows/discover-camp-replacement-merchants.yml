@@ -5,12 +5,6 @@ on:
       - scripts/discover_camp_replacement_merchants.py
       - tests/test_discover_camp_replacement_merchants.py
       - .github/workflows/discover-camp-replacement-merchants.yml
-  # One bounded, read-only verification on this isolated development branch.
-  # Remove the push trigger after inspecting the real API result.
-  push:
-    branches: [feat/camp-bounded-merchant-discovery-20261203]
-    paths:
-      - .github/workflows/discover-camp-replacement-merchants.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,10 +23,10 @@ jobs:
       - name: Verify bounded read-only discovery offline
         run: python -m unittest discover -s tests -p 'test_discover_camp_replacement_merchants.py' -v
       - name: Install ordinary browser
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/camp-bounded-merchant-discovery-20261203')
+        if: github.event_name == 'workflow_dispatch'
         run: python -m pip install playwright==1.55.0
       - name: Research one missing model, never publish
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/camp-bounded-merchant-discovery-20261203')
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python scripts/discover_camp_replacement_merchants.py
           python - <<'PY'
@@ -53,7 +47,7 @@ jobs:
           PY
           git diff --exit-code -- data/products.json data/audited-products.json
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/camp-bounded-merchant-discovery-20261203')
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: camp-replacement-merchant-research
           path: reports/camp-bounded-merchant-discovery.json
