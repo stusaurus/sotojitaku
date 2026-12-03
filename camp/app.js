@@ -1,6 +1,6 @@
 import {unavailableProductCopy} from './recommendation-unavailable.js?v=29df4b86985e';
 import {DEFAULT,plan,readiness,costs,adjust,desired,schedule,totalPeople,validateStored,selectedRecipes,gearDecision,purchaseDecisionSummary} from '../engine.js?v=7d08d37eb29c';
-import {recommend,defaultPreference,reject} from '../products.js?v=ac251aea4046';
+import {recommend,defaultPreference,reject} from '../products.js?v=899322163d49';
 import {createCAMPVisitGate} from './funnel-metrics.js?v=20261106';
 import {eligibleChoiceCopy} from './choice-presentation.js?v=20261106';
 import {purchaseSelectionContext,affiliateClickSource} from './purchase-intent.js?v=20261106';

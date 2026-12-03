@@ -165,3 +165,29 @@ test('CAMP page displays decision explanations and avoids unsupported savings to
   assert.match(app,/節約額や安全・適合を確認した結果ではありません/);
   assert.match(app,/summary\.counts\.blocked/);
 });
+
+test('explicit zero allocation is over budget, while absent or null allocation stays open',()=>{
+ const p=product(),a=B().answers;
+ for(const [targetBudget,expected] of [[0,'over'],[undefined,'open'],[null,'open'],[-1,'open'],[20000,'within']]){
+  const [r]=recommend([p],'tent',a,data.equipment,data.rules,{targetBudget,quantity:1},now);
+  assert.equal(r.budgetStatus,expected);
+  if(expected==='over')assert.ok(r.matchReasons.includes('必要条件を優先して予算超過を表示'));
+ }
+});
+test('shared units use identical total in budget reason and displayed total',()=>{
+ const p=product();p.spec.persons_per_unit=4;
+ const [r]=recommend([p],'tent',B().answers,data.equipment,data.rules,{quantity:4,targetBudget:20000},now);
+ assert.equal(r.units,1);assert.equal(r.totalPrice,20000);assert.equal(r.budgetStatus,'within');
+ assert.ok(r.matchReasons.includes('この道具の予算目安内'));
+});
+test('lower-price alternative uses verified required total, excludes unsafe and stale offers',()=>{
+ const offer=(id,price,comfort,value)=>{const p=product();p.itemCode='test:'+id;p.family=id;p.itemUrl='https://item.rakuten.co.jp/test/'+id+'/';p.affiliateUrl='https://hb.afl.rakuten.co.jp/hgc/x/?pc='+encodeURIComponent(p.itemUrl);p.evidence.listing=p.itemUrl;p.price=price;p.referencePrice=price;p.scores={fit:.9,beginner:.8,comfort,portability:.8,value,trust:.8};return p;};
+ const top=offer('top',20000,1,.8),cheap=offer('cheap',9000,.1,.1),value=offer('value',15000,.2,1),unsafe=offer('unsafe',1000,1,1),stale=offer('stale',2000,1,1);
+ unsafe.spec.capacity=1;stale.verifiedAt=new Date(now-8*86400000).toISOString();
+ const r=recommend([top,cheap,value,unsafe,stale],'tent',B().answers,data.equipment,data.rules,{quantity:1,preference:'comfort',targetBudget:10000},now);
+ assert.equal(r[0].itemCode,top.itemCode);assert.equal(r[0].budgetStatus,'over');
+ assert.equal(r[1].itemCode,cheap.itemCode);assert.equal(r[1].budgetStatus,'within');assert.equal(r[1].badge,'価格を抑えるなら');
+ assert.ok(r.every(p=>!['unsafe','stale'].includes(p.family)));assert.equal(new Set(r.map(p=>p.family)).size,r.length);
+ const picks=recommend([cheap,value],'tent',B().answers,data.equipment,data.rules,{quantity:1,preference:'balanced',targetBudget:9000},now);
+ assert.ok(picks.slice(1).every(p=>p.badge!=='価格を抑えるなら'||p.totalPrice<picks[0].totalPrice));
+});
