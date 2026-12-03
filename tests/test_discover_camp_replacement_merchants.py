@@ -71,5 +71,16 @@ class BoundedMerchantDiscovery(unittest.TestCase):
                        search=lambda model: self.fail("fresh target"))
         self.assertEqual(r["searches"], 0)
 
+    def test_explicit_target_is_allowlisted_missing_and_audited(self):
+        for target, expected in [
+            (("mat", "1124667"), "requested_target_not_missing_or_audited"),
+            (("tent", "2185614"), "no_new_exact_model_seller")]:
+            r = d.discover(self.audits, self.catalog, self.gear, observed=self.now,
+                           target=target, search=lambda model: {"products": []})
+            self.assertEqual(r["status"], expected)
+        with self.assertRaisesRegex(ValueError, "unknown_research_target"):
+            d.discover(self.audits, self.catalog, self.gear, observed=self.now,
+                       target=("mat", "unknown"), search=lambda model: self.fail("unknown target"))
+
 if __name__ == "__main__":
     unittest.main()

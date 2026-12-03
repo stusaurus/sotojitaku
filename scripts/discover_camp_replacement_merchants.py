@@ -5,6 +5,7 @@ is never a product. Never mutate audited-products.json or products.json.
 """
 from __future__ import annotations
 import json
+import argparse
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,7 +40,7 @@ def search_once(model):
     except (urllib.error.URLError, TimeoutError, ValueError, UnicodeError):
         return {"error": "worker_unavailable"}
 
-def discover(audits, catalog, equipment, *, observed=None, search=None, probe=None):
+def discover(audits, catalog, equipment, *, observed=None, search=None, probe=None, target=None):
     now = observed or datetime.now(timezone.utc)
     if now.tzinfo is None:
         raise ValueError("observed_time_must_be_aware")
@@ -52,9 +53,14 @@ def discover(audits, catalog, equipment, *, observed=None, search=None, probe=No
               "observedAt": now.isoformat(), "maximumWorkerCalls": MAX_WORKER_CALLS,
               "searches": 0, "exactApiCalls": 0, "sellerCandidates": 0, "results": [],
               "verifiedForPublication": False, "status": "no_missing_target"}
+    if target is not None and target not in TARGETS:
+        raise ValueError("unknown_research_target")
+    if target is not None and target not in missing:
+        report["status"] = "requested_target_not_missing_or_audited"
+        return report
     if not missing:
         return report
-    key = missing[now.date().toordinal() % len(missing)]
+    key = target or missing[now.date().toordinal() % len(missing)]
     audit = by_key[key]
     report["target"] = {"category": key[0], "model": key[1]}
     if not all(audit.get(k) is True for k in
@@ -109,7 +115,11 @@ if __name__ == "__main__":
     audits = json.loads((ROOT / "data/audited-products.json").read_text())
     catalog = json.loads((ROOT / "data/products.json").read_text())
     gear = json.loads((ROOT / "data/equipment.json").read_text())
-    result = discover(audits, catalog, gear)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=[model for _, model in TARGETS])
+    args = parser.parse_args()
+    target = next((key for key in TARGETS if key[1] == args.model), None)
+    result = discover(audits, catalog, gear, target=target)
     dest = ROOT / "reports/camp-bounded-merchant-discovery.json"
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
