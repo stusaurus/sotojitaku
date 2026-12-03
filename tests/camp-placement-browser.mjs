@@ -222,7 +222,9 @@ async function visit(base, width, version) {
     assert.deepEqual(exceptions,[]);
     const feedback = await page.evaluate(() => window.siteDraw);
     const firstRemovalTrace=await page.evaluate(()=>window.siteTrace);
-    assert(feedback.length>=2 && feedback.every(ms=>ms < 1200));
+    const responseTrace=JSON.stringify({engine,width,version,twoFrameMs:feedback,clicks:firstRemovalTrace});
+    console.log("Placement response "+responseTrace);
+    assert(feedback.length>=2 && feedback.every(ms=>ms < 1200),responseTrace);
     if(stable){
       assert(await stable.evaluate(state=>{
         state.observer.disconnect();
