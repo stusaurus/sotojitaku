@@ -256,6 +256,7 @@ export function observeCampScene(root){
     reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotion.addEventListener("change",finishPlacementOnReduce);
     document.addEventListener("visibilitychange",syncSceneVisibility);
+    document.addEventListener("pointerdown",prepareSceneInput,{capture:true,passive:true});
     document.addEventListener("click",prepareSceneInput,{capture:true,passive:true});
   }
   const lowPower=navigator.connection?.saveData||navigator.hardwareConcurrency<=2||navigator.deviceMemory<=2;

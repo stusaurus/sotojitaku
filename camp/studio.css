@@ -157,8 +157,8 @@
   mask-image: var(--lamp-mask);
   opacity: calc(var(--lamp-on, 0) * var(--lamp-weight));
 }
-.world-frame[data-fire-glow="true"] { --fire-on: 1; }
-.world-frame[data-lantern-glow="true"] { --lamp-on: 1; }
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-surface { --fire-on: 1; }
+[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-surface { --lamp-on: 1; }
 :is([data-inspect="fire_pit"], [data-mini-role="fire_pit"]) .world-surface {
   --fire-mask: radial-gradient(ellipse 56% 76% at 50% 28%, #000 32%, #000e 61%, #0003 91%, transparent);
   --fire-grade: saturate(1.16) brightness(1.24);
