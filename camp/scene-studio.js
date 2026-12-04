@@ -156,6 +156,10 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
   const partyMenu=choosingParty?`<details class="world-party" data-site-step="party"><summary><span class="world-site-label">${partyChosen?label(PEOPLE,answers.party_type,"同行者")+"の椅子":"椅子を置く"}<span aria-hidden="true">⌄</span></span></summary><div class="world-party-options" role="group" aria-label="同行者を選ぶ">${Object.entries(PEOPLE).map(([id,name])=>
     `<button type="button" data-place-party="${id}" aria-pressed="${partyChosen&&answers.party_type===id}">${name}</button>`
   ).join("")}</div></details>`:"";
+  const landscapeChoices=!review && (step===2?SEASONS:step===4?TRANSPORT:null);
+  const scenePicker=landscapeChoices?`<div class="world-field-pick" data-site-step="${step}" role="group" aria-label="${step===2?'湖畔の季節':'荷物の運び方'}">${Object.entries(landscapeChoices).map(([id,name])=>
+    `<button type="button" data-scene-answer="${id}" aria-pressed="${id===(step===2?answers.season:answers.transport)}">${name}</button>`
+  ).join('')}</div>`:'';
   const markers=choosingParty?partyMenu:editing?`<div class="world-sites" data-site-step="experiences" role="group" aria-label="湖畔で体験を選ぶ">${siteChoices.map(id=>
     `<button type="button" class="world-site" data-place-experience="${id}" aria-pressed="${answers.experiences?.includes(id)===true}"><span class="world-site-label"><i aria-hidden="true"></i>${EXPERIENCES[id]}</span></button>`
   ).join("")}</div>`:placingTent?`<div class="world-sites" data-site-step="stay" role="group" aria-label="湖畔で宿泊を選ぶ"><button type="button" class="world-site" data-place-stay aria-pressed="${answers.stay==="one_night"}"><span class="world-site-label"><i aria-hidden="true"></i>テント泊</span></button></div>`:"";
@@ -173,7 +177,7 @@ export function renderCampStudioScene({answers={},step=0,previewTime=null,gear=[
       </div>
       <div class="world-light-spill world-sun-spill" aria-hidden="true"></div><div class="world-light-spill world-fire-spill" aria-hidden="true"></div><div class="world-light-spill world-lantern-spill" aria-hidden="true"></div>${coffeeSteam?'<div class="world-coffee-steam" aria-hidden="true"></div>':""}${step>=5&&answers.stay==="one_night"&&answers.experiences?.includes("stargazing")?'<div class="world-stars" aria-hidden="true"></div>':''}
       ${packing?`<img class="world-pack" src="${asset(packing)}" alt="${packing==="pack"?"背負って運ぶ荷物":"車に積む収納箱"}">`:""}
-      ${objects}${markers}
+      ${objects}${markers}${scenePicker}
       <div class="world-caption"><span>湖畔のサイト</span><small class="studio-chip-row">${!step&&!partyChosen?"同行者を選ぶと、設営が始まります":view.chips.join("　·　")}</small></div>
     </div>
     <div class="world-tools"><div class="world-light-picker"><span class="world-light-label">光のプレビュー</span><div role="group" class="world-times" aria-label="時間帯">${controls}</div></div>
@@ -222,10 +226,9 @@ function prepareSceneInput(event){
     // The user has started placing gear during a light crossfade. Resolve its
     // final grade once before drawing the new gear and its contact shadows.
     lightTransitionEnd=0;
-    const frame=observedScene.querySelector(".world-frame");
-    for(const animation of frame.getAnimations?.({subtree:true})||[]){
-      if(animation.transitionProperty)animation.finish();
-    }
+    const scene=observedScene;
+    scene.dataset.settleLight="true";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>delete scene.dataset.settleLight));
   }
 }
 
@@ -303,12 +306,21 @@ function sceneryCopy(button){
   return visual;
 }
 
-function leaveSite(prop,frame,key){
-  const visual=sceneryCopy(prop);
-  visual.dataset.departing=key;
-  frame.append(visual);
-  const animation=visual.animate([{opacity:1},{opacity:0,translate:"0 3px"}],{id:"camp-placement",duration:200,easing:"ease-in"});
-  animation.onfinish=animation.oncancel=()=>visual.remove();
+function leaveSite(prop,key){
+  // Let the existing painted photograph fade out. Retire its hit target immediately.
+  prop.dataset.miniRole=prop.dataset.inspect;
+  delete prop.dataset.inspect;
+  prop.dataset.departing=key;
+  prop.inert=true;
+  prop.setAttribute("aria-hidden","true");
+  prop.querySelector(".world-flame-tip")?.remove();
+  const animation=prop.animate([{opacity:1},{opacity:0,translate:"0 3px"}],{id:"camp-placement",duration:200,easing:"ease-in"});
+  animation.onfinish=animation.oncancel=()=>prop.remove();
+}
+
+function liveLayer(node){
+  while(node?.hasAttribute("data-departing"))node=node.nextElementSibling;
+  return node;
 }
 
 function copySceneState(target,source,keys){
@@ -357,13 +369,13 @@ export function updateQuestionScene(container,html){
   // removing steam re-inserts every chair, the tent, and the focused marker.
   for(const [id,removed] of previous){
     if(desiredKeys.has(id))continue;
-    if(animate&&removed.classList.contains("world-object"))leaveSite(removed,frame,id);
-    removed.remove();
+    if(animate&&removed.classList.contains("world-object"))leaveSite(removed,id);
+    else removed.remove();
   }
   for(const ghost of frame.querySelectorAll("[data-departing]")){
     if(!animate||desiredKeys.has(ghost.dataset.departing))ghost.remove();
   }
-  let cursor=frame.firstElementChild;
+  let cursor=liveLayer(frame.firstElementChild);
   for(const candidate of [...replacement.children]){
     const id=key(candidate),old=previous.get(id);
     let node=old?.isEqualNode(candidate)?old:candidate;
@@ -376,7 +388,7 @@ export function updateQuestionScene(container,html){
     }
     if(node!==cursor)frame.insertBefore(node,cursor);
     if(old && old!==node)old.remove();
-    cursor=node.nextElementSibling;
+    cursor=liveLayer(node.nextElementSibling);
     if(!old&&animate&&node.classList.contains("world-object"))enterSite(node);
   }
   for(const selector of [".world-tools",".world-note","dialog"]){

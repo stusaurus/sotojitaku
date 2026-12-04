@@ -963,3 +963,48 @@
     will-change: transform;
   }
 }
+
+/* The choices share a single field of view with the live site. */
+.world-field-pick {
+ position:absolute; top:12px; left:12px; z-index:6;
+ display:flex; gap:2px; padding:3px; border-radius:6px;
+ background:#1a3029ed; color:#fffaf1;
+}
+.world-field-pick button {
+ min-width:44px; min-height:44px; padding:5px 12px;
+ border:0; border-radius:4px; background:transparent; color:inherit; font-size:14px;
+}
+.world-field-pick button[aria-pressed=true] {background:#f4efdf; color:#233b30; font-weight:650}
+.question-sheet[data-field-step] .options {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+.question-sheet[data-field-step] .option {
+ min-height:48px; margin:0; border-radius:5px; padding:10px 12px;
+ border-color:#bbc1ad; color:#294132; background:#fffcf4; text-align:left;
+}
+.question-sheet[data-field-step] .option[aria-pressed=true] {
+ color:#fffdf2; border-color:#344d3d; background:#344d3d;
+}
+.question-sheet[data-field-step] .option .checkmark {width:18px;height:18px;flex-shrink:0}
+.question-sheet[data-field-step] .option[aria-pressed=true] .checkmark {background:#e5e9d8;color:#284333}
+.question-sheet[data-field-step] .option small {display:block;font:400 12px/1.5 var(--sans);opacity:.89}
+.question-sheet[data-field-step] .question-title {margin:10px 0 4px}
+.question-sheet[data-field-step] .question-support {margin:0 0 14px;color:#4b594b}
+.question-sheet[data-field-step] .progress {margin-bottom:0}
+.question-sheet[data-field-step] .question-actions {margin-top:16px}
+@media(max-width:760px){
+ .simulator:has(.studio-scene) .question-sheet[data-field-step] {padding:15px 16px 40px}
+ .question-sheet[data-field-step] .progress {font-variant-numeric:tabular-nums}
+ .question-sheet[data-field-step] .question-title {font-size:25px}
+ .question-sheet[data-field-step] .question-support {font-size:13px}
+ .question-sheet[data-field-step] .option {font-size:15px}
+}
+
+/* A placement during a light crossfade resolves immediately to that light.
+   Cancel the CSS transitions together, without querying every layer's animations. */
+.studio-scene[data-settle-light] .world-frame *,
+.studio-scene[data-settle-light] .world-frame *::before,
+.studio-scene[data-settle-light] .world-frame *::after {transition:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-light-spill {will-change:opacity}
+}
