@@ -36,6 +36,44 @@ class TestUB3005(unittest.TestCase):
         r=p.probe(self.gear,browse=self.browser,fetch=lambda req:live)
         self.assertEqual(r["apiCalls"],2)
         self.assertTrue(all(x["status"]!="sales_evidence_ready_for_manual_model_audit" for x in r["results"]))
+    def test_reasons_distinguish_shipping_and_identity(self):
+        live=self.live()
+        live["postage_flag"]=1
+        self.assertEqual(p.api_failure_reasons(live,p.URLS[0],"naturum:12345",self.gear),
+                         ["postage_inclusion_unverified"])
+        live["name"]="収納袋 UB-3005"
+        self.assertEqual(p.api_failure_reasons(live,p.URLS[0],"naturum:12345",self.gear),
+                         ["wrong_model_or_accessory","postage_inclusion_unverified"])
+        report=p.probe(self.gear,browse=self.browser,fetch=lambda req:live)
+        self.assertEqual(report["results"][0]["failureReasons"],
+                         ["wrong_model_or_accessory","postage_inclusion_unverified"])
+    def test_each_mandatory_api_gate_retained(self):
+        cases = [
+            ("lookup_method","fuzzy","untrusted_lookup_method"),
+            ("item_code","wrong:999","wrong_item_code"),
+            ("item_url","https://example.com/","wrong_item_url"),
+            ("affiliate_url","https://example.com/","affiliate_destination_mismatch"),
+            ("name","収納袋 UB-3005","wrong_model_or_accessory"),
+            ("availability",0,"availability_unverified"),
+            ("tax_flag",1,"tax_inclusion_unverified"),
+            ("postage_flag",1,"postage_inclusion_unverified"),
+            ("price",100,"price_unverified"),
+            ("purchasable_min_price",None,"purchasable_range_unverified"),
+            ("purchasable_max_price",None,"purchasable_range_unverified"),
+            ("purchasable_max_price",4100,"variable_purchasable_price"),
+            ("image","https://example.com/a.jpg","image_unverified"),
+        ]
+        for field,value,reason in cases:
+            with self.subTest(field=field):
+                live=self.live()
+                live[field]=value
+                reasons=p.api_failure_reasons(live,p.URLS[0],"naturum:12345",self.gear)
+                self.assertIn(reason,reasons)
+        self.assertEqual(p.api_failure_reasons(self.live(),p.URLS[0],"naturum:12345",self.gear),[])
+    def test_invalid_found_type_stops_shared_request(self):
+        r=p.probe(self.gear,browse=self.browser,fetch=lambda req:{"found":1})
+        self.assertEqual(r["apiCalls"],1)
+        self.assertEqual(r["results"][0]["status"],"invalid_response")
     def test_redirect_spends_no_api(self):
         r=p.probe(self.gear,browse=lambda url:("https://example.com",""),fetch=lambda req:self.fail("unexpected API"))
         self.assertEqual(r["apiCalls"],0)

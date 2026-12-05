@@ -21,6 +21,30 @@ IDENTITY = {"category": "mat", "model": MODEL,
 SUCCESS = "sales_evidence_ready_for_manual_model_audit"
 SHARED = {"rate_limited", "worker_unavailable", "invalid_response"}
 
+def api_failure_reasons(live, url, code, equipment):
+    """Fixed diagnostic codes only. Never return untrusted raw API fields.
+    Every original gate remains mandatory; multiple failures are visible.
+    """
+    price = live.get("price")
+    minimum = live.get("purchasable_min_price")
+    maximum = live.get("purchasable_max_price")
+    checks = (
+        ("untrusted_lookup_method", live.get("lookup_method") == "exact_item_code_only"),
+        ("wrong_item_code", live.get("item_code") == code),
+        ("wrong_item_url", canonical_item_url(live.get("item_url")) == url),
+        ("affiliate_destination_mismatch", affiliate_destination(live.get("affiliate_url")) == url),
+        ("wrong_model_or_accessory", identity_gate(live.get("name",""), IDENTITY, equipment)),
+        ("availability_unverified", live.get("availability") == 1),
+        ("tax_inclusion_unverified", live.get("tax_flag") == 0),
+        ("postage_inclusion_unverified", live.get("postage_flag") == 0),
+        ("price_unverified", type(price) is int and price >= REFERENCE * .35),
+        ("purchasable_range_unverified", type(minimum) is int and type(maximum) is int),
+        ("variable_purchasable_price", minimum == price and maximum == price),
+        ("image_unverified", str(live.get("image","")).startswith("https://thumbnail.image.rakuten.co.jp/")),
+    )
+    return [reason for reason, passed in checks if not passed]
+
+
 def probe(equipment, *, browse=None, fetch=None, observed=None):
     observed = observed or datetime.now(timezone.utc).isoformat()
     report = {"type": "research_only_new_model", "model": MODEL, "observedAt": observed,
@@ -47,7 +71,7 @@ def probe(equipment, *, browse=None, fetch=None, observed=None):
         except Exception:
             row["status"] = "worker_unavailable"
             break
-        if not isinstance(live, dict) or live.get("found") not in (True, False) and not live.get("error"):
+        if not isinstance(live, dict) or type(live.get("found")) is not bool and not live.get("error"):
             row["status"] = "invalid_response"
             break
         if live.get("error"):
@@ -57,20 +81,10 @@ def probe(equipment, *, browse=None, fetch=None, observed=None):
             row["status"] = "exact_item_not_found"
             continue
         price = live.get("price")
-        if (live.get("lookup_method") != "exact_item_code_only"
-                or live.get("item_code") != code
-                or canonical_item_url(live.get("item_url")) != url
-                or affiliate_destination(live.get("affiliate_url")) != url
-                or not identity_gate(live.get("name",""), IDENTITY, equipment)
-                or live.get("availability") != 1 or live.get("tax_flag") != 0
-                or live.get("postage_flag") != 0
-                or type(price) is not int or price < REFERENCE * .35
-                or type(live.get("purchasable_min_price")) is not int
-                or type(live.get("purchasable_max_price")) is not int
-                or live.get("purchasable_min_price") != price
-                or live.get("purchasable_max_price") != price
-                or not str(live.get("image","")).startswith("https://thumbnail.image.rakuten.co.jp/")):
+        reasons = api_failure_reasons(live, url, code, equipment)
+        if reasons:
             row["status"] = "api_evidence_insufficient"
+            row["failureReasons"] = reasons
             continue
         try:
             parse_listing(html, MODEL, price, info["itemId"])
@@ -91,5 +105,5 @@ if __name__ == "__main__":
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print("CAMP_UB3005_RESEARCH",json.dumps({"apiCalls":report["apiCalls"],
-          "outcomes":[{"url":r["url"],"status":r["status"],"price":r.get("price")} for r in report["results"]],
+          "outcomes":[{"url":r["url"],"status":r["status"],"price":r.get("price"),"failureReasons":r.get("failureReasons",[])} for r in report["results"]],
           "verifiedForPublication":False},ensure_ascii=False))

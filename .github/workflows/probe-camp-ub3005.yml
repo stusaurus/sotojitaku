@@ -5,6 +5,7 @@ on:
       - scripts/probe_camp_ub3005.py
       - tests/test_probe_camp_ub3005.py
       - .github/workflows/probe-camp-ub3005.yml
+  # One follow-up diagnostic run only; remove push after reviewing results.
   push:
     branches: [feat/camp-bounded-merchant-discovery-20261203]
     paths:
