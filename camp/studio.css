@@ -1,0 +1,1010 @@
+.sim-visual:has(.studio-scene){background:#182d28;display:grid;align-content:center;padding-top:65px;box-sizing:border-box}
+.studio-scene{color:#fbf7eb;background:#182d28;min-width:0;width:100%;font-family:var(--sans)}
+.world-frame{position:relative;aspect-ratio:3/2;overflow:hidden;isolation:isolate;background:linear-gradient(#94b5cf,#53787b 48%,#72895d 65%,#586442)}
+.world-landscape{position:absolute;inset:0;isolation:isolate;pointer-events:none}
+.studio-image,.world-tint{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.studio-image{object-fit:cover;object-position:35% 43%;transition:filter .6s}
+.world-frame[data-season="autumn"]{--photo-grade:sepia(.15) saturate(1.04)}
+.world-frame[data-season="summer"]{--photo-grade:saturate(1.08)}
+.studio-image,.shore-photo-plane > i{filter:var(--photo-grade,none)}
+.world-tint{background:#fff0d9;mix-blend-mode:multiply;opacity:.15;transition:opacity .6s}
+.world-tint::before,.world-tint::after{content:"";position:absolute;inset:0;opacity:0;transition:inherit}
+.world-tint::before{background:linear-gradient(180deg,#b8a5bd,#f8c29a 41%,#e2b099 53%,#a59a8b 78%,#837f7b)}
+.world-tint::after{background:linear-gradient(180deg,#243953,#42556a 42%,#30485b 56%,#213340 72%,#1b2931)}
+[data-studio-time="evening"] .world-tint{opacity:.8}
+[data-studio-time="night"] .world-tint{opacity:.96}
+[data-studio-time="evening"] .world-tint::before,[data-studio-time="night"] .world-tint::after{opacity:1}
+.world-object,.world-pack{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:translate(-50%,-100%);padding:0;border:none;background:none;cursor:pointer}
+.world-object img,.world-pack{display:block;width:100%}
+.world-object img{filter:brightness(.86) saturate(.93)}
+.world-pack{width:9%;left:49%;top:73%;pointer-events:none;filter:drop-shadow(3px 3px 2px #30271966)}
+.world-object:before{content:"";position:absolute;bottom:0;left:8%;width:89%;height:10%;background:#382f24;opacity:.36;border-radius:50%;filter:blur(2px);transform:skewX(-25deg)}
+.world-object:after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);min-width:44px;min-height:44px}
+[data-studio-time="evening"] .world-object img{filter:brightness(.66) saturate(.82)}
+[data-studio-time="night"] .world-object img{filter:brightness(.39) saturate(.69)}
+[data-studio-time="evening"] .world-pack{filter:sepia(.2) brightness(.81) drop-shadow(4px 2px 2px #33231a66)}
+[data-studio-time="night"] .world-pack{filter:brightness(.44) saturate(.65) drop-shadow(2px 2px 2px #06101599)}
+.world-caption{position:absolute;inset:auto 0 0;padding:4% 4% 2%;display:flex;align-items:baseline;gap:12px;pointer-events:none;background:linear-gradient(transparent,#101e1ccf);text-shadow:0 1px 4px #172423}
+.world-caption span{font:500 clamp(17px,2vw,30px) var(--serif)}
+.studio-chip-row{font-size:12px}
+.world-tools,.world-note{margin:0 4%}
+.world-tools{display:flex;justify-content:space-between;align-items:center;padding:12px 0 6px;gap:8px}
+.world-times{display:flex;border:1px solid #9ca992;border-radius:5px;overflow:hidden}
+.studio-time-option,.world-list,.world-dialog form button{min-width:46px;min-height:44px;border:0;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.studio-time-option[aria-pressed="true"]{background:#e8e5d3;color:#22392f}
+.studio-time-option:disabled{opacity:.42}
+.world-list,.world-dialog form button{text-decoration:underline;text-underline-offset:4px}
+.world-note{font-size:12px;line-height:1.5;color:#d7dfd7;padding-bottom:14px}
+.world-dialog{width:min(90vw,390px);max-height:80svh;background:#faf7ed;color:#24392d;border:0;border-radius:12px;padding:20px 24px;box-sizing:border-box}
+.world-dialog::backdrop{background:#0e1d19aa}
+.world-dialog form{text-align:right}
+.world-dialog h2{font:500 24px var(--serif)}
+.world-dialog ul{list-style:none;padding:0}
+.world-dialog li{padding:10px 0;border-bottom:1px solid #ced4c9}
+.world-dialog li span,.world-dialog p{display:block;font-size:13px;line-height:1.65}
+.studio-scene button:focus-visible{outline:3px solid #dc9332;outline-offset:-3px}
+@media(max-width:760px){
+.sim-visual:has(.studio-scene){height:auto;min-height:0;padding:65px 0 0}
+.simulator:has(.studio-scene) .question-sheet{margin:0;padding-top:20px;border-radius:0}
+.world-tools{padding:5px 0 2px}
+.world-note{font-size:11px;padding-bottom:7px}
+.world-caption{gap:8px}.studio-chip-row{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.studio-scene *{transition:none!important;animation:none!important}}
+[data-studio-time="night"] :is([data-inspect="fire_pit"],[data-inspect="led_lantern"]) img{filter:brightness(.9)}
+[data-studio-time="night"] :is([data-inspect="fire_pit"],[data-inspect="led_lantern"]):before{left:-45%;width:190%;height:50%;opacity:.7;background:radial-gradient(ellipse,#f5ac5866,transparent 72%);filter:blur(3px)}
+.world-object[data-deferred="true"]{opacity:.55}
+.world-dialog small{display:block;color:#435346;font-size:12px;line-height:1.6}
+.world-note meter{display:block;max-width:220px;width:100%}
+.world-stars{position:absolute;inset:0 23% 80% 23%;opacity:0;pointer-events:none;mask-image:radial-gradient(ellipse at 50% 26%,#000 34%,transparent 77%);background:radial-gradient(circle at 9% 21%,#fff9 1px,transparent 1.4px),radial-gradient(circle at 21% 65%,#fff7 .7px,transparent 1px),radial-gradient(circle at 44% 12%,#fff9 1px,transparent 1.3px),radial-gradient(circle at 66% 34%,#fff8 .8px,transparent 1px);background-size:27% 59%,37% 100%,44% 71%,63% 75%;transition:opacity .55s}
+[data-studio-time="night"] .world-stars{opacity:.9}
+.finished-world{background:#182d28;padding:76px max(0px,calc((100% - 920px)/2)) 0}
+.finished-copy{padding:26px 5%;color:#fbf7eb}
+.finished-copy h1{font-family:var(--serif)}
+
+
+/* A lit patch samples the original grass at the same crop as .studio-image.
+   Its feather controls falloff; the blades, stones and bare ground retain their texture. */
+.world-light-spill {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  left: var(--center-x);
+  top: var(--center-y);
+  width: calc(var(--span-x) * 1%);
+  height: calc(var(--span-y) * 1%);
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse closest-side, #000 6%, #000d 30%, #0006 62%, transparent 100%);
+  opacity: 0;
+  /* Sample the same 3:2 cover crop as the lake, relative to this pool's
+     top-left corner. Blend only the pixels inside the pool's bounds. */
+  --photo-width: max(100cqw, 150cqh);
+  --photo-height: max(100cqh, calc(100cqw / 1.5));
+  background: var(--grass-tint) var(--lake-photo) no-repeat;
+  background-size: var(--photo-width) var(--photo-height);
+  background-position:
+    calc((100cqw - var(--photo-width)) * .35 + var(--span-x) * .5cqw - var(--center-x))
+    calc((100cqh - var(--photo-height)) * .43 + var(--span-y) * .5cqh - var(--center-y));
+  background-blend-mode: multiply;
+}
+.world-sun-spill {
+  --center-x: 37cqw; --center-y: 78cqh; --span-x: 82; --span-y: 31;
+  --grass-tint: #fff9e7;
+  opacity: .28;
+}
+[data-studio-time="evening"] .world-sun-spill {
+  --grass-tint: #ffcf91;
+  --center-x: 29cqw; --center-y: 79cqh; --span-y: 25;
+  opacity: .55;
+}
+[data-studio-time="night"] .world-sun-spill { opacity: 0; }
+.world-fire-spill {
+  --center-x: var(--fire-x); --center-y: var(--fire-base);
+  --span-x: 48; --span-y: 24;
+  --grass-tint: #ffb679;
+}
+.world-lantern-spill {
+  --center-x: var(--lantern-x); --center-y: var(--lantern-base);
+  --span-x: 33; --span-y: 17;
+  --grass-tint: #ffedc4;
+}
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-fire-spill { opacity: .96; }
+[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-lantern-spill { opacity: .84; }
+[data-studio-time="evening"] .world-frame[data-fire-glow="true"] .world-fire-spill { opacity: .28; }
+[data-studio-time="evening"] .world-frame[data-lantern-glow="true"] .world-lantern-spill { opacity: .16; }
+
+/* Reflected light reveals the original weave and wood grain on the facing
+   side. These small photographic layers never extend into transparent pixels. */
+.world-surface {
+  position: relative;
+  z-index: 0;
+  display: block;
+  flex: 0 0 auto;
+  width: min(100%, var(--visual-width));
+  transform-origin: 50% 97%;
+  pointer-events: none;
+  --sun-u: -4%;
+  --sun-mask: radial-gradient(ellipse 122% 109% at var(--sun-u) 13%, #000 13%, #000e 36%, #0006 65%, transparent 100%);
+  --fire-mask: radial-gradient(ellipse 101% 74% at var(--fire-u) var(--fire-v), #000 9%, #000e 30%, #0005 67%, transparent 100%);
+  --lamp-mask: radial-gradient(ellipse 91% 65% at var(--lamp-u) var(--lamp-v), #000 7%, #000d 32%, #0004 71%, transparent 100%);
+  --fire-grade: sepia(.62) saturate(1.62) hue-rotate(-13deg) brightness(1.05);
+  --lamp-grade: sepia(.30) saturate(1.13) brightness(1.06);
+}
+.world-surface::before, .world-surface::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--art) var(--art-x, 50%) center / var(--art-size, 100% 100%) no-repeat;
+}
+.world-surface::before {
+  content: "";
+  filter: sepia(.12) saturate(1.04) brightness(1.09);
+  mask-image: var(--sun-mask);
+}
+[data-studio-time="evening"] .world-surface::before {
+  filter: sepia(.48) saturate(1.46) hue-rotate(-12deg) brightness(1.04);
+}
+[data-studio-time="night"] .world-surface::before {
+  filter: var(--fire-grade);
+  mask-image: var(--fire-mask);
+  opacity: calc(var(--fire-on, 0) * var(--fire-weight));
+}
+[data-studio-time="night"] .world-surface::after {
+  content: "";
+  filter: var(--lamp-grade);
+  mask-image: var(--lamp-mask);
+  opacity: calc(var(--lamp-on, 0) * var(--lamp-weight));
+}
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-surface { --fire-on: 1; }
+[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-surface { --lamp-on: 1; }
+:is([data-inspect="fire_pit"], [data-mini-role="fire_pit"]) .world-surface {
+  --fire-mask: radial-gradient(ellipse 56% 76% at 50% 28%, #000 32%, #000e 61%, #0003 91%, transparent);
+  --fire-grade: saturate(1.16) brightness(1.24);
+}
+:is([data-inspect="led_lantern"], [data-mini-role="led_lantern"]) .world-surface {
+  --lamp-mask: radial-gradient(ellipse 47% 37% at 50% 62%, #000 35%, #000e 58%, #0004 85%, transparent);
+  --lamp-grade: sepia(.12) saturate(1.18) brightness(1.32);
+}
+/* The four seats share a horizontal photograph strip. Each surface, light
+   and cast shadow samples the same seat without another image request. */
+.world-object[data-chair-pose] { --art-size: 400% 100%; --art-x: 0%; }
+.world-object[data-chair-pose="original"] { --art-x: calc(100% / 3); }
+.world-object[data-chair-pose="mirrored"] { --art-x: calc(200% / 3); }
+.world-object[data-chair-pose="angled"] { --art-x: 100%; }
+.world-object[data-chair-pose] img {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: var(--art-x) center;
+}
+/* Camera-stable mirror and tilt; the light and the photograph move together. */
+.world-object[data-chair-pose^="mirrored"] .world-surface { --sun-u: 104%; }
+.world-object[data-chair-pose="mirrored"] .world-surface { transform:scaleX(-1) rotate(-2deg); transform-origin:50% 92%; }
+.world-object[data-chair-pose="angled"] .world-surface { transform:rotate(-4deg); transform-origin:50% 92%; }
+.world-object[data-chair-pose="mirrored-near"] .world-surface { transform:scaleX(-1) rotate(2deg); transform-origin:50% 92%; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-surface img {
+    transition: filter .36s ease-out;
+  }
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-light-spill,
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"][data-studio-time="night"] .world-surface::before,
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"][data-studio-time="night"] .world-surface::after {
+    transition: opacity 200ms ease-out;
+  }
+}
+/* The thumbnail has only a few pixels of turf beneath a source. */
+.studio-mobile-feedback-preview .world-light-spill { background: var(--grass-tint); }
+.studio-mobile-feedback-preview .world-sun-spill { display: none; }
+
+/* A compact live mirror appears only on the long experience chooser, not on
+   every step; it stays in sight while users scroll to the lower choices. */
+.studio-mobile-feedback{display:none}
+@media(max-width:900px) and (orientation:portrait){
+  .studio-mobile-feedback{
+    position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:12;
+    display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px;
+    border:1px solid #d4d7ca;border-radius:17px;
+    color:#21382d;background:#f9f7ef;
+    box-shadow:0 9px 24px rgba(20,39,31,.12);
+  }
+  .studio-mobile-feedback-preview{
+    width:42%;min-width:118px;max-width:160px;flex:0 0 42%;overflow:hidden;
+    border-radius:11px;background:#182d28;pointer-events:none;isolation:isolate;
+  }
+  .studio-mobile-feedback-preview .world-frame{width:100%}
+  .studio-mobile-feedback-preview .world-caption{display:none}
+  .studio-mobile-feedback-preview .world-object{
+    cursor:default;pointer-events:none;
+  }
+  .studio-mobile-feedback-copy{
+    min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;
+    font-family:var(--sans);line-height:1.45;
+  }
+  .studio-mobile-feedback-eyebrow{font-size:9px;font-weight:700;letter-spacing:.14em;color:#687d6d}
+  .studio-mobile-feedback-copy strong{font-size:12px;line-height:1.5}
+  .studio-mobile-feedback-count{font-size:11px;color:#506857}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .world-frame{aspect-ratio:1.44}
+}
+@media(max-width:360px){
+  .studio-mobile-feedback{gap:8px;padding:7px}
+  .studio-mobile-feedback-preview{min-width:111px}
+  .studio-mobile-feedback-copy strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .world-light-spill{transition:none}
+  .world-object[data-chair-pose] img{transition:none}
+}
+
+
+/* Short-landscape touch layout: a 55/45 fixed-height split clipped the
+   scene tools on phones rotated sideways. Stack the scene and the controls
+   and keep the small live mirror while choosing experiences. */
+@media (max-width:960px) and (max-height:540px) and (orientation:landscape){
+  .simulator:has(.studio-scene){display:block}
+  .sim-visual:has(.studio-scene){
+    height:auto;min-height:0;overflow:visible;
+    padding:64px 0 0;position:relative
+  }
+  .studio-scene{width:100%;max-width:none}
+  .studio-scene .world-frame{aspect-ratio:1.9}
+  .simulator:has(.studio-scene) .question-sheet{
+    margin:0;border-radius:0;padding:20px 24px 48px
+  }
+  .studio-mobile-feedback{
+    position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:12;
+    display:flex;align-items:center;gap:12px;
+    margin:0 0 18px;padding:8px;
+    border:1px solid #d4d7ca;border-radius:17px;
+    color:#21382d;background:#f9f7ef;
+    box-shadow:0 9px 24px rgba(20,39,31,.12);
+  }
+  .studio-mobile-feedback-preview{
+    width:140px;max-width:32vw;flex:0 0 140px;
+    overflow:hidden;border-radius:11px;
+    background:#182d28;pointer-events:none;isolation:isolate
+  }
+  .studio-mobile-feedback-preview .world-frame{width:100%;aspect-ratio:1.9}
+  .studio-mobile-feedback-preview .world-caption{display:none}
+  .studio-mobile-feedback-preview .world-object{pointer-events:none}
+  .studio-mobile-feedback-copy{
+    min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;
+    font-family:var(--sans);line-height:1.45
+  }
+  .studio-mobile-feedback-eyebrow{font-size:9px;font-weight:700;letter-spacing:.14em;color:#687d6d}
+  .studio-mobile-feedback-copy strong{font-size:12px}
+  .studio-mobile-feedback-count{font-size:11px;color:#506857}
+}
+
+
+/* Tablet portrait: a 55/45 split produced a small mid-panel photograph with
+   large empty green areas on iPad Mini. Give the fixed-camera world its full
+   photographic width above the questionnaire, like a premium editorial scene. */
+@media (min-width:761px) and (max-width:900px) and (orientation:portrait){
+  .simulator:has(.studio-scene){display:block}
+  .sim-visual:has(.studio-scene){
+    height:auto;min-height:0;overflow:visible;
+    padding:76px 0 0;position:relative
+  }
+  .studio-scene{width:100%}
+  .studio-scene .world-frame{aspect-ratio:1.9}
+  .studio-mobile-feedback-preview .world-frame{aspect-ratio:1.9}
+  .simulator:has(.studio-scene) .question-sheet{
+    margin:0;padding:32px clamp(40px,8vw,88px) 80px;border-radius:0
+  }
+}
+
+
+/* Accessible prop interaction: retain the original percentages and photographic
+   composition, but give real button elements (not ::after shadows) a >=44px
+   pointer/keyboard target. Sprite widths remain in camera-relative cqw units.
+   The frame aspect ratio reserves both axes for crop and hit-area units. */
+.world-frame{container-type:size}
+.world-object{
+  width:max(44px,var(--w));
+  min-height:44px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  touch-action:manipulation;
+}
+.world-object img{
+  width:100%;
+  height:auto;
+  pointer-events:none;
+}
+.world-object::before{
+  left:50%;
+  width:min(89%,var(--visual-width));
+  transform:translateX(-50%) skewX(-25deg);
+}
+.world-object::after{
+  inset:0;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  transform:none;
+}
+
+
+/* 320px visual QA: never split the short lake title just because the plan
+   summary needs space. Keep both lines legible and avoid spilling off-screen. */
+@media(max-width:360px){
+  .world-caption{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+    padding:3% 4%;
+  }
+  .world-caption span{white-space:nowrap;font-size:17px}
+  .world-caption .studio-chip-row{
+    display:block;
+    max-width:100%;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font-size:10px;
+  }
+}
+
+
+/* Sprint 06 | the same objects users touch appear in the inspection sheet.
+   Acquisition state is always expressed as text, never color alone. */
+.world-dialog{
+  overflow-y:auto;
+  box-shadow:0 30px 90px #0b1a18a8;
+  border:1px solid #dadfd3;
+}
+.world-dialog-title{font-size:clamp(22px,3vw,26px);line-height:1.5}
+.world-dialog .world-dialog-intro{
+  margin:2px 0 12px;
+  color:#5d6c5e;
+  font-size:12px;
+}
+.world-dialog ul{margin:10px 0 18px}
+.world-dialog li{
+  display:grid;
+  grid-template-columns:66px minmax(0,1fr);
+  gap:13px;
+  align-items:start;
+  padding:13px 0;
+}
+.world-dialog li[hidden]{display:none}
+.world-detail-thumb{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  height:76px;
+  padding:7px;
+  border-radius:10px;
+  background:linear-gradient(145deg,#eceee3,#d9e0d1);
+  overflow:hidden;
+}
+.world-detail-thumb img{
+  display:block;
+  width:100%;height:100%;
+  object-fit:contain;
+  filter:drop-shadow(1px 3px 2px #192d2740);
+}
+[data-world-row="chair"] .world-detail-thumb img {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 270 / 321;
+  object-fit: cover;
+  object-position: left;
+}
+.world-detail-content{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:flex-start;
+  min-width:0;
+}
+.world-detail-content .world-detail-name{
+  font-family:var(--serif);
+  font-size:17px;line-height:1.5;
+  color:#203c2f;
+}
+.world-dialog .world-detail-role{
+  color:#526456;font-size:12px;line-height:1.5;
+}
+.world-dialog .world-detail-remark{
+  color:#526456;font-size:12px;line-height:1.55;
+}
+.world-status-pill{
+  display:inline-flex;
+  max-width:100%;
+  border-radius:999px;
+  padding:3px 9px;
+  font-size:11px;
+  line-height:1.55;
+  font-weight:600;
+  background:#e6e6de;color:#49534d;
+}
+.world-status-pill[data-status="owned"]{background:#dce9db;color:#355f43}
+.world-status-pill[data-status="buy"]{background:#eee0cd;color:#755332}
+.world-status-pill[data-status="rent"]{background:#dae5ec;color:#395b70}
+.world-status-pill[data-status="skip"]{background:#e7e7e3;color:#5e635d}
+.world-status-pill[data-status="undecided"]{background:#eee5dc;color:#735f4e}
+.world-dialog .world-dialog-safety{
+  padding-top:6px;
+  color:#526355;
+  border-top:1px solid #ced6c8;
+}
+.world-object[data-inspect-focus="true"]{
+  z-index:5;
+}
+.world-object[data-inspect-focus="true"]::after{
+  inset:-5px;
+  width:calc(100% + 10px);
+  height:calc(100% + 10px);
+  border:2px solid #f4d7a2;
+  border-radius:10px;
+  background:#f9c87612;
+  box-shadow:0 0 0 5px #edbc8540,0 0 20px #f6b36e66;
+}
+@media(max-width:360px){
+  .world-dialog{padding:16px}
+  .world-dialog li{grid-template-columns:56px minmax(0,1fr);gap:10px}
+  .world-detail-thumb{height:64px}
+  .world-detail-content .world-detail-name{font-size:15px}
+}
+
+/* Override legacy .world-dialog li span display:block for new flex layouts. */
+.world-dialog .world-detail-thumb,.world-dialog .world-detail-content{display:flex}
+.world-dialog .world-status-pill{display:inline-flex}
+
+
+/* Launch readiness is separate from completing the planning exercise.
+   Keep this truth visible next to the celebration, not buried below gear cards. */
+.completion-reality{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:17px 0 22px;
+  padding:13px 16px;
+  border-left:3px solid #c0ac80;
+  border-radius:0 9px 9px 0;
+  background:rgba(244,242,224,.10);
+  color:#f8f4e6;
+  font-family:var(--sans);
+  line-height:1.65;
+  max-width:60ch;
+}
+.completion-reality strong{font-size:13px;font-weight:600}
+.completion-reality span{font-size:12px;color:#e4e2d5}
+@media(max-width:390px){
+  .completion-reality{padding:11px 12px;margin:14px 0 19px}
+  .completion-reality strong{font-size:12px}
+  .completion-reality span{font-size:11px}
+}
+
+
+/* Budget gate remains advisory for a plan, but an over-budget finish must be
+   immediately legible next to the scene—not buried in the cost summary. */
+.completion-budget-warning{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  margin:0 0 20px;
+  padding:13px 16px;
+  border-left:3px solid #e8bb7d;
+  border-radius:0 9px 9px 0;
+  color:#fff1d8;
+  background:rgba(162,93,42,.16);
+  max-width:60ch;
+  font-family:var(--sans);
+  line-height:1.65;
+}
+.completion-budget-warning strong{font-size:14px;font-weight:700}
+.completion-budget-warning span{font-size:12px}
+.completion-budget-warning button{
+  border:0;
+  padding:4px 0;
+  min-height:40px;
+  background:none;
+  color:#ffe1a6;
+  font-size:12px;
+  text-align:left;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  cursor:pointer;
+}
+.completion-budget-warning button:focus-visible{outline:2px solid #ffe1a6;outline-offset:3px}
+@media(max-width:390px){
+  .completion-budget-warning{padding:11px 12px}
+  .completion-budget-warning strong{font-size:12px}
+  .completion-budget-warning span{font-size:11px}
+}
+
+
+/* Track the same 3:2 cover crop and 35% 43% focal point as the photograph.
+   Only three small, feathered pieces move. Their source coordinates are
+   percentages of the uncropped photo, including in short landscape frames. */
+.world-shore-motion {
+  display: none;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shore-photo-plane {
+  position: absolute;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  left: 35%; top: 43%;
+  translate: -35% -43%;
+}
+.shore-photo-plane > i {
+  position: absolute;
+  left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+  background-image: var(--lake-photo);
+  background-repeat: no-repeat;
+  background-size: calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position: calc(100% * var(--x) / (100 - var(--w))) calc(100% * var(--y) / (100 - var(--h)));
+  mask-image: radial-gradient(ellipse, black 48%, transparent 72%);
+}
+.shore-water {
+  --x: 19; --y: 46; --w: 70; --h: 14;
+  transform-origin: 46% 0;
+}
+.shore-pine {
+  --x: 5; --y: .2; --w: 25; --h: 18;
+  transform-origin: 6% 32%;
+}
+.shore-reeds {
+  --x: 87; --y: 47; --w: 17; --h: 17;
+  transform-origin: 65% 94%;
+}
+
+/* Distant haze stays at the far bank. A few broken crests pick up the
+   sky in the open water; the photograph supplies the rest of the detail. */
+.world-atmosphere{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:.82;
+  --mist-light:#f4f3e936;
+  --water-light:#dfedf52c;
+  --crest-light:#e8f5fba6;
+  --glint-left:19%;
+  --glint-width:52%;
+  transition:opacity .6s ease;
+}
+.world-atmosphere::before{
+  content:"";
+  position:absolute;
+  inset:39% 27% 54% 4%;
+  background:radial-gradient(ellipse at 43% 56%,var(--mist-light),transparent 69%);
+}
+.world-atmosphere::after{
+  content:"";
+  position:absolute;
+  left:var(--glint-left); width:var(--glint-width); top:44%; height:14%;
+  background:
+    radial-gradient(ellipse 5% 1.6% at 22% 73%,var(--crest-light),transparent),
+    radial-gradient(ellipse 3% 1.1% at 32% 70%,var(--crest-light),transparent),
+    radial-gradient(ellipse 7% 1.8% at 42% 85%,var(--crest-light),transparent),
+    radial-gradient(ellipse 4% 1.3% at 54% 61%,var(--crest-light),transparent),
+    radial-gradient(ellipse 3% 1.1% at 60% 48%,var(--crest-light),transparent),
+    radial-gradient(ellipse at 40% 58%,var(--water-light),transparent 68%);
+}
+.world-frame[data-season="spring"] .world-atmosphere{opacity:.92}
+.world-frame[data-season="summer"] .world-atmosphere{opacity:.47}
+.world-frame[data-season="autumn"] .world-atmosphere{opacity:.72}
+[data-studio-time="evening"] .world-atmosphere{
+  --mist-light:#ffe0b25b; --water-light:#f2c89249; --crest-light:#ffdc9cbb;
+  --glint-left:12%; --glint-width:66%;
+}
+[data-studio-time="night"] .world-atmosphere{
+  --mist-light:#97b1c322; --water-light:#93b2d31b; --crest-light:#b8d5eb60;
+  --glint-left:40%; --glint-width:32%;
+}
+/* These details travel less than a pixel between adjacent samples. A single
+   stepped phase updates the five surfaces together, including after an input
+   pause. Integer wave frequencies meet seamlessly at the end of the loop. */
+@property --shore-phase {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .studio-scene[data-shore-play] .world-landscape {
+    /* Keep the 96s wave cycle; coalesce subpixel movement into 3.75 paints/s. */
+    animation:shore-clock 96s steps(360,end) infinite;
+  }
+  .studio-scene[data-shore-play="paused"] .world-landscape { animation-play-state:paused; }
+  .studio-scene[data-shore-play] .world-shore-motion { display:block; }
+  .shore-water {
+    --wave: sin(var(--shore-phase) * 8 + 24deg);
+    transform:translateX(calc(.1% + .4% * var(--wave))) scaleY(calc(1 + .025 * var(--wave)));
+  }
+  .shore-pine {
+    transform:rotate(calc(.16deg + .43deg * sin(var(--shore-phase) * 6 - 32deg) + .14deg * sin(var(--shore-phase) * 11)));
+  }
+  .shore-reeds {
+    transform:skewX(calc(.1deg + 1.1deg * sin(var(--shore-phase) * 9 + 65deg) + .22deg * sin(var(--shore-phase) * 16)));
+  }
+  .studio-scene[data-shore-play] .world-atmosphere::before {
+    --drift: sin(var(--shore-phase) * 2 - 33deg);
+    transform:translateX(calc(1.8% * var(--drift)));
+    opacity:calc(.85 + .15 * var(--drift));
+  }
+  .studio-scene[data-shore-play] .world-atmosphere::after {
+    --glint: sin(var(--shore-phase) * 8 - 36deg);
+    transform:translate(calc(.64% * var(--glint)),calc(.9% * var(--glint))) scaleX(calc(1 + .03 * var(--glint)));
+    opacity:calc(.7 + .22 * var(--glint));
+  }
+  @keyframes shore-clock { from { --shore-phase:0deg; } to { --shore-phase:1turn; } }
+}
+/* Chosen morning coffee has a subtle trail above the already illustrated
+   kettle. Its visibility follows the temporary time preview without adding
+   a second scene, new controls, sound, persistence or heat certification. */
+.world-coffee-steam{
+  position:absolute;
+  left:var(--kettle-x);
+  width:var(--kettle-size);
+  height:8%;
+  transform:translateX(-52%);
+  z-index:2;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
+[data-studio-time="morning"] .world-coffee-steam{opacity:.72}
+.world-coffee-steam::before,.world-coffee-steam::after{
+  position:absolute;
+  content:"";
+  bottom:0;
+  height:86%;
+  width:29%;
+  border-radius:100% 35% 80% 24%;
+  background:linear-gradient(0deg,transparent 3%,#fbfcf6c0 46%,#fff9 72%,transparent 100%);
+  filter:blur(1.8px);
+  transform-origin:bottom center;
+}
+.world-coffee-steam::before{left:26%;transform:rotate(-11deg)}
+.world-coffee-steam::after{left:61%;height:67%;transform:rotate(13deg);opacity:.68}
+@media(prefers-reduced-motion:no-preference){
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"][data-studio-time="morning"] .world-coffee-steam::before{animation:camp-steam-left 3.7s ease-in-out infinite alternate}
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"][data-studio-time="morning"] .world-coffee-steam::after{animation:camp-steam-right 4.2s ease-in-out infinite alternate}
+  @keyframes camp-steam-left{
+    from{transform:translateY(2px) rotate(-11deg);opacity:.36}
+    to{transform:translateY(-4px) rotate(8deg);opacity:.82}
+  }
+  @keyframes camp-steam-right{
+    from{transform:translateY(0) rotate(13deg);opacity:.7}
+    to{transform:translateY(-5px) rotate(-9deg);opacity:.32}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .world-atmosphere,.world-coffee-steam{transition:none}
+  .world-coffee-steam::before,.world-coffee-steam::after{animation:none}
+}
+
+.world-light-picker{display:flex;align-items:center;gap:12px}
+.world-light-label{color:#e0e7db;font-size:13px}
+.world-caption .studio-chip-row{font-size:12px;line-height:1.45}
+@media(max-width:760px){
+  .world-light-picker{gap:7px}
+  .world-light-label{font-size:12px}
+  .world-note{font-size:12px;line-height:1.55}
+  .world-caption{display:grid;gap:1px;background:linear-gradient(transparent,#13211bd9)}
+}
+
+
+/* Sprint 13 | the long experience chooser gives explicit, temporary
+   feedback while a single inert mirror shows changes to the real fixed-camera
+   world. Color never carries the selection message on its own. */
+.studio-mobile-feedback-count{
+  display:block;
+  min-height:2.8em;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.studio-mobile-feedback[data-choice-feedback="add"]{
+  border-color:#93ad8d;
+  box-shadow:0 9px 24px #14271f1f,0 0 0 1px #93ad8d55;
+}
+.studio-mobile-feedback[data-choice-feedback="remove"]{
+  border-color:#c9bbac;
+}
+.studio-mobile-feedback[data-choice-feedback] .studio-mobile-feedback-count{
+  font-weight:650;
+  color:#254c36;
+}
+/* On narrow hand-held screens the next action remains in thumb reach while
+   the long grid scrolls. It stays inside the question sheet, not over the
+   global tab bar or over another route. */
+@media(max-width:760px){
+  .simulator:has(.studio-scene) .question-sheet:has(.experience-grid) .question-actions{
+    position:sticky;
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    z-index:14;
+    margin:20px -8px 0;
+    padding:8px;
+    border:1px solid #d9dfd2;
+    border-radius:16px;
+    background:#faf8f0;
+    box-shadow:0 8px 24px #14251e24;
+  }
+  .simulator:has(.studio-scene) .question-sheet:has(.experience-grid) .question-actions .primary{
+    min-height:52px;
+  }
+  .simulator:has(.studio-scene) .question-sheet .experience{
+    min-height:105px;
+    touch-action:manipulation;
+  }
+  .simulator:has(.studio-scene) .question-sheet .experience:focus-visible{
+    outline:3px solid #d59b4b;
+    outline-offset:3px;
+  }
+  .simulator:has(.studio-scene) .question-sheet .experience,
+  .simulator:has(.studio-scene) .question-sheet .easy-option{
+    scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  }
+}
+
+/* Light comes across the shore from camera left. Project the silhouettes of
+   the actual photographs onto that ground plane. The table surface and steam
+   follow the pixel geometry of the furniture even on a wider tablet frame. */
+.world-frame {
+  --kettle-base: var(--kettle-ground);
+  --shadow-projection: matrix(1, 0, -.40, -.12, 0, 0);
+  --shadow-density: .29;
+}
+.world-frame[data-table-placed="true"] { --kettle-base: var(--tabletop); }
+[data-studio-time="evening"] .world-frame {
+  --shadow-projection: matrix(1, 0, -.88, -.23, 0, 0);
+  --shadow-density: .43;
+}
+[data-studio-time="night"] .world-frame {
+  --shadow-projection: matrix(1, 0, -.15, -.035, 0, 0);
+  --shadow-density: .18;
+}
+/* With two sources, the stronger one sets the cast direction at each prop. */
+[data-studio-time="night"] .world-frame[data-fire-glow="true"] .world-object {
+  --shadow-projection: var(--fire-shadow);
+  --shadow-density: calc(.18 + .28 * var(--fire-weight));
+}
+[data-studio-time="night"] .world-frame[data-lantern-glow="true"] .world-object {
+  --shadow-projection: var(--lamp-shadow);
+  --shadow-density: calc(.18 + .25 * var(--lamp-weight));
+}
+[data-studio-time="night"] .world-frame[data-fire-glow="true"][data-lantern-glow="true"] .world-object {
+  --shadow-projection: var(--key-shadow);
+  --shadow-density: calc(.18 + .23 * max(var(--fire-weight), var(--lamp-weight)));
+}
+.world-pack { left: 44%; top: 71%; width: 4.7%; }
+.world-object { z-index: 2; }
+.world-caption { z-index: 3; }
+.world-coffee-steam { bottom: calc(100% - var(--kettle-base) + var(--kettle-size)); }
+:is([data-inspect="kettle"], [data-mini-role="kettle"]) { top: var(--kettle-base); }
+.world-frame .world-object::before {
+  bottom: 0;
+  left: 50%;
+  width: min(100%, var(--visual-width));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  border-radius: 0;
+  /* Reuse the photograph in the same request mode as its visible layer. */
+  background: var(--art) var(--art-x, 50%) center / var(--art-size, 100% 100%) no-repeat;
+  mask-image: linear-gradient(to top, #000 6%, #000b 58%, #0005);
+  filter: brightness(0) blur(.12cqw);
+  opacity: var(--shadow-density);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) var(--shadow-projection);
+  pointer-events: none;
+}
+.world-frame .world-object::after {
+  /* Local contact stays under the feet in all three light settings. The
+     button itself supplies the larger hit area for small photographed gear. */
+  pointer-events: none;
+  z-index: -1;
+  inset: auto auto -.15cqw 50%;
+  width: min(72%, var(--visual-width));
+  height: clamp(1px, .62cqw, 5px);
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, #24291ca8, transparent 71%);
+}
+.world-frame .world-object[data-chair-pose^="mirrored"]::before {
+  transform: translateX(-50%) var(--shadow-projection) scaleX(-1);
+}
+[data-studio-time="morning"] :is([data-inspect="kettle"], [data-mini-role="kettle"])::before {
+  --shadow-projection: matrix(1, 0, -.24, -.06, 0, 0);
+}
+[data-studio-time="evening"] :is([data-inspect="kettle"], [data-mini-role="kettle"])::before {
+  --shadow-projection: matrix(1, 0, -.46, -.10, 0, 0);
+}
+.world-object[data-departing] { pointer-events: none; }
+
+/* The stay and experience questions. Each flag is reached separately from the photograph's
+   inspection target. Both inputs lead to the same authoritative answer. */
+.world-sites { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.world-site {
+  position: absolute;
+  left: var(--kettle-x);
+  bottom: calc(100% - var(--kettle-base) + max(29px, 5cqw));
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: #24392e;
+  font: 600 clamp(12px, 1.5cqw, 15px)/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.world-site[data-place-experience="bonfire"] {
+  left: var(--fire-x);
+  bottom: calc(100% - var(--fire-base) + max(34px, var(--fire-height)) + 4px);
+}
+.world-site-label {
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .48em .73em .48em .56em;
+  background: #faf6e9;
+  border: 1px solid #405345;
+  border-radius: 2em;
+  box-shadow: 0 2px 6px #14271f38;
+}
+.world-site-label i {
+  display: grid; place-items: center;
+  width: 1.22em; height: 1.22em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 500 1em/1 var(--sans);
+}
+.world-site-label i::before { content: "+"; }
+.world-site[aria-pressed="true"] .world-site-label {
+  background: #284737; color: #fff9e8; border-color: #ece6c9;
+}
+.world-site[aria-pressed="true"] i::before { content: "✓"; }
+.world-site::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: calc(50% + .9em); width: 1px; height: clamp(11px, 2.8cqw, 24px);
+  background: #faf2d9; box-shadow: 1px 0 1px #233c31;
+}
+.studio-scene .world-site:focus-visible { outline: none; }
+.world-site:focus-visible .world-site-label {
+  outline: 3px solid #ffc975; outline-offset: 2px; box-shadow: 0 0 0 6px #243d31;
+}
+/* The small status picture follows the final lighting immediately. Only the
+   large scene needs to composite the photographic transition on each tap. */
+.studio-mobile-feedback-preview :is(.studio-image,.world-tint,.world-light-spill,.world-object img) { transition: none; }
+.studio-mobile-feedback-preview .world-object { min-width: 0; min-height: 0; width: var(--w); }
+.studio-scene[data-motion-quality="still"] :is(.world-object img, .world-tint, .studio-image, .world-light-spill) { transition: none; }
+/* At thumbnail scale the footprint is only a few pixels. Keep the contact
+   shadow and avoid filtering a second copy of every prop photograph. */
+.studio-mobile-feedback-preview .world-object::before {
+  width: 76%; height: 9%; aspect-ratio: auto; border-radius: 50%;
+  background: #312b22; filter: none;
+  transform: translateX(-50%) skewX(-18deg);
+}
+.world-site[data-place-stay] { left: var(--tent-x); bottom: calc(100% - var(--tent-top)); }
+@container (max-width: 450px) {
+  .world-site[data-place-experience="coffee"] {
+    bottom: max(calc(100% - var(--kettle-base) + 29px), calc(100% - var(--fire-base) + max(34px, var(--fire-height)) + 50px));
+  }
+}
+@media(max-width:360px) {
+  .world-light-picker { gap: 4px; }
+  .world-light-label, .world-list { white-space: nowrap; }
+  .world-list { padding-inline: 0; }
+  .world-times button { min-width: 44px; padding-inline: 4px; }
+}
+.world-flame-tip { display: none; }
+@media(prefers-reduced-motion:no-preference) {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] [data-inspect="fire_pit"] > .world-surface {
+    clip-path: inset(31% 0 0);
+  }
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-flame-tip {
+    position: absolute; display: block; pointer-events: none;
+    bottom: 0; left: 50%; translate: -50%;
+    width: var(--visual-width); aspect-ratio: var(--ratio);
+    background: var(--art) center / contain no-repeat;
+    clip-path: inset(0 0 68%); transform-origin: 50% 32%;
+    animation: camp-kindling 720ms ease-in-out 3 alternate;
+  }
+  @keyframes camp-kindling {
+    0% { transform: skewX(-3deg) scaleY(.89); }
+    45% { transform: skewX(4deg) scaleY(1.04); }
+    100% { transform: skewX(-1deg) scaleY(.95); }
+  }
+}
+
+/* A single place to start on the empty shore. The four existing party
+   choices unfold only while needed and leave the lake visible afterwards. */
+.world-party {
+  position: absolute; z-index: 4; top: 25%; left: 9%;
+  color: #24392e; font: 600 clamp(12px, 1.5cqw, 15px)/1.2 var(--sans);
+}
+.world-party summary {
+  display: flex; align-items: center; width: max-content; min-height: 44px;
+  cursor: pointer; touch-action: manipulation; list-style: none;
+}
+.world-party summary::-webkit-details-marker { display: none; }
+.world-party summary .world-site-label { gap: .65em; padding-inline: .8em; }
+.world-party summary [aria-hidden] { font-size: 1.2em; line-height: .75; }
+.world-party[open] summary [aria-hidden] { transform: rotate(180deg); }
+.world-party-options {
+  display: flex; width: max-content; padding: 2px; gap: 2px;
+  background: #f8f4e6; border: 1px solid #405345; border-radius: 9px;
+  box-shadow: 0 3px 8px #14271f38;
+}
+.world-party-options button {
+  min-width: 46px; min-height: 46px; padding: 0 .55em;
+  border: 0; border-radius: 6px; background: transparent; color: #24392e;
+  font: inherit; cursor: pointer; touch-action: manipulation;
+}
+.world-party-options button[aria-pressed="true"] { background: #284737; color: #fff9e8; }
+.world-party :is(summary, button):focus-visible {
+  outline: 3px solid #ffc975; outline-offset: 1px; box-shadow: 0 0 0 5px #243d31;
+}
+
+/* Cache the already graded cloth and its projected shadow as one small surface
+   while the water moves underneath. Hit geometry stays on the same button. */
+@media (prefers-reduced-motion:no-preference) {
+  .studio-scene[data-in-view="true"][data-motion-quality="normal"] button.world-object {
+    will-change: transform;
+  }
+}
+
+/* The choices share a single field of view with the live site. */
+.world-field-pick {
+ position:absolute; top:12px; left:12px; z-index:6;
+ display:flex; gap:2px; padding:3px; border-radius:6px;
+ background:#1a3029ed; color:#fffaf1;
+}
+.world-field-pick button {
+ min-width:44px; min-height:44px; padding:5px 12px;
+ border:0; border-radius:4px; background:transparent; color:inherit; font-size:14px;
+}
+.world-field-pick button[aria-pressed=true] {background:#f4efdf; color:#233b30; font-weight:650}
+.question-sheet[data-field-step] .options {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+}
+.question-sheet[data-field-step] .option {
+ min-height:48px; margin:0; border-radius:5px; padding:10px 12px;
+ border-color:#bbc1ad; color:#294132; background:#fffcf4; text-align:left;
+}
+.question-sheet[data-field-step] .option[aria-pressed=true] {
+ color:#fffdf2; border-color:#344d3d; background:#344d3d;
+}
+.question-sheet[data-field-step] .option .checkmark {width:18px;height:18px;flex-shrink:0}
+.question-sheet[data-field-step] .option[aria-pressed=true] .checkmark {background:#e5e9d8;color:#284333}
+.question-sheet[data-field-step] .option small {display:block;font:400 12px/1.5 var(--sans);opacity:.89}
+.question-sheet[data-field-step] .question-title {margin:10px 0 4px}
+.question-sheet[data-field-step] .question-support {margin:0 0 14px;color:#4b594b}
+.question-sheet[data-field-step] .progress {margin-bottom:0}
+.question-sheet[data-field-step] .question-actions {margin-top:16px}
+@media(max-width:760px){
+ .simulator:has(.studio-scene) .question-sheet[data-field-step] {padding:15px 16px 40px}
+ .question-sheet[data-field-step] .progress {font-variant-numeric:tabular-nums}
+ .question-sheet[data-field-step] .question-title {font-size:25px}
+ .question-sheet[data-field-step] .question-support {font-size:13px}
+ .question-sheet[data-field-step] .option {font-size:15px}
+}
+
+/* A placement during a light crossfade resolves immediately to that light.
+   Cancel the CSS transitions together, without querying every layer's animations. */
+.studio-scene[data-settle-light] .world-frame *,
+.studio-scene[data-settle-light] .world-frame *::before,
+.studio-scene[data-settle-light] .world-frame *::after {transition:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-light-spill {will-change:opacity}
+}
