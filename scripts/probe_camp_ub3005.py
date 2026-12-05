@@ -13,8 +13,8 @@ from refresh_worker import identity_gate, parse_listing
 MODEL = "UB-3005"
 REFERENCE = 6380
 URLS = (
-    "https://item.rakuten.co.jp/naturum/2411631/",
-    "https://item.rakuten.co.jp/11store/pal-ub3005--/",
+    "https://item.rakuten.co.jp/kaola/4560464230536/",
+    "https://item.rakuten.co.jp/barg-k/4560464230536/",
 )
 IDENTITY = {"category": "mat", "model": MODEL,
             "identityTerms": ["インフレーティングマット", MODEL]}

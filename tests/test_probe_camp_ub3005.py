@@ -16,7 +16,7 @@ class TestUB3005(unittest.TestCase):
         return url, '"itemInfoSku":'+json.dumps(info)+' UB-3005'
     def live(self):
         url=p.URLS[0]
-        return {"found":True,"lookup_method":"exact_item_code_only","item_code":"naturum:12345",
+        return {"found":True,"lookup_method":"exact_item_code_only","item_code":"kaola:12345",
                 "item_url":url,"affiliate_url":"https://hb.afl.rakuten.co.jp/hgc/test/?pc="+quote(url,safe=""),
                 "name":"キャプテンスタッグ インフレーティングマット UB-3005","availability":1,
                 "tax_flag":0,"postage_flag":0,"price":self.price,"purchasable_min_price":self.price,
@@ -39,10 +39,10 @@ class TestUB3005(unittest.TestCase):
     def test_reasons_distinguish_shipping_and_identity(self):
         live=self.live()
         live["postage_flag"]=1
-        self.assertEqual(p.api_failure_reasons(live,p.URLS[0],"naturum:12345",self.gear),
+        self.assertEqual(p.api_failure_reasons(live,p.URLS[0],"kaola:12345",self.gear),
                          ["postage_inclusion_unverified"])
         live["name"]="収納袋 UB-3005"
-        self.assertEqual(p.api_failure_reasons(live,p.URLS[0],"naturum:12345",self.gear),
+        self.assertEqual(p.api_failure_reasons(live,p.URLS[0],"kaola:12345",self.gear),
                          ["wrong_model_or_accessory","postage_inclusion_unverified"])
         report=p.probe(self.gear,browse=self.browser,fetch=lambda req:live)
         self.assertEqual(report["results"][0]["failureReasons"],
@@ -67,9 +67,9 @@ class TestUB3005(unittest.TestCase):
             with self.subTest(field=field):
                 live=self.live()
                 live[field]=value
-                reasons=p.api_failure_reasons(live,p.URLS[0],"naturum:12345",self.gear)
+                reasons=p.api_failure_reasons(live,p.URLS[0],"kaola:12345",self.gear)
                 self.assertIn(reason,reasons)
-        self.assertEqual(p.api_failure_reasons(self.live(),p.URLS[0],"naturum:12345",self.gear),[])
+        self.assertEqual(p.api_failure_reasons(self.live(),p.URLS[0],"kaola:12345",self.gear),[])
     def test_invalid_found_type_stops_shared_request(self):
         r=p.probe(self.gear,browse=self.browser,fetch=lambda req:{"found":1})
         self.assertEqual(r["apiCalls"],1)
