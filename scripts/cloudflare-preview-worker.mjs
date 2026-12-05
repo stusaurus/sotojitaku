@@ -4,7 +4,8 @@ const headers = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
   "Referrer-Policy": "no-referrer",
-  "X-Content-Type-Options": "nosniff"
+  "X-Content-Type-Options": "nosniff",
+  "Content-Security-Policy": "script-src 'self' 'unsafe-inline'; connect-src 'self' https://stusaurus.github.io"
 };
 const reply = (body, status, extra = {}) => new Response(body, {
   status, headers: {...headers, "Content-Type": "text/plain; charset=utf-8", ...extra}
