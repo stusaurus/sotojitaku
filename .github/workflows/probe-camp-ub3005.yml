@@ -1,0 +1,39 @@
+name: Research new CAMP lightweight mat UB-3005
+on:
+  pull_request:
+    paths:
+      - scripts/probe_camp_ub3005.py
+      - tests/test_probe_camp_ub3005.py
+      - .github/workflows/probe-camp-ub3005.yml
+  # Final bounded UB-3005 seller substitution run; remove push after review.
+  push:
+    branches: [feat/camp-bounded-merchant-discovery-20261203]
+    paths:
+      - .github/workflows/probe-camp-ub3005.yml
+permissions:
+  contents: read
+concurrency:
+  group: sotojitaku-products
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_probe_camp_ub3005.py' -v
+      - if: github.event_name == 'push'
+        run: python -m pip install playwright==1.55.0
+      - if: github.event_name == 'push'
+        run: |
+          python scripts/probe_camp_ub3005.py
+          git diff --exit-code -- data/products.json data/audited-products.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: camp-ub3005-sales-research
+          path: reports/camp-ub3005-sales-research.json
+          retention-days: 14
