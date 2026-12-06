@@ -2592,7 +2592,7 @@
     },
     {
       "category": "cooler",
-      "itemCode": "naturum-outdoor:10744080",
+      "itemCode": "naturum:18790072",
       "model": "2244060",
       "query": "2244060",
       "family": "cooler-2244060",
@@ -2610,7 +2610,7 @@
         "weight": 670
       },
       "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000034/",
+        "listing": "https://item.rakuten.co.jp/naturum/10000034/",
         "specification": "https://ec.coleman.co.jp/item/2244060.html",
         "fields": {
           "capacity_l": "https://ec.coleman.co.jp/item/2244060.html",
@@ -2630,11 +2630,11 @@
         "value",
         "easy"
       ],
-      "reviewCount": 65,
-      "reviewAverage": 4.68,
-      "listingAuditedAt": "2026-10-04T22:16:00+00:00",
-      "listingAudit": "メーカー公式仕様と楽天Workerの型番一致販売結果を照合。本体・新品・固定販売URLを確認。",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000034/",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-03T11:51:33.753654+00:00",
+      "listingAudit": "New merchant fixed SKU, stock and price independently verified with exact official Rakuten Item API and seller page; reviewed evidence artifact 15715512652, GitHub Actions run 47099920608. Original manufacturer specifications retained.",
+      "itemUrl": "https://item.rakuten.co.jp/naturum/10000034/",
       "specSummary": "容量約30L / 約670g / 折りたたみ可能。家族分を軽く運びたい時のソフトクーラー。",
       "identityTerms": [
         "デイリークーラー",
