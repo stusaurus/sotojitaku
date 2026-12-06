@@ -1001,6 +1001,122 @@
       "verifiedAt": "2026-12-02T22:00:30.781846+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "mat",
+      "brand": "THERM-A-REST",
+      "model": "30670",
+      "family": "thermarest-z-lite-sol-r",
+      "name": "サーマレスト Zライトソル レギュラー シルバー/レモン 30670",
+      "referencePrice": 11550,
+      "spec": {
+        "length": 183,
+        "width": 51,
+        "weight": 410
+      },
+      "specSummary": "レギュラー約183×51cm、約410g。折り畳み式の3シーズン用マット。寒冷期の適合は個別に確認。",
+      "identityTerms": [
+        "サーマレスト",
+        "ライトソル",
+        "30670"
+      ],
+      "traits": [
+        "compact"
+      ],
+      "scores": {
+        "fit": 0.84,
+        "beginner": 0.88,
+        "comfort": 0.58,
+        "portability": 0.94,
+        "value": 0.56,
+        "trust": 0.9
+      },
+      "query": "30670",
+      "itemUrl": "https://item.rakuten.co.jp/sportsx/30670/",
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sportsx/30670/",
+        "specification": "https://e-mot.co.jp/product/zlite-sol/",
+        "fields": {
+          "length": "https://e-mot.co.jp/product/zlite-sol/",
+          "width": "https://e-mot.co.jp/product/zlite-sol/",
+          "weight": "https://e-mot.co.jp/product/zlite-sol/"
+        }
+      },
+      "condition": "new",
+      "quantityPerListing": 1,
+      "itemCode": "sportsx:10038056",
+      "audited": true,
+      "bodyConfirmed": true,
+      "priceAudit": true,
+      "fixedVariant": true,
+      "available": true,
+      "listingAuditedAt": "2026-12-06T03:37:49.444237+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47604205936",
+      "price": 11550,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pzvfo.7cx6m4b8.g00pzvfo.7cx6nd67/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsportsx%2F30670%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsportsx%2Fi%2F10038056%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sportsx/cabinet/2026/05/30670_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-12-06T03:37:49.444237+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "cooler",
+      "brand": "LOGOS",
+      "model": "81670090",
+      "family": "logos-hyper-cooler-xl-81670090",
+      "name": "ロゴス ハイパー氷点下クーラー XL 81670090",
+      "referencePrice": 15400,
+      "spec": {
+        "capacity_l": 40,
+        "weight": 1950
+      },
+      "specSummary": "約40L、約1.95kg。折り畳み式。保冷剤は別売りで、保冷時間は使用条件による。",
+      "identityTerms": [
+        "ハイパー氷点下クーラー",
+        "XL",
+        "81670090"
+      ],
+      "traits": [
+        "comfort"
+      ],
+      "scores": {
+        "fit": 0.9,
+        "beginner": 0.82,
+        "comfort": 0.87,
+        "portability": 0.55,
+        "value": 0.57,
+        "trust": 0.9
+      },
+      "query": "81670090",
+      "itemUrl": "https://item.rakuten.co.jp/naturum/988374/",
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum/988374/",
+        "specification": "https://www.logos.ne.jp/products/info/952",
+        "fields": {
+          "capacity_l": "https://www.logos.ne.jp/products/info/952",
+          "weight": "https://www.logos.ne.jp/products/info/952"
+        }
+      },
+      "condition": "new",
+      "quantityPerListing": 1,
+      "itemCode": "naturum:15434865",
+      "audited": true,
+      "bodyConfirmed": true,
+      "priceAudit": true,
+      "fixedVariant": true,
+      "available": true,
+      "listingAuditedAt": "2026-12-06T03:37:49.444237+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47604205936",
+      "price": 14532,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pn5fo.7cx6m0ea.g00pn5fo.7cx6n596/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F988374%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum%2Fi%2F15434865%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum/cabinet/goods/009883/74_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-12-06T03:37:49.444237+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "ok",
@@ -1043,5 +1159,5 @@
     "tent:2185614": "exact_item_not_found",
     "fire_pit:2000037404": "rate_limited"
   },
-  "updatedAt": "2026-12-05T08:25:28.942690+00:00"
+  "updatedAt": "2026-12-06T03:37:49.444237+00:00"
 }
