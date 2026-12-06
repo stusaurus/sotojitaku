@@ -90,5 +90,32 @@
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
     "httpStatus": 404,
     "note": "Current main exact API image independently returned HTTP 404; do not republish without valid image bytes."
+  },
+  {
+    "preflightVersion": 2,
+    "at": "2026-12-06T09:51:57.050467+00:00",
+    "category": "fire_pit",
+    "model": "ST-032RS",
+    "url": "https://item.rakuten.co.jp/snowpeak-official/st-032rs/",
+    "status": "postage_inclusion_unverified",
+    "officialApiAttempted": false
+  },
+  {
+    "preflightVersion": 2,
+    "at": "2026-12-06T09:51:57.050467+00:00",
+    "category": "fire_pit",
+    "model": "ST-032RS",
+    "url": "https://item.rakuten.co.jp/himaraya/0000000957688/",
+    "status": "postage_inclusion_unverified",
+    "officialApiAttempted": false
+  },
+  {
+    "preflightVersion": 2,
+    "at": "2026-12-06T09:51:57.050467+00:00",
+    "category": "fire_pit",
+    "model": "ST-032RS",
+    "url": "https://item.rakuten.co.jp/alpen/7422290400/",
+    "status": "postage_inclusion_unverified",
+    "officialApiAttempted": false
   }
 ]
