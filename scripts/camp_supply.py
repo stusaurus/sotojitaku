@@ -119,9 +119,20 @@ def preflight(audit, url, equipment, browse, load_image):
     media = info.get("media", {}).get("images") or []
     first = media[0].get("location", "") if media else ""
     path = image_path(first, shop)
-    if not path or not load_image(first):
+    try:
+        decoded = bool(path and load_image(first))
+    except (OSError, ValueError, TimeoutError):
+        raise ValueError("seller_image_unavailable") from None
+    if not decoded:
         raise ValueError("seller_image_unverified")
     return {**audit, "itemUrl":url, "itemCode":f'{shop}:{info["itemId"]}'}, int(price), path, html
+
+
+def matching_api_image(url, shop, expected, load_image):
+    try:
+        return image_path(url, shop) == expected and load_image(url)
+    except (OSError, ValueError, TimeoutError):
+        return False
 
 
 def candidates(audits, catalog, seeds, coverage, equipment, now):
@@ -157,6 +168,22 @@ def candidates(audits, catalog, seeds, coverage, equipment, now):
                            (c == "cooler" and audit["spec"]["capacity_l"] < 24)):
             continue
         pools[c].append((audit, False))
+    # Rank research leads by uncovered price/weight bands; list price is only a
+    # planning estimate. Eligibility and payable price still require live proof.
+    for category, entries in pools.items():
+        rows = [r for r in coverage.get("rows", []) if r["category"] == category]
+        def opportunity(entry):
+            audit, reviewed_seed = entry
+            weight = audit["spec"].get("weight")
+            wbin = sum(weight > edge for edge in coverage["weightPerUnitGramsUpperBounds"]) if weight else -1
+            score = 0
+            for row in rows:
+                units = math.ceil(row["quantity"] / max(1, audit["spec"].get("persons_per_unit", 1)))
+                pbin = sum(audit["referencePrice"] * units > edge for edge in coverage["priceTotalYenUpperBounds"])
+                score += int(row["price"][pbin] == 0) + int(wbin >= 0 and row["weight"][wbin] == 0)
+            return (not reviewed_seed, -score)
+        if rows:
+            entries.sort(key=opportunity)
     # One seller per category on each pass before considering alternates.
     for i in range(max(map(len, pools.values()), default=0)):
         for c in ordered:
@@ -165,7 +192,7 @@ def candidates(audits, catalog, seeds, coverage, equipment, now):
 
 
 def cooldown(status):
-    if status in SHARED_FAILURE_STATUSES or status in {"seller_page_unavailable","seller_image_unverified","reserved"}:
+    if status in SHARED_FAILURE_STATUSES or status in {"seller_page_unavailable","seller_image_unverified","seller_image_unavailable","reserved"}:
         return timedelta(days=1)
     if status in {"unavailable","inventory_unknown","verified","proof_ready"}:
         return TTL
@@ -193,8 +220,8 @@ def run(queue, audits, catalog, equipment, events, now, persist, *, fetch=reques
         if old and not fixed_image_check and now - parse_time(old["at"]) < cooldown(old["status"]):
             continue
         base = {"preflightVersion":PREFLIGHT_VERSION,"at":now.isoformat(),"category":audit["category"],"model":key[0],"url":key[1]}
-        def record(status):
-            event = {**base,"status":status}
+        def record(status, **proof):
+            event = {**base,"status":status,**proof}
             events.append(event)
             last[key] = event
             persist(events)
@@ -216,7 +243,7 @@ def run(queue, audits, catalog, equipment, events, now, persist, *, fetch=reques
             if status == "api_confirmed_seller_variant_audit_required":
                 if live["price"] != price:
                     status = "price_mismatch"
-                elif image_path(live["image"], key[1].split("/")[3]) != photo or not load_image(live["image"]):
+                elif not matching_api_image(live["image"], key[1].split("/")[3], photo, load_image):
                     status = "api_image_unverified"
                 elif run_id is None:
                     status = "proof_ready"
@@ -238,11 +265,11 @@ def run(queue, audits, catalog, equipment, events, now, persist, *, fetch=reques
                      "body_or_model_unverified","postage_inclusion_unverified","seller_price_unknown",
                      "wrong_listing","unavailable","price_mismatch","inventory_unknown","variable_listing",
                      "selectable_listing","unknown_model","variant_unknown","model_missing","seller_image_unverified",
-                     "changed_item_code_needs_manual_audit"}
+                     "changed_item_code_needs_manual_audit","seller_image_unavailable"}
             status = str(err) if str(err) in known else "unreadable_evidence"
         if status in {"verified", "proof_ready"}:
             proven.add((audit["category"], audit["model"]))
-        record(status)
+        record(status, **({"itemCode":candidate["itemCode"], "run":run_id} if status == "verified" else {}))
         summary["results"].append({**base,"status":status})
         if status in SHARED_FAILURE_STATUSES:
             summary["stop"] = status
@@ -262,7 +289,9 @@ def main():
         subprocess.run(["node",str(ROOT/"scripts/report_camp_supply.mjs"),str(coverage)],check=True)
         audits, catalog, equipment = (read(ROOT/"data"/name) for name in ("audited-products.json","products.json","equipment.json"))
         history = dest/"history.json"
-        events = read(history) if history.exists() else read(RESEARCH/"history.json")
+        saved = read(RESEARCH/"history.json") + (read(history) if history.exists() else [])
+        events = sorted({(r["at"],r["model"],r["url"],r["status"]): r for r in saved}.values(),
+                        key=lambda r:parse_time(r["at"]))
         now = datetime.now(timezone.utc)
         queue = candidates(audits,catalog,read(RESEARCH/"models.json"),read(coverage),equipment,now)
         run_id = os.getenv("GITHUB_RUN_ID") if os.getenv("GITHUB_ACTIONS") == "true" else None

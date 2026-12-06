@@ -49,7 +49,9 @@
     "category": "mat",
     "model": "30670",
     "url": "https://item.rakuten.co.jp/sportsx/30670/",
-    "status": "verified"
+    "status": "verified",
+    "itemCode": "sportsx:10038056",
+    "run": "47604205936"
   },
   {
     "preflightVersion": 2,
@@ -73,6 +75,8 @@
     "category": "cooler",
     "model": "81670090",
     "url": "https://item.rakuten.co.jp/naturum/988374/",
-    "status": "verified"
+    "status": "verified",
+    "itemCode": "naturum:15434865",
+    "run": "47604205936"
   }
 ]

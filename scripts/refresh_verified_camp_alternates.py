@@ -58,7 +58,16 @@ REQUIRED_ORIGINAL_AUDIT = (
     "audited", "bodyConfirmed", "fixedVariant", "available", "priceAudit",
 )
 
-def prioritize_recovery_targets(catalog, observed):
+def supply_renewals(audits, history):
+    # Only re-enroll the exact listing previously proven by the supply workflow.
+    verified = {(e["category"], e["model"], e["url"], e["itemCode"]) for e in history
+                if e.get("status") == "verified" and e.get("itemCode") and str(e.get("run", "")).isdigit()}
+    return tuple((a["category"], a["model"]) for a in audits["products"]
+                 if (a["category"], a["model"], a.get("itemUrl"), a.get("itemCode")) in verified
+                 and (a["category"], a["model"]) not in ALLOWED_TARGETS + PRIMARY_TARGETS)
+
+
+def prioritize_recovery_targets(catalog, observed, enrolled=()):
     """Protect aging live proof, then rotate historical gap probes fairly.
 
     Only existing allowlisted fixed-seller audit targets are returned. A
@@ -71,13 +80,16 @@ def prioritize_recovery_targets(catalog, observed):
     current = {(p.get("category"), p.get("model")): p
                for p in (catalog.get("products") or []) if isinstance(p, dict)}
     renew = []
-    for target in ALLOWED_TARGETS:
+    for target in (*enrolled, *ALLOWED_TARGETS):
         existing = current.get(target)
         if existing is None:
             continue
         stamp = parse_time(existing.get("verifiedAt"))
         if stamp is None or stamp > observed or observed - stamp >= timedelta(days=5):
             renew.append(target)
+
+    if enrolled:
+        renew.sort(key=lambda target: parse_time(current[target].get("verifiedAt")) or datetime.min.replace(tzinfo=timezone.utc))
 
     missing_gaps = [target for target in RECOVERY_GAPS if target not in current]
     if missing_gaps:
@@ -165,13 +177,14 @@ def prioritize_recovery_targets(catalog, observed):
 
 def refresh_extra(audits_doc, existing, equipment, *, primary_report,
                   api_fetch=None, browser_get=None, now=None, run_id="local",
-                  targets=CANDIDATES, skip_recent=False):
+                  targets=CANDIDATES, skip_recent=False, history=()):
     observed = now or datetime.now(timezone.utc)
     if observed.tzinfo is None:
         raise ValueError("observed_time_must_be_aware")
     observed = observed.astimezone(timezone.utc)
-    if (len(targets) > len(ALLOWED_TARGETS) or len(set(targets)) != len(targets)
-            or any(x not in ALLOWED_TARGETS or x in PRIMARY_TARGETS for x in targets)):
+    allowed = ALLOWED_TARGETS + supply_renewals(audits_doc, history)
+    if (len(targets) > len(allowed) or len(set(targets)) != len(targets)
+            or any(x not in allowed or x in PRIMARY_TARGETS for x in targets)):
         raise ValueError("unknown_or_duplicate_extra_seller")
     if (not isinstance(primary_report, dict)
             or primary_report.get("type") != "automatic_original_seller_proof_batch"
@@ -247,11 +260,14 @@ def main(root=ROOT):
     audits = json.loads(audits_path.read_text(encoding="utf-8"))
     catalog = json.loads(products_path.read_text(encoding="utf-8"))
     equipment = json.loads((root / "data/equipment.json").read_text(encoding="utf-8"))
+    history_path = root / "research/camp-supply/history.json"
+    history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else []
+    enrolled = supply_renewals(audits, history)
     new_audits, new_catalog, report = refresh_extra(
         audits, catalog, equipment, primary_report=primary,
         run_id=os.environ.get("GITHUB_RUN_ID", "local"),
         targets=prioritize_recovery_targets(
-            catalog, datetime.now(timezone.utc)), skip_recent=True)
+            catalog, datetime.now(timezone.utc), enrolled), skip_recent=True, history=history)
     # The report never includes newly observed prices, HTML, seller cookies or tokens.
     dest = root / "reports/camp-additional-seller-refresh.json"
     dest.parent.mkdir(exist_ok=True)

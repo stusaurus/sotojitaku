@@ -60,6 +60,15 @@ class Supply(unittest.TestCase):
         for wrong in [self.photo.replace("sportsx","other"),self.photo.replace("m.jpg","other.jpg"),
                       self.photo.replace("thumbnail.image.rakuten.co.jp","example.com")]:
             self.assertFalse(s.same_image(original,wrong))
+    def test_scheduled_renewal_requires_the_same_independently_proven_merchant(self):
+        from refresh_verified_camp_alternates import supply_renewals, prioritize_recovery_targets
+        from datetime import timedelta
+        a,c,r = self.run_pass(run_id="1234")
+        authorized = supply_renewals(a,self.events)
+        self.assertIn(("mat","30670"),authorized)
+        self.assertIn(("mat","30670"),prioritize_recovery_targets(c,self.now+timedelta(days=5),authorized))
+        mismatch = [{**e,"itemCode":"another:123"} for e in self.events]
+        self.assertNotIn(("mat","30670"),supply_renewals(a,mismatch))
     def test_shared_failures_and_interrupted_reservations_survive_runs(self):
         self.run_pass(fetch=lambda _:{"error":"down","worker_status":429})
         self.assertEqual(self.run_pass(queue=self.queue)[2]["stop"],"shared_cooldown")

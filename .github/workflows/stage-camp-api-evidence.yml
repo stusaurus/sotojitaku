@@ -6,7 +6,7 @@ on:
       - 'tests/test_stage_camp_api_evidence.py'
       - '.github/workflows/stage-camp-api-evidence.yml'
   push:
-    branches: [main, feat/camp-supply-coverage-20261206]
+    branches: [main]
     paths:
       - 'scripts/stage_camp_api_evidence.py'
       - '.github/workflows/stage-camp-api-evidence.yml'
@@ -53,8 +53,7 @@ jobs:
   supply:
     if: >-
       startsWith(github.ref, 'refs/heads/feat/camp-supply-') &&
-      ((github.event_name == 'workflow_dispatch' && inputs.supply) ||
-       (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-supply]')))
+      github.event_name == 'workflow_dispatch' && inputs.supply
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -87,14 +86,6 @@ jobs:
           path = Path("research/camp-supply/last-pass.json")
           now = datetime.now(timezone.utc)
           due = not path.exists() or now - datetime.fromisoformat(json.loads(path.read_text())["at"]) >= timedelta(days=1)
-          # A completed zero-call pass affected solely by the fixed CDN check may use its untouched allowance.
-          prior = Path("research/camp-supply/last-result.json")
-          if not due and prior.exists():
-              result = json.loads(prior.read_text())
-              reservation = json.loads(path.read_text())
-              due = (reservation["run"] == result.get("runId") and result.get("preflightVersion", 1) < 2
-                     and result.get("exactCalls") == 0 and bool(result.get("results"))
-                     and all(r["status"] == "seller_image_unverified" for r in result["results"]))
           if due:
               path.write_text(json.dumps({"at":now.isoformat(),"run":os.environ["GITHUB_RUN_ID"]})+"\n")
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
