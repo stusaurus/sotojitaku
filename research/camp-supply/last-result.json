@@ -1,0 +1,30 @@
+{
+  "sellerPages": 3,
+  "exactCalls": 0,
+  "results": [
+    {
+      "at": "2026-12-06T03:34:47.992713+00:00",
+      "category": "mat",
+      "model": "30670",
+      "url": "https://item.rakuten.co.jp/sportsx/30670/",
+      "status": "seller_image_unverified"
+    },
+    {
+      "at": "2026-12-06T03:34:47.992713+00:00",
+      "category": "fire_pit",
+      "model": "2000031235",
+      "url": "https://item.rakuten.co.jp/naturum-outdoor/2824592/",
+      "status": "seller_image_unverified"
+    },
+    {
+      "at": "2026-12-06T03:34:47.992713+00:00",
+      "category": "cooler",
+      "model": "81670090",
+      "url": "https://item.rakuten.co.jp/naturum/988374/",
+      "status": "seller_image_unverified"
+    }
+  ],
+  "added": [],
+  "at": "2026-12-06T03:34:47.992713+00:00",
+  "runId": "47603961706"
+}
