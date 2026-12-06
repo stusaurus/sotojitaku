@@ -53,6 +53,7 @@ jobs:
           node scripts/report_camp_recommendation_gaps.mjs
           mkdir -p browser-proof/growth
           cp reports/camp-recommendation-gaps.json browser-proof/growth/camp-recommendation-gaps.json
+          node scripts/report_camp_supply.mjs browser-proof/growth/camp-supply-coverage.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

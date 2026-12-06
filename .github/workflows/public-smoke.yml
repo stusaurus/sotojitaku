@@ -23,6 +23,7 @@ on:
       - 'tests/camp-performance-browser.mjs'
       - 'tests/camp-first-visit-browser.mjs'
       - 'tests/camp-placement-browser.mjs'
+      - 'tests/camp-shop-browser.mjs'
   workflow_dispatch:
   schedule:
     - cron: '7 0 * * 1'
@@ -82,6 +83,47 @@ jobs:
             browser-proof/performance/
             browser-proof/first-visit/
             browser-proof/placement/
+          retention-days: 14
+
+  camp-integration:
+    # This is a local HTTP preview of the integration Draft, never a deploy.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'draft/camp-2-integration-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install actual browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          if [ "${{ matrix.engine }}" = webkit ]; then
+            npx playwright install --with-deps webkit
+          else
+            npx playwright install chromium
+          fi
+      - name: Run three-width shop and safety regression
+        run: |
+          python scripts/stamp_assets.py
+          python -m http.server 4173 > /tmp/camp-integration-http 2>&1 &
+          ENGINES=${{ matrix.engine }} node tests/camp-shop-browser.mjs
+      - name: Measure scene responsiveness separately
+        if: always() && matrix.engine == 'chromium'
+        run: |
+          python -m http.server 4176 > /tmp/camp-integration-perf-http 2>&1 &
+          CAMP_BASE=http://127.0.0.1:4176/ node tests/camp-performance-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: camp-integration-${{ matrix.engine }}
+          path: |
+            browser-proof/field-store/
+            browser-proof/performance/
           retention-days: 14
 
   public-http:
