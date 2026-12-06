@@ -532,65 +532,6 @@
       "verificationMode": "sales_page_and_official_item_api"
     },
     {
-      "category": "mat",
-      "itemCode": "cross-one:10020252",
-      "model": "2000036153",
-      "query": "2000036153",
-      "family": "mat-2000036153",
-      "name": "Coleman キャンパーインフレーターマットハイピーク/シングル 2000036153",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 15238,
-      "spec": {
-        "length": 198,
-        "width": 68,
-        "weight": 2700
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-        "fields": {
-          "length": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "width": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.95,
-        "comfort": 0.98,
-        "portability": 0.3,
-        "value": 0.7,
-        "trust": 0.96
-      },
-      "traits": [
-        "comfort",
-        "easy"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-06T08:09:52.386684+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47626408308",
-      "itemUrl": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-      "specSummary": "約198×68cm / 約2.7kg。",
-      "identityTerms": [
-        "キャンパーインフレーターマットハイピーク",
-        "シングル",
-        "2000036153"
-      ],
-      "price": 15238,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u2doo.7cx6m858.g00u2doo.7cx6ne19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcross-one%2Fcsbf936d818e%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcross-one%2Fi%2F10020252%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-06T08:09:52.386684+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "table",
       "itemCode": "naturum-outdoor:10697876",
       "model": "2205816",
@@ -1154,7 +1095,8 @@
     "tent:2000038429": "exact_item_not_found",
     "tent:2185614": "exact_item_not_found",
     "fire_pit:2000037404": "seller_page_conditions_unverified",
-    "burner:ST-340": "exact_item_not_found"
+    "burner:ST-340": "exact_item_not_found",
+    "mat:2000036153": "image_unverified"
   },
   "updatedAt": "2026-12-06T08:12:25.185685+00:00"
 }

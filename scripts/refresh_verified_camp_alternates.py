@@ -14,6 +14,7 @@ from pathlib import Path
 
 from acquire import ROOT
 import stage_camp_api_evidence as stage
+from camp_image import verify_renewal_image
 from refresh_verified_camp_offer import TARGETS as PRIMARY_TARGETS, refresh_snapshot, recent_original_proof, parse_time, valid_existing
 
 # Maximum three extra shared-Worker calls per run across all six candidates.
@@ -177,7 +178,7 @@ def prioritize_recovery_targets(catalog, observed, enrolled=()):
 
 def refresh_extra(audits_doc, existing, equipment, *, primary_report,
                   api_fetch=None, browser_get=None, now=None, run_id="local",
-                  targets=CANDIDATES, skip_recent=False, history=()):
+                  targets=CANDIDATES, skip_recent=False, history=(), image_check=None):
     observed = now or datetime.now(timezone.utc)
     if observed.tzinfo is None:
         raise ValueError("observed_time_must_be_aware")
@@ -226,7 +227,7 @@ def refresh_extra(audits_doc, existing, equipment, *, primary_report,
             audits_doc, existing, report = refresh_snapshot(
                 audits_doc, existing, equipment, api_fetch=api_fetch,
                 browser_get=browser_get, now=observed, run_id=run_id,
-                target_category=category, target_model=model)
+                target_category=category, target_model=model, image_check=image_check)
             api_attempts += 1
             results.append(report)
             if report["apiStatus"] in stage.SHARED_FAILURE_STATUSES:
@@ -267,7 +268,7 @@ def main(root=ROOT):
         audits, catalog, equipment, primary_report=primary,
         run_id=os.environ.get("GITHUB_RUN_ID", "local"),
         targets=prioritize_recovery_targets(
-            catalog, datetime.now(timezone.utc), enrolled), skip_recent=True, history=history)
+            catalog, datetime.now(timezone.utc), enrolled), skip_recent=True, history=history, image_check=verify_renewal_image)
     # The report never includes newly observed prices, HTML, seller cookies or tokens.
     dest = root / "reports/camp-additional-seller-refresh.json"
     dest.parent.mkdir(exist_ok=True)

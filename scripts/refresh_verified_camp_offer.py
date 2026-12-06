@@ -17,6 +17,7 @@ from acquire import ROOT
 import refresh_worker as worker
 import stage_camp_api_evidence as stage
 import probe_camp_seller_browser as seller
+from camp_image import verify_renewal_image
 
 # A current proof remains valid for 7 days. Avoid requerying the same
 # already-proven merchant for 36 hours to preserve shared Rakuten API budget
@@ -77,7 +78,7 @@ def eligible_existing(product, audit):
 
 def refresh_snapshot(audits_doc, existing, equipment, *, api_fetch=None, browser_get=None,
                      now=None, run_id="local",
-                     target_category=TARGET_CATEGORY, target_model=TARGET_MODEL):
+                     target_category=TARGET_CATEGORY, target_model=TARGET_MODEL, image_check=None):
     observed = now or datetime.now(timezone.utc)
     if observed.tzinfo is None:
         raise ValueError("observed_time_must_be_aware")
@@ -131,6 +132,8 @@ def refresh_snapshot(audits_doc, existing, equipment, *, api_fetch=None, browser
                         affiliate = api["affiliate_url"]
                         if stage.affiliate_destination(affiliate) != target["itemUrl"]:
                             seller_status = "affiliate_identity_mismatch"
+                        elif image_check is not None and not image_check(api["image"], target["itemCode"].split(":", 1)[0]):
+                            seller_status = "image_unverified"
                         else:
                             stamp = observed.isoformat()
                             # Existing safety-certified manufacturer specs and
@@ -165,7 +168,7 @@ def refresh_snapshot(audits_doc, existing, equipment, *, api_fetch=None, browser
         seller_status == "seller_page_redirect_or_identity_mismatch"
         or seller_reason in ADVERSE_SELLER_REASONS
         or seller_status in ("seller_item_id_mismatch", "affiliate_identity_mismatch",
-                             "seller_item_id_not_numeric")
+                             "seller_item_id_not_numeric", "image_unverified")
     )
     target_to_keep = replacement or (previous_target if not adverse else None)
     items = other + ([target_to_keep] if target_to_keep else [])
@@ -243,7 +246,7 @@ def expire_prior_evidence(existing, equipment, observed):
 
 def refresh_verified_offers(audits_doc, existing, equipment, *,
                             api_fetch=None, browser_get=None, now=None, run_id="local",
-                            targets=TARGETS, skip_recent=False):
+                            targets=TARGETS, skip_recent=False, image_check=None):
     """Bounded renewal; optional proof-aware 36h cooldown conserves API quota.
 
     A skip never changes price, stock, verifiedAt or listingAuditedAt.
@@ -278,7 +281,7 @@ def refresh_verified_offers(audits_doc, existing, equipment, *,
         audits_doc, existing, result = refresh_snapshot(
             audits_doc, existing, equipment,
             api_fetch=api_fetch, browser_get=browser_get, now=observed,
-            run_id=run_id, target_category=category, target_model=model,
+            run_id=run_id, target_category=category, target_model=model, image_check=image_check,
         )
         results.append(result)
         if result["apiStatus"] in stage.SHARED_FAILURE_STATUSES:
@@ -302,7 +305,7 @@ def main(root=ROOT):
     equipment = json.loads((root / "data/equipment.json").read_text(encoding="utf-8"))
     audits_new, catalog_new, report = refresh_verified_offers(
         audits, catalog, equipment, run_id=os.environ.get("GITHUB_RUN_ID", "local"),
-        skip_recent=True
+        skip_recent=True, image_check=verify_renewal_image
     )
     report_path = root / "reports/camp-verified-offer-refresh.json"
     report_path.parent.mkdir(exist_ok=True)

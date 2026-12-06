@@ -78,5 +78,17 @@
     "status": "verified",
     "itemCode": "naturum:15434865",
     "run": "47604205936"
+  },
+  {
+    "preflightVersion": 2,
+    "at": "2026-12-06T09:44:02.711390+00:00",
+    "category": "mat",
+    "model": "2000036153",
+    "url": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
+    "itemCode": "cross-one:10020252",
+    "status": "api_image_unverified",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
+    "httpStatus": 404,
+    "note": "Current main exact API image independently returned HTTP 404; do not republish without valid image bytes."
   }
 ]

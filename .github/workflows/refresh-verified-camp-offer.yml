@@ -28,7 +28,7 @@ jobs:
           node-version: '22'
       - name: Snapshot exact validation inputs for safe commit
         run: |
-          cat scripts/refresh_verified_camp_offer.py scripts/refresh_verified_camp_alternates.py research/camp-supply/history.json scripts/stage_camp_api_evidence.py scripts/probe_camp_seller_browser.py scripts/refresh_worker.py data/audited-products.json data/products.json data/equipment.json | sha256sum | cut -d ' ' -f1 > /tmp/verified-camp-input.sha
+          cat scripts/camp_image.py scripts/refresh_verified_camp_offer.py scripts/refresh_verified_camp_alternates.py research/camp-supply/history.json scripts/stage_camp_api_evidence.py scripts/probe_camp_seller_browser.py scripts/refresh_worker.py data/audited-products.json data/products.json data/equipment.json | sha256sum | cut -d ' ' -f1 > /tmp/verified-camp-input.sha
       - name: Verify local renewal rules without network
         run: |
           python -m unittest discover -s tests -p 'test_refresh_verified_camp_offer.py' -v
@@ -43,7 +43,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_probe_camp_seller_browser.py' -v
           python -m unittest discover -s tests -p 'test_stage_camp_api_evidence.py' -v
       - name: Install ordinary browser for exact original seller only
-        run: python -m pip install playwright==1.55.0
+        run: python -m pip install playwright==1.55.0 Pillow
       - name: Recheck each of nine original sellers using two independent sources
         run: python scripts/refresh_verified_camp_offer.py
       - name: Requalify at most three original sellers for missing comparison scenarios
@@ -78,7 +78,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
-            current="$(cat scripts/refresh_verified_camp_offer.py scripts/refresh_verified_camp_alternates.py research/camp-supply/history.json scripts/stage_camp_api_evidence.py scripts/probe_camp_seller_browser.py scripts/refresh_worker.py data/audited-products.json data/products.json data/equipment.json | sha256sum | cut -d ' ' -f1)"
+            current="$(cat scripts/camp_image.py scripts/refresh_verified_camp_offer.py scripts/refresh_verified_camp_alternates.py research/camp-supply/history.json scripts/stage_camp_api_evidence.py scripts/probe_camp_seller_browser.py scripts/refresh_worker.py data/audited-products.json data/products.json data/equipment.json | sha256sum | cut -d ' ' -f1)"
             if [ "$current" != "$(cat /tmp/verified-camp-input.sha)" ]; then
               echo "The catalog source changed: refuse to publish a stale validation result."
               exit 1
