@@ -1,0 +1,118 @@
+{
+  "closedModels": ["UB-3005"],
+  "models": [
+    {
+      "category": "mat",
+      "brand": "THERM-A-REST",
+      "model": "30670",
+      "family": "thermarest-z-lite-sol-r",
+      "name": "サーマレスト Zライトソル レギュラー シルバー/レモン 30670",
+      "source": "https://e-mot.co.jp/product/zlite-sol/",
+      "referencePrice": 11550,
+      "spec": {"length":183,"width":51,"weight":410},
+      "specSummary": "レギュラー約183×51cm、約410g。折り畳み式の3シーズン用マット。寒冷期の適合は個別に確認。",
+      "identityTerms": ["サーマレスト","ライトソル","30670"],
+      "traits": ["compact"],
+      "scores": {"fit":0.84,"beginner":0.88,"comfort":0.58,"portability":0.94,"value":0.56,"trust":0.9},
+      "review": "国内正規代理店のレギュラー寸法・重量と販売店の型番、色、単品の正規新品表示を照合。編集評価は携帯重量と空気注入不要の扱いやすさを重視し、厚さ2cmと価格を考慮。推測の温度下限は設定しない。",
+      "listings": [{"url":"https://item.rakuten.co.jp/sportsx/30670/","reviewed":true},{"url":"https://item.rakuten.co.jp/himarayaod/0000000386039/","reviewed":false}]
+    },
+    {
+      "category": "fire_pit",
+      "brand": "UNIFLAME",
+      "model": "683040",
+      "name": "ユニフレーム ファイアグリル 683040",
+      "source": "https://www.uniflame.co.jp/product/683040",
+      "referencePrice": 7920,
+      "spec": {"weight":2700,"packed_size":"37.5×37.5×7cm"},
+      "review": "メーカーはファミリー向けと記載。明示的な人数は未確認のため4人用登録は保留。mt-garageの購入データでは送料込みフラグがfalse。",
+      "listings": [{"url":"https://item.rakuten.co.jp/mt-garage/4989083683040/","reviewed":false},{"url":"https://item.rakuten.co.jp/toppin/uniflame-683040/","reviewed":false}]
+    },
+    {
+      "category": "cooler",
+      "brand": "LOGOS",
+      "model": "81670090",
+      "family": "logos-hyper-cooler-xl-81670090",
+      "name": "ロゴス ハイパー氷点下クーラー XL 81670090",
+      "source": "https://www.logos.ne.jp/products/info/952",
+      "referencePrice": 15400,
+      "spec": {"capacity_l":40,"weight":1950},
+      "specSummary": "約40L、約1.95kg。折り畳み式。保冷剤は別売りで、保冷時間は使用条件による。",
+      "identityTerms": ["ハイパー氷点下クーラー","XL","81670090"],
+      "traits": ["comfort"],
+      "scores": {"fit":0.90,"beginner":0.82,"comfort":0.87,"portability":0.55,"value":0.57,"trust":0.9},
+      "review": "メーカー製品コード・容量・総重量とナチュラムの通常販売の単体XLを照合。40Lを家族向けの余裕として評価し、約1.95kgと購入価格を携帯性・価格評価に反映。保冷剤付きセットを除く。",
+      "listings": [{"url":"https://item.rakuten.co.jp/naturum/988374/","reviewed":true},{"url":"https://item.rakuten.co.jp/kobeya-sp/81670090/","reviewed":false}]
+    },
+    {
+      "category": "mat",
+      "brand": "NEMO",
+      "model": "NEM419-017025-BOR055",
+      "family": "nemo-switchback-regular",
+      "name": "NEMO スイッチバック レギュラー ボリエール NEM419-017025-BOR055",
+      "source": "https://nemoequipment.jp/products/switchback%E2%84%A2",
+      "referencePrice": 10450,
+      "spec": {
+        "length": 183,
+        "width": 51,
+        "weight": 415
+      },
+      "specSummary": "183×51cm、415g、厚さ2.3cm、R値2.0。寒冷期は単体使用を前提にしない。",
+      "identityTerms": [
+        "NEMO",
+        "スイッチバック",
+        "レギュラー",
+        "ボリエール",
+        "NEM419-017025-BOR055"
+      ],
+      "traits": [
+        "compact"
+      ],
+      "scores": {
+        "fit": 0.84,
+        "beginner": 0.88,
+        "comfort": 0.58,
+        "portability": 0.94,
+        "value": 0.6,
+        "trust": 0.9
+      },
+      "review": "国内公式の現行ボリエールSKU、寸法、重量、R値、価格とWILD-1個別商品名を照合。以前の一覧には売り切れ表示、現時点の購入条件は未確認。次回は在庫・送料・固定SKU・画像の事前検査から開始し、通過時のみ公式API。別表記の型番は混同しない。",
+      "listings": [
+        {
+          "url": "https://item.rakuten.co.jp/wild-1/0811666032508/",
+          "reviewed": true
+        },
+        {
+          "url": "https://item.rakuten.co.jp/wins-shop/nem419-017025-bor055/",
+          "reviewed": false
+        },
+        {
+          "url": "https://item.rakuten.co.jp/crosscamper/nem419-017025-bor055/",
+          "reviewed": false
+        }
+      ]
+    },
+    {
+      "category": "fire_pit",
+      "brand": "Hilander",
+      "model": "HCS-034",
+      "name": "ハイランダー 六花 BIG HCS-034",
+      "source": "https://www.hilander-outdoor.jp/products/7001528",
+      "referencePrice": 13980,
+      "spec": {
+        "capacity": 6
+      },
+      "review": "公式は4〜6人対応、仕様表の重量5.55kgと販売者の総重量6.4kgが不一致。収納寸法も公式の説明欄と仕様表で異なる。安全注意（六角テーブル内使用禁止）を保持。メーカーの仕様差解消まで保留、API照合禁止。",
+      "listings": [
+        {
+          "url": "https://item.rakuten.co.jp/hilander/7001528/",
+          "reviewed": false
+        },
+        {
+          "url": "https://item.rakuten.co.jp/hcvalor-eshop/vh-4571570235186/",
+          "reviewed": false
+        }
+      ]
+    }
+  ]
+}

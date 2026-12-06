@@ -1,0 +1,1953 @@
+{
+  "original": "0fb2b9829702813b6c40802ca7d728ce4cddfbe4",
+  "candidate": "6ac49c0da7c5e19b42f10dcb871af7e6da557f5a",
+  "actionsRuns": {
+    "browser": "46258312903",
+    "core": "46258312842",
+    "analytics": "46258312819",
+    "growth": "46258312825",
+    "brand": "46258312817",
+    "isolatedProducts": "46258312818",
+    "choice": "46258312878"
+  },
+  "priorPerformanceRun": "44758748502",
+  "placement": {
+    "chromium": [
+      {
+        "engine": "chromium",
+        "width": 320,
+        "version": "before",
+        "twoFrameMs": [
+          28,
+          27
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 150.60000000000582,
+            "y": 403,
+            "dispatch": 4,
+            "first": 11,
+            "second": 28
+          },
+          {
+            "id": "bonfire",
+            "start": 167.8000000000029,
+            "y": 406,
+            "dispatch": 4,
+            "first": 11,
+            "second": 27
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 320,
+        "version": "after",
+        "twoFrameMs": [
+          32,
+          31
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 191,
+            "y": 0,
+            "dispatch": 2,
+            "first": 15,
+            "second": 32
+          },
+          {
+            "id": "bonfire",
+            "start": 225.10000000000582,
+            "y": 0,
+            "dispatch": 2,
+            "first": 14,
+            "second": 31
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "version": "before",
+        "twoFrameMs": [
+          24,
+          32
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 142.5,
+            "y": 487,
+            "dispatch": 4,
+            "first": 7,
+            "second": 24
+          },
+          {
+            "id": "bonfire",
+            "start": 168.09999999999127,
+            "y": 506,
+            "dispatch": 3,
+            "first": 15,
+            "second": 32
+          }
+        ],
+        "settledTaps": [
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 31
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 23
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 32
+          }
+        ],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "version": "after",
+        "twoFrameMs": [
+          31,
+          29
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 167.59999999999127,
+            "y": 0,
+            "dispatch": 3,
+            "first": 14,
+            "second": 31
+          },
+          {
+            "id": "bonfire",
+            "start": 202.29999999998836,
+            "y": 0,
+            "dispatch": 2,
+            "first": 13,
+            "second": 29
+          }
+        ],
+        "settledTaps": [
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 23
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 19
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 33
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 26
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 19
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 32
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": true,
+            "ms": 25
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 25
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": true,
+            "ms": 25
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": false,
+            "ms": 32
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 23
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 32
+          }
+        ],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "version": "before",
+        "twoFrameMs": [
+          25,
+          40
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 160.29999999998836,
+            "y": 786,
+            "dispatch": 5,
+            "first": 8,
+            "second": 25
+          },
+          {
+            "id": "bonfire",
+            "start": 203.29999999998836,
+            "y": 819,
+            "dispatch": 4,
+            "first": 15,
+            "second": 40
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "version": "after",
+        "twoFrameMs": [
+          32,
+          32
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 173.5,
+            "y": 0,
+            "dispatch": 2,
+            "first": 15,
+            "second": 32
+          },
+          {
+            "id": "bonfire",
+            "start": 207,
+            "y": 0,
+            "dispatch": 1,
+            "first": 15,
+            "second": 32
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 1024,
+        "version": "before",
+        "twoFrameMs": [
+          23,
+          24
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 132.6999999999971,
+            "y": 0,
+            "dispatch": 4,
+            "first": 8,
+            "second": 23
+          },
+          {
+            "id": "bonfire",
+            "start": 146.8000000000029,
+            "y": 0,
+            "dispatch": 4,
+            "first": 9,
+            "second": 24
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 1024,
+        "version": "after",
+        "twoFrameMs": [
+          24,
+          23
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 149.89999999999418,
+            "y": 0,
+            "dispatch": 2,
+            "first": 8,
+            "second": 24
+          },
+          {
+            "id": "bonfire",
+            "start": 167.39999999999418,
+            "y": 0,
+            "dispatch": 1,
+            "first": 6,
+            "second": 23
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 1440,
+        "version": "before",
+        "twoFrameMs": [
+          28,
+          31
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 122.5,
+            "y": 0,
+            "dispatch": 4,
+            "first": 15,
+            "second": 28
+          },
+          {
+            "id": "bonfire",
+            "start": 151.70000000001164,
+            "y": 0,
+            "dispatch": 5,
+            "first": 21,
+            "second": 31
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "width": 1440,
+        "version": "after",
+        "twoFrameMs": [
+          24,
+          19
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 182.89999999999418,
+            "y": 0,
+            "dispatch": 3,
+            "first": 8,
+            "second": 24
+          },
+          {
+            "id": "bonfire",
+            "start": 203.80000000001746,
+            "y": 0,
+            "dispatch": 1,
+            "first": 3,
+            "second": 19
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "chromium",
+        "profile": "regular-motion",
+        "tentAnimated": true
+      },
+      {
+        "engine": "chromium",
+        "profile": "low-capability",
+        "tentAnimated": false
+      }
+    ],
+    "webkit": [
+      {
+        "engine": "webkit",
+        "width": 320,
+        "version": "before",
+        "twoFrameMs": [
+          183,
+          159
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 450,
+            "y": 407,
+            "dispatch": 5,
+            "first": 37,
+            "second": 183
+          },
+          {
+            "id": "bonfire",
+            "start": 474,
+            "y": 407,
+            "dispatch": 3,
+            "first": 13,
+            "second": 159
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 320,
+        "version": "after",
+        "twoFrameMs": [
+          153,
+          138
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 255,
+            "y": 0,
+            "dispatch": 3,
+            "first": 24,
+            "second": 153
+          },
+          {
+            "id": "bonfire",
+            "start": 270,
+            "y": 0,
+            "dispatch": 3,
+            "first": 9,
+            "second": 138
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 390,
+        "version": "before",
+        "twoFrameMs": [
+          276,
+          194
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 271,
+            "y": 488,
+            "dispatch": 6,
+            "first": 15,
+            "second": 276
+          },
+          {
+            "id": "bonfire",
+            "start": 507,
+            "y": 488,
+            "dispatch": 4,
+            "first": 40,
+            "second": 194
+          }
+        ],
+        "settledTaps": [
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 159
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 137
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 150
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 124
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 113
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 128
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 150
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 123
+          }
+        ],
+        "restoredTaps": [
+          {
+            "surface": "card",
+            "condition": "normal",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 284,
+                "y": 488,
+                "dispatch": 5,
+                "first": 13,
+                "second": 262
+              },
+              {
+                "id": "bonfire",
+                "start": 514,
+                "y": 488,
+                "dispatch": 4,
+                "first": 32,
+                "second": 192
+              }
+            ]
+          }
+        ],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 390,
+        "version": "after",
+        "twoFrameMs": [
+          660,
+          644
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 268,
+            "y": 0,
+            "dispatch": 4,
+            "first": 531,
+            "second": 660
+          },
+          {
+            "id": "bonfire",
+            "start": 284,
+            "y": 0,
+            "dispatch": 3,
+            "first": 515,
+            "second": 644
+          }
+        ],
+        "settledTaps": [
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 121
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 102
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 110
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 107
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 123
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 102
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 110
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 107
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": true,
+            "ms": 120
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": false,
+            "ms": 114
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 107
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 99
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": true,
+            "ms": 116
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": false,
+            "ms": 115
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 107
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 99
+          }
+        ],
+        "restoredTaps": [
+          {
+            "surface": "card",
+            "condition": "normal",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 376,
+                "y": 488,
+                "dispatch": 5,
+                "first": 34,
+                "second": 137
+              },
+              {
+                "id": "bonfire",
+                "start": 396,
+                "y": 488,
+                "dispatch": 3,
+                "first": 14,
+                "second": 117
+              }
+            ]
+          },
+          {
+            "surface": "world",
+            "condition": "normal",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 356,
+                "y": 0,
+                "dispatch": 5,
+                "first": 33,
+                "second": 142
+              },
+              {
+                "id": "bonfire",
+                "start": 376,
+                "y": 0,
+                "dispatch": 3,
+                "first": 13,
+                "second": 122
+              }
+            ]
+          },
+          {
+            "surface": "world",
+            "condition": "light",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 361,
+                "y": 0,
+                "dispatch": 4,
+                "first": 32,
+                "second": 167
+              },
+              {
+                "id": "bonfire",
+                "start": 380,
+                "y": 0,
+                "dispatch": 3,
+                "first": 13,
+                "second": 148
+              }
+            ]
+          },
+          {
+            "surface": "world",
+            "condition": "withdrawal",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 372,
+                "y": 0,
+                "dispatch": 4,
+                "first": 35,
+                "second": 125
+              },
+              {
+                "id": "bonfire",
+                "start": 390,
+                "y": 0,
+                "dispatch": 3,
+                "first": 17,
+                "second": 107
+              }
+            ]
+          },
+          {
+            "surface": "world",
+            "condition": "miniature",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 394,
+                "y": 0,
+                "dispatch": 6,
+                "first": 37,
+                "second": 93
+              },
+              {
+                "id": "bonfire",
+                "start": 420,
+                "y": 0,
+                "dispatch": 3,
+                "first": 11,
+                "second": 67
+              }
+            ]
+          },
+          {
+            "surface": "world",
+            "condition": "shadows",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 243,
+                "y": 0,
+                "dispatch": 4,
+                "first": 8,
+                "second": 140
+              },
+              {
+                "id": "bonfire",
+                "start": 358,
+                "y": 0,
+                "dispatch": 4,
+                "first": 25,
+                "second": 123
+              }
+            ]
+          },
+          {
+            "surface": "world",
+            "condition": "normal",
+            "trace": [
+              {
+                "id": "coffee",
+                "start": 370,
+                "y": 0,
+                "dispatch": 3,
+                "first": 37,
+                "second": 145
+              },
+              {
+                "id": "bonfire",
+                "start": 388,
+                "y": 0,
+                "dispatch": 3,
+                "first": 19,
+                "second": 127
+              }
+            ]
+          }
+        ],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 768,
+        "version": "before",
+        "twoFrameMs": [
+          288,
+          262
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 571,
+            "y": 787,
+            "dispatch": 6,
+            "first": 55,
+            "second": 288
+          },
+          {
+            "id": "bonfire",
+            "start": 597,
+            "y": 787,
+            "dispatch": 3,
+            "first": 29,
+            "second": 262
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 768,
+        "version": "after",
+        "twoFrameMs": [
+          207,
+          186
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 486,
+            "y": 0,
+            "dispatch": 3,
+            "first": 58,
+            "second": 207
+          },
+          {
+            "id": "bonfire",
+            "start": 507,
+            "y": 0,
+            "dispatch": 3,
+            "first": 37,
+            "second": 186
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 1024,
+        "version": "before",
+        "twoFrameMs": [
+          189,
+          166
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 430,
+            "y": 0,
+            "dispatch": 6,
+            "first": 49,
+            "second": 189
+          },
+          {
+            "id": "bonfire",
+            "start": 453,
+            "y": 0,
+            "dispatch": 2,
+            "first": 26,
+            "second": 166
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 1024,
+        "version": "after",
+        "twoFrameMs": [
+          148,
+          129
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 355,
+            "y": 0,
+            "dispatch": 4,
+            "first": 45,
+            "second": 148
+          },
+          {
+            "id": "bonfire",
+            "start": 374,
+            "y": 0,
+            "dispatch": 3,
+            "first": 26,
+            "second": 129
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 1440,
+        "version": "before",
+        "twoFrameMs": [
+          307,
+          235
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 287,
+            "y": 0,
+            "dispatch": 5,
+            "first": 12,
+            "second": 307
+          },
+          {
+            "id": "bonfire",
+            "start": 548,
+            "y": 0,
+            "dispatch": 17,
+            "first": 46,
+            "second": 235
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 1440,
+        "version": "after",
+        "twoFrameMs": [
+          214,
+          148
+        ],
+        "firstRemovalTrace": [
+          {
+            "id": "coffee",
+            "start": 311,
+            "y": 0,
+            "dispatch": 4,
+            "first": 11,
+            "second": 214
+          },
+          {
+            "id": "bonfire",
+            "start": 484,
+            "y": 0,
+            "dispatch": 3,
+            "first": 41,
+            "second": 148
+          }
+        ],
+        "settledTaps": [],
+        "restoredTaps": [],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "profile": "regular-motion",
+        "tentAnimated": true
+      },
+      {
+        "engine": "webkit",
+        "profile": "low-capability",
+        "tentAnimated": false
+      }
+    ]
+  },
+  "worldJourney": {
+    "chromium": [
+      {
+        "engine": "chromium",
+        "width": 320,
+        "sceneBytes": 487622,
+        "heapBytes": 10000000
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "sceneBytes": 487622,
+        "heapBytes": 10000000
+      },
+      {
+        "engine": "chromium",
+        "width": 768,
+        "sceneBytes": 487622,
+        "heapBytes": 10000000
+      },
+      {
+        "engine": "chromium",
+        "width": 1024,
+        "sceneBytes": 487622,
+        "heapBytes": 10000000
+      },
+      {
+        "engine": "chromium",
+        "width": 1440,
+        "sceneBytes": 487622,
+        "heapBytes": 10000000
+      }
+    ],
+    "webkit": [
+      {
+        "engine": "webkit",
+        "width": 320,
+        "sceneBytes": 487622,
+        "heapBytes": null
+      },
+      {
+        "engine": "webkit",
+        "width": 390,
+        "sceneBytes": 487622,
+        "heapBytes": null
+      },
+      {
+        "engine": "webkit",
+        "width": 768,
+        "sceneBytes": 487622,
+        "heapBytes": null
+      },
+      {
+        "engine": "webkit",
+        "width": 1024,
+        "sceneBytes": 487622,
+        "heapBytes": null
+      },
+      {
+        "engine": "webkit",
+        "width": 1440,
+        "sceneBytes": 487622,
+        "heapBytes": null
+      }
+    ]
+  },
+  "chromiumLab": {
+    "before": [
+      {
+        "width": 390,
+        "slowLake": false,
+        "worldUniqueUrls": 9,
+        "worldEncodedBytes": 512768,
+        "clsSupported": true,
+        "cls": 0,
+        "longTaskSupported": true,
+        "longTaskMs": 0,
+        "initialNavigationLcpMs": 108,
+        "sceneImageReadyAfterStartMs": 35,
+        "navigationDOMContentLoadedMs": 41,
+        "twoFrameFeedbackSamples": [
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 30
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "experience",
+            "ms": 30
+          },
+          {
+            "target": "experience",
+            "ms": 32
+          },
+          {
+            "target": "time",
+            "ms": 30
+          }
+        ],
+        "layoutOverflow": false
+      },
+      {
+        "width": 1440,
+        "slowLake": false,
+        "worldUniqueUrls": 9,
+        "worldEncodedBytes": 512768,
+        "clsSupported": true,
+        "cls": 0,
+        "longTaskSupported": true,
+        "longTaskMs": 0,
+        "initialNavigationLcpMs": 40,
+        "sceneImageReadyAfterStartMs": 28,
+        "navigationDOMContentLoadedMs": 40,
+        "twoFrameFeedbackSamples": [
+          {
+            "target": "answer",
+            "ms": 32
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 28
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "experience",
+            "ms": 28
+          },
+          {
+            "target": "experience",
+            "ms": 31
+          },
+          {
+            "target": "time",
+            "ms": 28
+          }
+        ],
+        "layoutOverflow": false
+      },
+      {
+        "width": 390,
+        "slowLake": true,
+        "worldUniqueUrls": 9,
+        "worldEncodedBytes": 512768,
+        "clsSupported": true,
+        "cls": 0,
+        "longTaskSupported": true,
+        "longTaskMs": 0,
+        "initialNavigationLcpMs": 104,
+        "sceneImageReadyAfterStartMs": 1228,
+        "navigationDOMContentLoadedMs": 38,
+        "twoFrameFeedbackSamples": [
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "experience",
+            "ms": 30
+          },
+          {
+            "target": "experience",
+            "ms": 30
+          },
+          {
+            "target": "time",
+            "ms": 29
+          }
+        ],
+        "layoutOverflow": false
+      }
+    ],
+    "after": [
+      {
+        "width": 390,
+        "slowLake": false,
+        "worldUniqueUrls": 9,
+        "worldEncodedBytes": 512768,
+        "clsSupported": true,
+        "cls": 0,
+        "longTaskSupported": true,
+        "longTaskMs": 0,
+        "initialNavigationLcpMs": 180,
+        "sceneImageReadyAfterStartMs": 44,
+        "navigationDOMContentLoadedMs": 73,
+        "twoFrameFeedbackSamples": [
+          {
+            "target": "answer",
+            "ms": 28
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 30
+          },
+          {
+            "target": "answer",
+            "ms": 30
+          },
+          {
+            "target": "experience",
+            "ms": 29
+          },
+          {
+            "target": "experience",
+            "ms": 31
+          },
+          {
+            "target": "time",
+            "ms": 30
+          }
+        ],
+        "layoutOverflow": false
+      },
+      {
+        "width": 1440,
+        "slowLake": false,
+        "worldUniqueUrls": 9,
+        "worldEncodedBytes": 512768,
+        "clsSupported": true,
+        "cls": 0,
+        "longTaskSupported": true,
+        "longTaskMs": 0,
+        "initialNavigationLcpMs": 44,
+        "sceneImageReadyAfterStartMs": 36,
+        "navigationDOMContentLoadedMs": 50,
+        "twoFrameFeedbackSamples": [
+          {
+            "target": "answer",
+            "ms": 30
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 29
+          },
+          {
+            "target": "answer",
+            "ms": 30
+          },
+          {
+            "target": "experience",
+            "ms": 29
+          },
+          {
+            "target": "experience",
+            "ms": 29
+          },
+          {
+            "target": "time",
+            "ms": 30
+          }
+        ],
+        "layoutOverflow": false
+      },
+      {
+        "width": 390,
+        "slowLake": true,
+        "worldUniqueUrls": 9,
+        "worldEncodedBytes": 512768,
+        "clsSupported": true,
+        "cls": 0,
+        "longTaskSupported": true,
+        "longTaskMs": 0,
+        "initialNavigationLcpMs": 116,
+        "sceneImageReadyAfterStartMs": 1231,
+        "navigationDOMContentLoadedMs": 36,
+        "twoFrameFeedbackSamples": [
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 31
+          },
+          {
+            "target": "answer",
+            "ms": 29
+          },
+          {
+            "target": "experience",
+            "ms": 29
+          },
+          {
+            "target": "experience",
+            "ms": 30
+          },
+          {
+            "target": "time",
+            "ms": 30
+          }
+        ],
+        "layoutOverflow": false
+      }
+    ],
+    "afterResourceBreakdown": [
+      {
+        "asset": "lake.webp",
+        "initiator": "img",
+        "encodedBytes": 273114,
+        "transferBytes": 273414
+      },
+      {
+        "asset": "chair.webp",
+        "initiator": "css",
+        "encodedBytes": 24108,
+        "transferBytes": 24408
+      },
+      {
+        "asset": "tent.webp",
+        "initiator": "css",
+        "encodedBytes": 24882,
+        "transferBytes": 25182
+      },
+      {
+        "asset": "led_lantern.webp",
+        "initiator": "css",
+        "encodedBytes": 40468,
+        "transferBytes": 40768
+      },
+      {
+        "asset": "trunk.webp",
+        "initiator": "img",
+        "encodedBytes": 25146,
+        "transferBytes": 25446
+      },
+      {
+        "asset": "pack.webp",
+        "initiator": "img",
+        "encodedBytes": 52212,
+        "transferBytes": 52512
+      },
+      {
+        "asset": "fire_pit.webp",
+        "initiator": "img",
+        "encodedBytes": 15148,
+        "transferBytes": 15448
+      },
+      {
+        "asset": "table.webp",
+        "initiator": "img",
+        "encodedBytes": 21612,
+        "transferBytes": 21912
+      },
+      {
+        "asset": "kettle.webp",
+        "initiator": "img",
+        "encodedBytes": 36078,
+        "transferBytes": 36378
+      }
+    ]
+  },
+  "webkitDeviceProfiles": [
+    {
+      "device": "iPhone SE",
+      "status": "PASS",
+      "sceneResourceBytes": 512768,
+      "sceneResourceCount": 9,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "touchSupport": 0,
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPhone 13",
+      "status": "PASS",
+      "sceneResourceBytes": 512768,
+      "sceneResourceCount": 9,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "touchSupport": 0,
+      "viewportWidth": 390,
+      "viewportHeight": 664,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPhone 13 landscape",
+      "status": "PASS",
+      "sceneResourceBytes": 512768,
+      "sceneResourceCount": 9,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "touchSupport": 0,
+      "viewportWidth": 750,
+      "viewportHeight": 342,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPad Mini",
+      "status": "PASS",
+      "sceneResourceBytes": 512768,
+      "sceneResourceCount": 9,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "touchSupport": 0,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "diagnosticStatePreserved": true
+    },
+    {
+      "device": "iPad Mini landscape",
+      "status": "PASS",
+      "sceneResourceBytes": 512768,
+      "sceneResourceCount": 9,
+      "layoutOverflow": false,
+      "sceneControlsClipped": false,
+      "touchSupport": 0,
+      "viewportWidth": 1024,
+      "viewportHeight": 768,
+      "diagnosticStatePreserved": true
+    }
+  ],
+  "firstVisit": [
+    {
+      "persona": "solo-daytrip-mobile",
+      "status": "PASS",
+      "steps": 7,
+      "finishedPlan": true,
+      "departureReadinessNotClaimed": true,
+      "disabledCoreSkip": false,
+      "noOverflow": true
+    },
+    {
+      "persona": "family-overnight-desktop",
+      "status": "PASS",
+      "steps": 7,
+      "finishedPlan": true,
+      "departureReadinessNotClaimed": true,
+      "disabledCoreSkip": true,
+      "noOverflow": true
+    }
+  ],
+  "planAndOfferComparison": {
+    "original": "0fb2b9829702813b6c40802ca7d728ce4cddfbe4",
+    "candidate": "6ac49c0da7c5e19b42f10dcb871af7e6da557f5a",
+    "catalogRef": "a644173a3a1c9c01ef3633800c701a20725a7683",
+    "catalogBlob": "1dfba9a70e67b1bf633d512ee3cf46f3045dc523",
+    "asOf": "2026-11-29T11:39:33Z",
+    "catalogCount": 17,
+    "profiles": [
+      {
+        "id": "solo-daytrip",
+        "gear": 2,
+        "checkedCategories": 10,
+        "canComplete": true
+      },
+      {
+        "id": "couple-overnight",
+        "gear": 18,
+        "checkedCategories": 10,
+        "canComplete": true
+      },
+      {
+        "id": "family-bbq",
+        "gear": 21,
+        "checkedCategories": 10,
+        "canComplete": true
+      },
+      {
+        "id": "family-no-fuel",
+        "gear": 18,
+        "checkedCategories": 10,
+        "canComplete": true
+      },
+      {
+        "id": "core-mat-skipped",
+        "gear": 8,
+        "checkedCategories": 10,
+        "canComplete": false
+      },
+      {
+        "id": "five-person",
+        "gear": 21,
+        "checkedCategories": 10,
+        "canComplete": true
+      }
+    ],
+    "identicalRecommendationSets": 240,
+    "nonemptyRecommendationSets": 180
+  },
+  "priorSprint14WebKit390": [
+    {
+      "commit": "cd27d84a156bddc2de9f1eace481554ad1d57c17",
+      "actionsRun": "44863360793",
+      "series": [
+        {
+          "engine": "webkit",
+          "width": 390,
+          "version": "before",
+          "twoFrameMs": [
+            209,
+            147
+          ],
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "version": "after",
+          "twoFrameMs": [
+            351,
+            335
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "commit": "9e4e912793276d7132075cab2ff2ed5184d154c0",
+      "actionsRun": "44863861951",
+      "series": [
+        {
+          "engine": "webkit",
+          "width": 390,
+          "version": "before",
+          "twoFrameMs": [
+            278,
+            188
+          ],
+          "errors": []
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "version": "after",
+          "twoFrameMs": [
+            591,
+            570
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "firstAttemptWebKit390": {
+    "commit": "32485387c39deb9676fd44cf656aab20d3d75fa3",
+    "actionsRun": "44901755917",
+    "job": 136838942390,
+    "completedWidths": [
+      320,
+      390
+    ],
+    "series": [
+      {
+        "engine": "webkit",
+        "width": 390,
+        "version": "before",
+        "twoFrameMs": [
+          145,
+          123
+        ],
+        "settledTaps": [
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 117
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 74
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 104
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 81
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 82
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 80
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 107
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 84
+          }
+        ],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "original"
+        },
+        "errors": []
+      },
+      {
+        "engine": "webkit",
+        "width": 390,
+        "version": "after",
+        "twoFrameMs": [
+          303,
+          289
+        ],
+        "settledTaps": [
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 79
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 76
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 75
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 73
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": true,
+            "ms": 82
+          },
+          {
+            "surface": "card",
+            "id": "coffee",
+            "selected": false,
+            "ms": 76
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 72
+          },
+          {
+            "surface": "card",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 74
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": true,
+            "ms": 87
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": false,
+            "ms": 74
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 71
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 90
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": true,
+            "ms": 81
+          },
+          {
+            "surface": "world",
+            "id": "coffee",
+            "selected": false,
+            "ms": 83
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": true,
+            "ms": 67
+          },
+          {
+            "surface": "world",
+            "id": "bonfire",
+            "selected": false,
+            "ms": 78
+          }
+        ],
+        "motionProfile": {
+          "cores": 4,
+          "quality": "normal"
+        },
+        "errors": []
+      }
+    ]
+  }
+}

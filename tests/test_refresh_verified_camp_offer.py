@@ -46,7 +46,7 @@ def payload(*,verified=None):
             "updatedAt":date.isoformat()}
 
 class LiveRenewal(unittest.TestCase):
-    def run_one(self,api=None,browser=None,at=NOW,catalog=None):
+    def run_one(self,api=None,browser=None,at=NOW,catalog=None,image_check=None):
         calls=[]
         def official(req):
             calls.append("api")
@@ -56,7 +56,7 @@ class LiveRenewal(unittest.TestCase):
             return browser if browser is not None else (URL,page())
         a,c,r=runner.refresh_snapshot({"products":[copy.deepcopy(AUDIT)]},
                 copy.deepcopy(catalog or payload()),EQUIPMENT,api_fetch=official,
-                browser_get=seller,now=at,run_id="12345")
+                browser_get=seller,now=at,run_id="12345",image_check=image_check)
         return a,c,r,calls
 
     def test_proven_exact_code_renews_price_and_timestamp_once(self):
@@ -74,6 +74,20 @@ class LiveRenewal(unittest.TestCase):
         self.assertEqual(p["reviewCount"],None)
         self.assertEqual(catalog["failedCategories"],["tent"])
         self.assertNotIn("sleeping_bag",catalog["failedCategories"])
+
+    def test_unreadable_exact_api_image_retires_offer_without_renewing_audit(self):
+        seen=[]
+        def reject(url, shop):
+            seen.append((url, shop))
+            return False
+        audits,catalog,report,calls=self.run_one(image_check=reject)
+        self.assertEqual(seen,[(LIVE["image"],"naturum-outdoor")])
+        self.assertEqual(calls,["api","browser"])
+        self.assertEqual(catalog["products"],[])
+        self.assertEqual(catalog["itemFailures"]["sleeping_bag:"+MODEL],"image_unverified")
+        self.assertEqual(audits["products"][0]["listingAuditedAt"],AUDIT["listingAuditedAt"])
+        self.assertEqual(report["result"],"retired")
+        self.assertFalse(report["publishedFreshnessChanged"])
 
     def test_upstream_429_retains_valid_last_proof_without_timestamp_change(self):
         _,catalog,report,calls=self.run_one(api={"error":"worker_unavailable","upstream_status":429})

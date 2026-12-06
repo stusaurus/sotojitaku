@@ -14,6 +14,7 @@ from pathlib import Path
 
 from acquire import ROOT
 import stage_camp_api_evidence as stage
+from camp_image import verify_renewal_image
 from refresh_verified_camp_offer import TARGETS as PRIMARY_TARGETS, refresh_snapshot, recent_original_proof, parse_time, valid_existing
 
 # Maximum three extra shared-Worker calls per run across all six candidates.
@@ -44,13 +45,30 @@ RECOVERY_GAPS = (
     ("tent", "2185614"),
     ("tent", "2000036439"),
 )
-ALLOWED_TARGETS = CANDIDATES + PRIORITY_GAPS + RECOVERY_GAPS
+# Previously audited fixed seller SKUs for the actual December fit gaps.
+# No current stock, price, or availability is implied by this list.
+FIT_GAPS = (
+    ("mat", "1124667"),       # 514 g; no-car weight ceiling is 1,500 g
+    ("cooler", "2244060"),    # 30 L
+    ("cooler", "2238145"),    # 35 L
+    ("cooler", "2000037321"), # 26 L
+)
+ALLOWED_TARGETS = CANDIDATES + PRIORITY_GAPS + RECOVERY_GAPS + FIT_GAPS
 MAX_EXTRA_API_CALLS = 3
 REQUIRED_ORIGINAL_AUDIT = (
     "audited", "bodyConfirmed", "fixedVariant", "available", "priceAudit",
 )
 
-def prioritize_recovery_targets(catalog, observed):
+def supply_renewals(audits, history):
+    # Only re-enroll the exact listing previously proven by the supply workflow.
+    verified = {(e["category"], e["model"], e["url"], e["itemCode"]) for e in history
+                if e.get("status") == "verified" and e.get("itemCode") and str(e.get("run", "")).isdigit()}
+    return tuple((a["category"], a["model"]) for a in audits["products"]
+                 if (a["category"], a["model"], a.get("itemUrl"), a.get("itemCode")) in verified
+                 and (a["category"], a["model"]) not in ALLOWED_TARGETS + PRIMARY_TARGETS)
+
+
+def prioritize_recovery_targets(catalog, observed, enrolled=()):
     """Protect aging live proof, then rotate historical gap probes fairly.
 
     Only existing allowlisted fixed-seller audit targets are returned. A
@@ -63,13 +81,16 @@ def prioritize_recovery_targets(catalog, observed):
     current = {(p.get("category"), p.get("model")): p
                for p in (catalog.get("products") or []) if isinstance(p, dict)}
     renew = []
-    for target in ALLOWED_TARGETS:
+    for target in (*enrolled, *ALLOWED_TARGETS):
         existing = current.get(target)
         if existing is None:
             continue
         stamp = parse_time(existing.get("verifiedAt"))
         if stamp is None or stamp > observed or observed - stamp >= timedelta(days=5):
             renew.append(target)
+
+    if enrolled:
+        renew.sort(key=lambda target: parse_time(current[target].get("verifiedAt")) or datetime.min.replace(tzinfo=timezone.utc))
 
     missing_gaps = [target for target in RECOVERY_GAPS if target not in current]
     if missing_gaps:
@@ -92,7 +113,9 @@ def prioritize_recovery_targets(catalog, observed):
         offer.get("category") for offer in current.values()
         if valid_existing(offer, observed)
     }
-    empty_category_probes = [target for target in ALLOWED_TARGETS
+    # Keep the established empty-category reservation independent of the
+    # new fit-only pool. FIT_GAPS has its own evidence-based priority below.
+    empty_category_probes = [target for target in CANDIDATES + PRIORITY_GAPS + RECOVERY_GAPS
                             if target not in current
                             and target[0] not in live_categories]
     # A genuine live snapshot with NO burner must try a burner seller even
@@ -129,18 +152,40 @@ def prioritize_recovery_targets(catalog, observed):
                 + renew[MAX_EXTRA_API_CALLS - 1:] + missing_gaps
                 + list(CANDIDATES) + list(PRIORITY_GAPS)
                 + list(RECOVERY_GAPS))
-    return tuple(dict.fromkeys(base))
+    # A category can have live listings yet fail the fit/choice audit.
+    # Keep burner and empty-category protection intact, plus the first two
+    # aging renewals. Use an existing slot for these real observed fit gaps.
+    live = [p for p in current.values() if valid_existing(p, observed)]
+    mats = [p for p in live if p.get("category") == "mat"
+            and isinstance(p.get("spec", {}).get("weight"), (int, float))]
+    coolers = [p for p in live if p.get("category") == "cooler"
+               and isinstance(p.get("spec", {}).get("capacity_l"), (int, float))]
+    missing_fit = []
+    if mats and not any(p["spec"]["weight"] <= 1500 for p in mats):
+        missing_fit.extend(target for target in FIT_GAPS if target[0] == "mat")
+    if coolers and len({p.get("family") or p.get("model") for p in coolers
+                        if p["spec"]["capacity_l"] >= 24}) < 2:
+        missing_fit.extend(target for target in FIT_GAPS if target[0] == "cooler")
+    missing_fit = [target for target in missing_fit
+                   if not valid_existing(current.get(target, {}), observed)]
+    if (missing_fit and not missing_burner
+            and not (len(renew) >= MAX_EXTRA_API_CALLS and empty_category_probes)):
+        gap = missing_fit[observed.date().toordinal() % len(missing_fit)]
+        protected = [target for target in renew if target != gap][:MAX_EXTRA_API_CALLS-1]
+        base = protected + [gap] + base
+    return tuple(dict.fromkeys(base + list(FIT_GAPS)))
 
 
 def refresh_extra(audits_doc, existing, equipment, *, primary_report,
                   api_fetch=None, browser_get=None, now=None, run_id="local",
-                  targets=CANDIDATES, skip_recent=False):
+                  targets=CANDIDATES, skip_recent=False, history=(), image_check=None):
     observed = now or datetime.now(timezone.utc)
     if observed.tzinfo is None:
         raise ValueError("observed_time_must_be_aware")
     observed = observed.astimezone(timezone.utc)
-    if (len(targets) > len(ALLOWED_TARGETS) or len(set(targets)) != len(targets)
-            or any(x not in ALLOWED_TARGETS or x in PRIMARY_TARGETS for x in targets)):
+    allowed = ALLOWED_TARGETS + supply_renewals(audits_doc, history)
+    if (len(targets) > len(allowed) or len(set(targets)) != len(targets)
+            or any(x not in allowed or x in PRIMARY_TARGETS for x in targets)):
         raise ValueError("unknown_or_duplicate_extra_seller")
     if (not isinstance(primary_report, dict)
             or primary_report.get("type") != "automatic_original_seller_proof_batch"
@@ -182,7 +227,7 @@ def refresh_extra(audits_doc, existing, equipment, *, primary_report,
             audits_doc, existing, report = refresh_snapshot(
                 audits_doc, existing, equipment, api_fetch=api_fetch,
                 browser_get=browser_get, now=observed, run_id=run_id,
-                target_category=category, target_model=model)
+                target_category=category, target_model=model, image_check=image_check)
             api_attempts += 1
             results.append(report)
             if report["apiStatus"] in stage.SHARED_FAILURE_STATUSES:
@@ -216,11 +261,14 @@ def main(root=ROOT):
     audits = json.loads(audits_path.read_text(encoding="utf-8"))
     catalog = json.loads(products_path.read_text(encoding="utf-8"))
     equipment = json.loads((root / "data/equipment.json").read_text(encoding="utf-8"))
+    history_path = root / "research/camp-supply/history.json"
+    history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else []
+    enrolled = supply_renewals(audits, history)
     new_audits, new_catalog, report = refresh_extra(
         audits, catalog, equipment, primary_report=primary,
         run_id=os.environ.get("GITHUB_RUN_ID", "local"),
         targets=prioritize_recovery_targets(
-            catalog, datetime.now(timezone.utc)), skip_recent=True)
+            catalog, datetime.now(timezone.utc), enrolled), skip_recent=True, history=history, image_check=verify_renewal_image)
     # The report never includes newly observed prices, HTML, seller cookies or tokens.
     dest = root / "reports/camp-additional-seller-refresh.json"
     dest.parent.mkdir(exist_ok=True)

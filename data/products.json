@@ -532,65 +532,6 @@
       "verificationMode": "sales_page_and_official_item_api"
     },
     {
-      "category": "mat",
-      "itemCode": "cross-one:10020252",
-      "model": "2000036153",
-      "query": "2000036153",
-      "family": "mat-2000036153",
-      "name": "Coleman キャンパーインフレーターマットハイピーク/シングル 2000036153",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 15238,
-      "spec": {
-        "length": 198,
-        "width": 68,
-        "weight": 2700
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-        "fields": {
-          "length": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "width": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.95,
-        "comfort": 0.98,
-        "portability": 0.3,
-        "value": 0.7,
-        "trust": 0.96
-      },
-      "traits": [
-        "comfort",
-        "easy"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-06T08:09:52.386684+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47626408308",
-      "itemUrl": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-      "specSummary": "約198×68cm / 約2.7kg。",
-      "identityTerms": [
-        "キャンパーインフレーターマットハイピーク",
-        "シングル",
-        "2000036153"
-      ],
-      "price": 15238,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u2doo.7cx6m858.g00u2doo.7cx6ne19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcross-one%2Fcsbf936d818e%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcross-one%2Fi%2F10020252%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-06T08:09:52.386684+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "table",
       "itemCode": "naturum-outdoor:10697876",
       "model": "2205816",
@@ -940,6 +881,180 @@
       "verifiedAt": "2026-12-06T08:12:25.185685+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "mat",
+      "brand": "THERM-A-REST",
+      "model": "30670",
+      "family": "thermarest-z-lite-sol-r",
+      "name": "サーマレスト Zライトソル レギュラー シルバー/レモン 30670",
+      "referencePrice": 11550,
+      "spec": {
+        "length": 183,
+        "width": 51,
+        "weight": 410
+      },
+      "specSummary": "レギュラー約183×51cm、約410g。折り畳み式の3シーズン用マット。寒冷期の適合は個別に確認。",
+      "identityTerms": [
+        "サーマレスト",
+        "ライトソル",
+        "30670"
+      ],
+      "traits": [
+        "compact"
+      ],
+      "scores": {
+        "fit": 0.84,
+        "beginner": 0.88,
+        "comfort": 0.58,
+        "portability": 0.94,
+        "value": 0.56,
+        "trust": 0.9
+      },
+      "query": "30670",
+      "itemUrl": "https://item.rakuten.co.jp/sportsx/30670/",
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sportsx/30670/",
+        "specification": "https://e-mot.co.jp/product/zlite-sol/",
+        "fields": {
+          "length": "https://e-mot.co.jp/product/zlite-sol/",
+          "width": "https://e-mot.co.jp/product/zlite-sol/",
+          "weight": "https://e-mot.co.jp/product/zlite-sol/"
+        }
+      },
+      "condition": "new",
+      "quantityPerListing": 1,
+      "itemCode": "sportsx:10038056",
+      "audited": true,
+      "bodyConfirmed": true,
+      "priceAudit": true,
+      "fixedVariant": true,
+      "available": true,
+      "listingAuditedAt": "2026-12-06T03:37:49.444237+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47604205936",
+      "price": 11550,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pzvfo.7cx6m4b8.g00pzvfo.7cx6nd67/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsportsx%2F30670%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsportsx%2Fi%2F10038056%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sportsx/cabinet/2026/05/30670_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-12-06T03:37:49.444237+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "cooler",
+      "brand": "LOGOS",
+      "model": "81670090",
+      "family": "logos-hyper-cooler-xl-81670090",
+      "name": "ロゴス ハイパー氷点下クーラー XL 81670090",
+      "referencePrice": 15400,
+      "spec": {
+        "capacity_l": 40,
+        "weight": 1950
+      },
+      "specSummary": "約40L、約1.95kg。折り畳み式。保冷剤は別売りで、保冷時間は使用条件による。",
+      "identityTerms": [
+        "ハイパー氷点下クーラー",
+        "XL",
+        "81670090"
+      ],
+      "traits": [
+        "comfort"
+      ],
+      "scores": {
+        "fit": 0.9,
+        "beginner": 0.82,
+        "comfort": 0.87,
+        "portability": 0.55,
+        "value": 0.57,
+        "trust": 0.9
+      },
+      "query": "81670090",
+      "itemUrl": "https://item.rakuten.co.jp/naturum/988374/",
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum/988374/",
+        "specification": "https://www.logos.ne.jp/products/info/952",
+        "fields": {
+          "capacity_l": "https://www.logos.ne.jp/products/info/952",
+          "weight": "https://www.logos.ne.jp/products/info/952"
+        }
+      },
+      "condition": "new",
+      "quantityPerListing": 1,
+      "itemCode": "naturum:15434865",
+      "audited": true,
+      "bodyConfirmed": true,
+      "priceAudit": true,
+      "fixedVariant": true,
+      "available": true,
+      "listingAuditedAt": "2026-12-06T03:37:49.444237+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47604205936",
+      "price": 14532,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pn5fo.7cx6m0ea.g00pn5fo.7cx6n596/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F988374%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum%2Fi%2F15434865%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum/cabinet/goods/009883/74_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-12-06T03:37:49.444237+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "cooler",
+      "itemCode": "naturum:18790072",
+      "model": "2244060",
+      "query": "2244060",
+      "family": "cooler-2244060",
+      "name": "Coleman デイリークーラー/30L アイス 2244060",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4290,
+      "spec": {
+        "capacity_l": 30,
+        "weight": 670
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum/10000034/",
+        "specification": "https://ec.coleman.co.jp/item/2244060.html",
+        "fields": {
+          "capacity_l": "https://ec.coleman.co.jp/item/2244060.html",
+          "weight": "https://ec.coleman.co.jp/item/2244060.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.98,
+        "comfort": 0.72,
+        "portability": 0.99,
+        "value": 0.99,
+        "trust": 0.96
+      },
+      "traits": [
+        "compact",
+        "value",
+        "easy"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-03T11:51:33.753654+00:00",
+      "listingAudit": "New merchant fixed SKU, stock and price independently verified with exact official Rakuten Item API and seller page; reviewed evidence artifact 15715512652, GitHub Actions run 47099920608. Original manufacturer specifications retained.",
+      "itemUrl": "https://item.rakuten.co.jp/naturum/10000034/",
+      "specSummary": "容量約30L / 約670g / 折りたたみ可能。家族分を軽く運びたい時のソフトクーラー。",
+      "identityTerms": [
+        "デイリークーラー",
+        "30L",
+        "2244060"
+      ],
+      "price": 4290,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00pn5fo.7cx6m0ea.g00pn5fo.7cx6n596/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum%2F10000034%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum%2Fi%2F18790072%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum/cabinet/goods/100000/34_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-03T11:51:33.753654+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "ok",
@@ -974,14 +1089,14 @@
     "led_lantern:2000037352": "not_reverified",
     "hot_sandwich_maker:UG-3086": "not_reverified",
     "table:2205811": "not_reverified",
-    "cooler:2244060": "not_reverified",
     "cooler:2238145": "not_reverified",
     "led_lantern:2218364": "exact_item_not_found",
     "fire_pit:ST-032RS": "rate_limited",
     "tent:2000038429": "exact_item_not_found",
     "tent:2185614": "exact_item_not_found",
     "fire_pit:2000037404": "seller_page_conditions_unverified",
-    "burner:ST-340": "exact_item_not_found"
+    "burner:ST-340": "exact_item_not_found",
+    "mat:2000036153": "image_unverified"
   },
   "updatedAt": "2026-12-06T08:12:25.185685+00:00"
 }
