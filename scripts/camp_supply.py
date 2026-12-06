@@ -21,6 +21,7 @@ from refresh_worker import identity_gate, parse_listing
 from stage_camp_api_evidence import MAX_QUERIES, SHARED_FAILURE_STATUSES, canonical_item_url, request_exact, validate_candidate
 
 RESEARCH = ROOT / "research/camp-supply"
+PREFLIGHT_VERSION = 2
 SELLER_LIMIT = 3
 FOCUS = ("mat", "fire_pit", "cooler")
 TTL = timedelta(days=7)
@@ -56,7 +57,7 @@ def image_path(url, shop):
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.username or parts.password or parts.port:
         return None
-    prefixes = {"tshop.r10s.jp": "/" + shop + "/", "image.rakuten.co.jp": "/" + shop + "/",
+    prefixes = {"tshop.r10s.jp": "/" + shop + "/", "shop.r10s.jp": "/" + shop + "/", "image.rakuten.co.jp": "/" + shop + "/",
                 "thumbnail.image.rakuten.co.jp": "/@0_mall/" + shop + "/"}
     prefix = prefixes.get(parts.netloc)
     if prefix and parts.path.startswith(prefix):
@@ -66,10 +67,20 @@ def image_path(url, shop):
     return None
 
 
+def same_image(source, destination):
+    parts = urlsplit(source)
+    segments = parts.path.strip("/").split("/")
+    if len(segments) < 2:
+        return False
+    shop = segments[1] if segments[0] == "@0_mall" else segments[0]
+    expected = image_path(source, shop)
+    return bool(expected and image_path(destination, shop) == expected)
+
+
 def image_loads(url):
     from PIL import Image
     with urlopen(url, timeout=15) as response:
-        if response.geturl() != url:
+        if not same_image(url, response.geturl()):
             return False
         raw = response.read(5_000_001)
     if len(raw) > 5_000_000:
@@ -178,9 +189,10 @@ def run(queue, audits, catalog, equipment, events, now, persist, *, fetch=reques
             break
         key = (audit["model"],audit["itemUrl"])
         old = last.get(key)
-        if old and now - parse_time(old["at"]) < cooldown(old["status"]):
+        fixed_image_check = old and old["status"] == "seller_image_unverified" and old.get("preflightVersion", 1) < 2
+        if old and not fixed_image_check and now - parse_time(old["at"]) < cooldown(old["status"]):
             continue
-        base = {"at":now.isoformat(),"category":audit["category"],"model":key[0],"url":key[1]}
+        base = {"preflightVersion":PREFLIGHT_VERSION,"at":now.isoformat(),"category":audit["category"],"model":key[0],"url":key[1]}
         def record(status):
             event = {**base,"status":status}
             events.append(event)
@@ -257,7 +269,7 @@ def main():
         revised, snapshot, report = run(queue,audits,catalog,equipment,events,now,
             lambda rows:save(history,rows),run_id=run_id)
         save(history, events)
-        save(dest/"result.json", {**report,"at":now.isoformat(),"runId":run_id})
+        save(dest/"result.json", {**report,"at":now.isoformat(),"runId":run_id,"preflightVersion":PREFLIGHT_VERSION})
         if report["added"]:
             save(dest/"audited-products.json",revised)
             save(dest/"products.json",snapshot)

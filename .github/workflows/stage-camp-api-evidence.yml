@@ -24,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: sotojitaku-products
+  group: ${{ github.event_name == 'pull_request' && format('camp-stage-offline-{0}', github.event.pull_request.number) || 'sotojitaku-products' }}
   cancel-in-progress: false
 jobs:
   verify-and-stage:
@@ -87,6 +87,14 @@ jobs:
           path = Path("research/camp-supply/last-pass.json")
           now = datetime.now(timezone.utc)
           due = not path.exists() or now - datetime.fromisoformat(json.loads(path.read_text())["at"]) >= timedelta(days=1)
+          # A completed zero-call pass affected solely by the fixed CDN check may use its untouched allowance.
+          prior = Path("research/camp-supply/last-result.json")
+          if not due and prior.exists():
+              result = json.loads(prior.read_text())
+              reservation = json.loads(path.read_text())
+              due = (reservation["run"] == result.get("runId") and result.get("preflightVersion", 1) < 2
+                     and result.get("exactCalls") == 0 and bool(result.get("results"))
+                     and all(r["status"] == "seller_image_unverified" for r in result["results"]))
           if due:
               path.write_text(json.dumps({"at":now.isoformat(),"run":os.environ["GITHUB_RUN_ID"]})+"\n")
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:

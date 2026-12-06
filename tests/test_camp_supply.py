@@ -53,6 +53,13 @@ class Supply(unittest.TestCase):
         self.setUp()
         self.live["image"]=self.photo.replace("m.jpg","another.jpg")
         self.assertEqual(self.run_pass()[2]["added"],[])
+    def test_image_cdn_redirect_must_preserve_shop_and_exact_asset(self):
+        original="https://tshop.r10s.jp/sportsx/cabinet/m.jpg"
+        self.assertTrue(s.same_image(original,original.replace("tshop.","shop.")))
+        self.assertTrue(s.same_image(original,self.photo))
+        for wrong in [self.photo.replace("sportsx","other"),self.photo.replace("m.jpg","other.jpg"),
+                      self.photo.replace("thumbnail.image.rakuten.co.jp","example.com")]:
+            self.assertFalse(s.same_image(original,wrong))
     def test_shared_failures_and_interrupted_reservations_survive_runs(self):
         self.run_pass(fetch=lambda _:{"error":"down","worker_status":429})
         self.assertEqual(self.run_pass(queue=self.queue)[2]["stop"],"shared_cooldown")
