@@ -461,6 +461,42 @@ class GapRecoveryPriority(unittest.TestCase):
                          "Try independent audited seller after the first expired burner")
         self.assertEqual(len(result), len(set(result)))
 
+    def test_fit_gap_pool_has_historical_exact_seller_evidence(self):
+        audits = json.loads((ROOT / "data/audited-products.json").read_text(encoding="utf-8"))
+        by_key = {(p["category"], p["model"]): p for p in audits["products"]}
+        for target in recovery.FIT_GAPS:
+            p = by_key[target]
+            self.assertTrue(all(p.get(k) is True for k in recovery.REQUIRED_ORIGINAL_AUDIT))
+            self.assertTrue(p.get("itemCode") and p.get("itemUrl"))
+            self.assertTrue(p.get("evidence", {}).get("listing"))
+            self.assertEqual(p.get("condition"), "new")
+            self.assertEqual(p.get("quantityPerListing"), 1)
+        self.assertEqual(recovery.MAX_EXTRA_API_CALLS, 3)
+
+    def test_nonempty_but_unfit_mat_and_single_family_cooler_get_bounded_probe(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        rows = [{"category": c, "model": m,
+                 "verifiedAt": (now-timedelta(days=5)).isoformat()}
+                for c,m in recovery.CANDIDATES[:2]]
+        rows += [
+            {"category":"mat","model":"2000036153","verifiedAt":now.isoformat(),
+             "spec":{"weight":2700}},
+            {"category":"cooler","model":"2238149","verifiedAt":now.isoformat(),
+             "spec":{"capacity_l":25}},
+        ]
+        catalog = {"products":rows}
+        before = copy.deepcopy(catalog)
+        order = recovery.prioritize_recovery_targets(catalog, now)
+        self.assertEqual(order[:2], recovery.CANDIDATES[:2])
+        self.assertIn(order[2], recovery.FIT_GAPS)
+        self.assertEqual(set(order), set(recovery.ALLOWED_TARGETS))
+        self.assertEqual(catalog,before)
+        probes = {recovery.prioritize_recovery_targets(catalog, now+timedelta(days=i))[2]
+                  for i in range(2)}
+        # Check rotation without assuming that expired aging offers remain protected.
+        self.assertTrue(all(p in recovery.FIT_GAPS for p in probes))
+        self.assertEqual(len(probes), 2)
+
     def test_no_unapproved_or_stale_offer_becomes_published_during_planning(self):
         order = recovery.prioritize_recovery_targets({"products": []}, NOW)
         self.assertNotIn(("burner", "ST-310"), order)

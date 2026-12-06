@@ -1,0 +1,987 @@
+{
+  "baseline": "8e8c62d775f98f896e0643e3bff2793ca430e6ec",
+  "implementation": "56637f806c5872aebc56d82a2458de00bf3ebe2a",
+  "catalogSource": "bdc80d529f12664f0481eee1f439f3b6ba2a423a",
+  "staticLakeComparison": {
+    "shore-1440-before-evening.png": 0.0,
+    "shore-390-before-evening.png": 0.0,
+    "shore-1440-before-morning.png": 0.0,
+    "shore-390-before-night.png": 0.0,
+    "shore-1440-before-night.png": 0.0,
+    "shore-390-before-morning.png": 0.0
+  },
+  "browsers": {
+    "chromium": {
+      "before": [
+        {
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "width": 320,
+          "height": 700,
+          "revision": "before",
+          "started": "2026-12-04T08:13:39.363Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion"
+          ],
+          "nativeOffers": 0,
+          "firstPriceY": 704,
+          "firstPurchaseY": 1051,
+          "purchaseVisible": false,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "ended": "2026-12-04T08:13:42.337Z"
+        },
+        {
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "width": 390,
+          "height": 844,
+          "revision": "before",
+          "started": "2026-12-04T08:13:47.548Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion"
+          ],
+          "nativeOffers": 0,
+          "firstPriceY": 669,
+          "firstPurchaseY": 1016,
+          "purchaseVisible": false,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "ended": "2026-12-04T08:13:50.067Z"
+        },
+        {
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "width": 1440,
+          "height": 900,
+          "revision": "before",
+          "started": "2026-12-04T08:13:55.033Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion"
+          ],
+          "nativeOffers": 0,
+          "firstPriceY": 546,
+          "firstPurchaseY": 849,
+          "purchaseVisible": false,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "ended": "2026-12-04T08:13:57.813Z"
+        }
+      ],
+      "results": [
+        {
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "width": 320,
+          "height": 700,
+          "revision": "after",
+          "started": "2026-12-04T23:00:06.968Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion",
+            "in-scene season/transport, gear-to-shop round trip, same code and safe seller destination, full photo/compare, preferences, save/restore, single GA event per affiliate action, category reload/return, all 10 categories and photo failure"
+          ],
+          "firstPriceY": 515,
+          "firstPurchaseY": 561,
+          "purchaseVisible": true,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "offers": [
+            {
+              "name": "Coleman ツーリングドーム/ST 2000038141",
+              "itemCode": "sports-bazaar:10314223",
+              "itemUrl": "https://item.rakuten.co.jp/sports-bazaar/s-40coleman-2000038141/",
+              "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
+              "price": 15720
+            },
+            {
+              "name": "Coleman タフドーム VI/3025 2206745",
+              "itemCode": "naturum-outdoor:10712574",
+              "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+              "verifiedAt": "2026-12-04T01:27:43.766574+00:00",
+              "price": 37680
+            },
+            {
+              "name": "Coleman タフドームエアー/3025+ 2000039087",
+              "itemCode": "naturum:18699395",
+              "itemUrl": "https://item.rakuten.co.jp/naturum/9946265/",
+              "verifiedAt": "2026-12-04T01:29:52.187799+00:00",
+              "price": 54780
+            }
+          ],
+          "chosen": "naturum:18699395",
+          "categories": {
+            "tent": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "sleeping_bag": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "mat": {
+              "count": 1,
+              "missingPhotos": 1
+            },
+            "chair": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "table": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "led_lantern": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "burner": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "cooler": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "fire_pit": {
+              "count": 0,
+              "missingPhotos": 0
+            },
+            "hot_sandwich_maker": {
+              "count": 1,
+              "missingPhotos": 0
+            }
+          },
+          "ended": "2026-12-04T23:00:11.864Z"
+        },
+        {
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "width": 390,
+          "height": 844,
+          "revision": "after",
+          "started": "2026-12-04T23:00:11.891Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion",
+            "in-scene season/transport, gear-to-shop round trip, same code and safe seller destination, full photo/compare, preferences, save/restore, single GA event per affiliate action, category reload/return, all 10 categories and photo failure"
+          ],
+          "firstPriceY": 530,
+          "firstPurchaseY": 576,
+          "purchaseVisible": true,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "offers": [
+            {
+              "name": "Coleman ツーリングドーム/ST 2000038141",
+              "itemCode": "sports-bazaar:10314223",
+              "itemUrl": "https://item.rakuten.co.jp/sports-bazaar/s-40coleman-2000038141/",
+              "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
+              "price": 15720
+            },
+            {
+              "name": "Coleman タフドーム VI/3025 2206745",
+              "itemCode": "naturum-outdoor:10712574",
+              "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+              "verifiedAt": "2026-12-04T01:27:43.766574+00:00",
+              "price": 37680
+            },
+            {
+              "name": "Coleman タフドームエアー/3025+ 2000039087",
+              "itemCode": "naturum:18699395",
+              "itemUrl": "https://item.rakuten.co.jp/naturum/9946265/",
+              "verifiedAt": "2026-12-04T01:29:52.187799+00:00",
+              "price": 54780
+            }
+          ],
+          "chosen": "naturum:18699395",
+          "categories": {
+            "tent": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "sleeping_bag": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "mat": {
+              "count": 1,
+              "missingPhotos": 1
+            },
+            "chair": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "table": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "led_lantern": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "burner": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "cooler": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "fire_pit": {
+              "count": 0,
+              "missingPhotos": 0
+            },
+            "hot_sandwich_maker": {
+              "count": 1,
+              "missingPhotos": 0
+            }
+          },
+          "ended": "2026-12-04T23:00:16.648Z"
+        },
+        {
+          "engine": "chromium",
+          "version": "151.0.7922.34",
+          "width": 1440,
+          "height": 900,
+          "revision": "after",
+          "started": "2026-12-04T23:00:16.670Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion",
+            "in-scene season/transport, gear-to-shop round trip, same code and safe seller destination, full photo/compare, preferences, save/restore, single GA event per affiliate action, category reload/return, all 10 categories and photo failure"
+          ],
+          "firstPriceY": 431,
+          "firstPurchaseY": 485,
+          "purchaseVisible": true,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "offers": [
+            {
+              "name": "Coleman ツーリングドーム/ST 2000038141",
+              "itemCode": "sports-bazaar:10314223",
+              "itemUrl": "https://item.rakuten.co.jp/sports-bazaar/s-40coleman-2000038141/",
+              "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
+              "price": 15720
+            },
+            {
+              "name": "Coleman タフドーム VI/3025 2206745",
+              "itemCode": "naturum-outdoor:10712574",
+              "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+              "verifiedAt": "2026-12-04T01:27:43.766574+00:00",
+              "price": 37680
+            },
+            {
+              "name": "Coleman タフドームエアー/3025+ 2000039087",
+              "itemCode": "naturum:18699395",
+              "itemUrl": "https://item.rakuten.co.jp/naturum/9946265/",
+              "verifiedAt": "2026-12-04T01:29:52.187799+00:00",
+              "price": 54780
+            }
+          ],
+          "chosen": "naturum:18699395",
+          "categories": {
+            "tent": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "sleeping_bag": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "mat": {
+              "count": 1,
+              "missingPhotos": 1
+            },
+            "chair": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "table": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "led_lantern": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "burner": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "cooler": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "fire_pit": {
+              "count": 0,
+              "missingPhotos": 0
+            },
+            "hot_sandwich_maker": {
+              "count": 1,
+              "missingPhotos": 0
+            }
+          },
+          "ended": "2026-12-04T23:00:22.434Z"
+        }
+      ],
+      "supplemental": [
+        "expired preview recovers current official snapshot",
+        "expired snapshot + offline official source has zero purchase controls",
+        "five people have zero eligible offers"
+      ]
+    },
+    "webkit": {
+      "before": [
+        {
+          "engine": "webkit",
+          "version": "26.5",
+          "width": 320,
+          "height": 700,
+          "revision": "before",
+          "started": "2026-12-04T08:14:03.597Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion"
+          ],
+          "nativeOffers": 0,
+          "firstPriceY": 703,
+          "firstPurchaseY": 1050,
+          "purchaseVisible": false,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "ended": "2026-12-04T08:14:07.362Z"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.5",
+          "width": 390,
+          "height": 844,
+          "revision": "before",
+          "started": "2026-12-04T08:14:13.926Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion"
+          ],
+          "nativeOffers": 0,
+          "firstPriceY": 669,
+          "firstPurchaseY": 1016,
+          "purchaseVisible": false,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "ended": "2026-12-04T08:14:17.503Z"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.5",
+          "width": 1440,
+          "height": 900,
+          "revision": "before",
+          "started": "2026-12-04T08:14:23.954Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion"
+          ],
+          "nativeOffers": 0,
+          "firstPriceY": 546,
+          "firstPurchaseY": 849,
+          "purchaseVisible": false,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "ended": "2026-12-04T08:14:27.667Z"
+        }
+      ],
+      "results": [
+        {
+          "engine": "webkit",
+          "version": "26.5",
+          "width": 320,
+          "height": 700,
+          "revision": "after",
+          "started": "2026-12-04T23:00:23.311Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion",
+            "in-scene season/transport, gear-to-shop round trip, same code and safe seller destination, full photo/compare, preferences, save/restore, single GA event per affiliate action, category reload/return, all 10 categories and photo failure"
+          ],
+          "firstPriceY": 515,
+          "firstPurchaseY": 561,
+          "purchaseVisible": true,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "offers": [
+            {
+              "name": "Coleman ツーリングドーム/ST 2000038141",
+              "itemCode": "sports-bazaar:10314223",
+              "itemUrl": "https://item.rakuten.co.jp/sports-bazaar/s-40coleman-2000038141/",
+              "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
+              "price": 15720
+            },
+            {
+              "name": "Coleman タフドーム VI/3025 2206745",
+              "itemCode": "naturum-outdoor:10712574",
+              "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+              "verifiedAt": "2026-12-04T01:27:43.766574+00:00",
+              "price": 37680
+            },
+            {
+              "name": "Coleman タフドームエアー/3025+ 2000039087",
+              "itemCode": "naturum:18699395",
+              "itemUrl": "https://item.rakuten.co.jp/naturum/9946265/",
+              "verifiedAt": "2026-12-04T01:29:52.187799+00:00",
+              "price": 54780
+            }
+          ],
+          "chosen": "naturum:18699395",
+          "categories": {
+            "tent": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "sleeping_bag": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "mat": {
+              "count": 1,
+              "missingPhotos": 1
+            },
+            "chair": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "table": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "led_lantern": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "burner": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "cooler": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "fire_pit": {
+              "count": 0,
+              "missingPhotos": 0
+            },
+            "hot_sandwich_maker": {
+              "count": 1,
+              "missingPhotos": 0
+            }
+          },
+          "ended": "2026-12-04T23:00:30.117Z"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.5",
+          "width": 390,
+          "height": 844,
+          "revision": "after",
+          "started": "2026-12-04T23:00:30.400Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion",
+            "in-scene season/transport, gear-to-shop round trip, same code and safe seller destination, full photo/compare, preferences, save/restore, single GA event per affiliate action, category reload/return, all 10 categories and photo failure"
+          ],
+          "firstPriceY": 530,
+          "firstPurchaseY": 576,
+          "purchaseVisible": true,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "offers": [
+            {
+              "name": "Coleman ツーリングドーム/ST 2000038141",
+              "itemCode": "sports-bazaar:10314223",
+              "itemUrl": "https://item.rakuten.co.jp/sports-bazaar/s-40coleman-2000038141/",
+              "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
+              "price": 15720
+            },
+            {
+              "name": "Coleman タフドーム VI/3025 2206745",
+              "itemCode": "naturum-outdoor:10712574",
+              "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+              "verifiedAt": "2026-12-04T01:27:43.766574+00:00",
+              "price": 37680
+            },
+            {
+              "name": "Coleman タフドームエアー/3025+ 2000039087",
+              "itemCode": "naturum:18699395",
+              "itemUrl": "https://item.rakuten.co.jp/naturum/9946265/",
+              "verifiedAt": "2026-12-04T01:29:52.187799+00:00",
+              "price": 54780
+            }
+          ],
+          "chosen": "naturum:18699395",
+          "categories": {
+            "tent": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "sleeping_bag": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "mat": {
+              "count": 1,
+              "missingPhotos": 1
+            },
+            "chair": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "table": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "led_lantern": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "burner": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "cooler": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "fire_pit": {
+              "count": 0,
+              "missingPhotos": 0
+            },
+            "hot_sandwich_maker": {
+              "count": 1,
+              "missingPhotos": 0
+            }
+          },
+          "ended": "2026-12-04T23:00:36.908Z"
+        },
+        {
+          "engine": "webkit",
+          "version": "26.5",
+          "width": 1440,
+          "height": 900,
+          "revision": "after",
+          "started": "2026-12-04T23:00:37.163Z",
+          "checks": [
+            "7-step diagnosis, ownership, recipe-to-gear, essential gear block/recovery, budget and completion",
+            "in-scene season/transport, gear-to-shop round trip, same code and safe seller destination, full photo/compare, preferences, save/restore, single GA event per affiliate action, category reload/return, all 10 categories and photo failure"
+          ],
+          "firstPriceY": 431,
+          "firstPurchaseY": 485,
+          "purchaseVisible": true,
+          "photo": {
+            "width": 600,
+            "height": 600
+          },
+          "codes": [
+            "sports-bazaar:10314223",
+            "naturum-outdoor:10712574",
+            "naturum:18699395"
+          ],
+          "offers": [
+            {
+              "name": "Coleman ツーリングドーム/ST 2000038141",
+              "itemCode": "sports-bazaar:10314223",
+              "itemUrl": "https://item.rakuten.co.jp/sports-bazaar/s-40coleman-2000038141/",
+              "verifiedAt": "2026-12-01T16:38:39.627509+00:00",
+              "price": 15720
+            },
+            {
+              "name": "Coleman タフドーム VI/3025 2206745",
+              "itemCode": "naturum-outdoor:10712574",
+              "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454294/",
+              "verifiedAt": "2026-12-04T01:27:43.766574+00:00",
+              "price": 37680
+            },
+            {
+              "name": "Coleman タフドームエアー/3025+ 2000039087",
+              "itemCode": "naturum:18699395",
+              "itemUrl": "https://item.rakuten.co.jp/naturum/9946265/",
+              "verifiedAt": "2026-12-04T01:29:52.187799+00:00",
+              "price": 54780
+            }
+          ],
+          "chosen": "naturum:18699395",
+          "categories": {
+            "tent": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "sleeping_bag": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "mat": {
+              "count": 1,
+              "missingPhotos": 1
+            },
+            "chair": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "table": {
+              "count": 3,
+              "missingPhotos": 0
+            },
+            "led_lantern": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "burner": {
+              "count": 2,
+              "missingPhotos": 0
+            },
+            "cooler": {
+              "count": 1,
+              "missingPhotos": 0
+            },
+            "fire_pit": {
+              "count": 0,
+              "missingPhotos": 0
+            },
+            "hot_sandwich_maker": {
+              "count": 1,
+              "missingPhotos": 0
+            }
+          },
+          "ended": "2026-12-04T23:00:43.877Z"
+        }
+      ],
+      "supplemental": [
+        "expired preview recovers current official snapshot",
+        "expired snapshot + offline official source has zero purchase controls",
+        "five people have zero eligible offers"
+      ]
+    }
+  },
+  "response": {
+    "checkpoint": {
+      "morning": {
+        "390": {
+          "p95": 220,
+          "samplesMs": [
+            233,
+            220,
+            192,
+            176,
+            155,
+            139,
+            80,
+            63,
+            85,
+            82,
+            90,
+            86,
+            89,
+            105,
+            101,
+            96,
+            75,
+            75,
+            65,
+            80
+          ]
+        },
+        "1440": {
+          "p95": 682,
+          "samplesMs": [
+            699,
+            682,
+            92,
+            95,
+            178,
+            157,
+            111,
+            94,
+            175,
+            162,
+            103,
+            86,
+            171,
+            153,
+            119,
+            106,
+            199,
+            185,
+            127,
+            107
+          ]
+        }
+      },
+      "night": {
+        "390": {
+          "p95": 121,
+          "samplesMs": [
+            86,
+            67,
+            115,
+            96,
+            121,
+            103,
+            115,
+            100,
+            109,
+            96,
+            106,
+            139,
+            112,
+            93,
+            110,
+            94,
+            111,
+            93,
+            119,
+            98
+          ]
+        },
+        "1440": {
+          "p95": 138,
+          "samplesMs": [
+            107,
+            94,
+            129,
+            112,
+            134,
+            121,
+            98,
+            83,
+            138,
+            159,
+            126,
+            109,
+            138,
+            121,
+            128,
+            108,
+            123,
+            109,
+            123,
+            110
+          ]
+        }
+      }
+    },
+    "final": {
+      "morning": {
+        "390": {
+          "p95": 126,
+          "samplesMs": [
+            118,
+            103,
+            77,
+            107,
+            96,
+            74,
+            81,
+            64,
+            97,
+            121,
+            96,
+            91,
+            126,
+            121,
+            136,
+            106,
+            111,
+            97,
+            99,
+            87
+          ]
+        },
+        "1440": {
+          "p95": 120,
+          "samplesMs": [
+            111,
+            97,
+            102,
+            86,
+            113,
+            117,
+            101,
+            114,
+            108,
+            115,
+            120,
+            105,
+            102,
+            86,
+            104,
+            115,
+            96,
+            84,
+            126,
+            105
+          ]
+        }
+      },
+      "night": {
+        "390": {
+          "p95": 155,
+          "samplesMs": [
+            155,
+            165,
+            134,
+            117,
+            110,
+            120,
+            99,
+            126,
+            115,
+            98,
+            108,
+            93,
+            98,
+            83,
+            132,
+            117,
+            108,
+            93,
+            109,
+            107
+          ]
+        },
+        "1440": {
+          "p95": 171,
+          "samplesMs": [
+            122,
+            106,
+            114,
+            118,
+            166,
+            152,
+            171,
+            176,
+            106,
+            153,
+            127,
+            110,
+            115,
+            99,
+            105,
+            114,
+            104,
+            88,
+            80,
+            111
+          ]
+        }
+      }
+    }
+  },
+  "regression": {
+    "baseline": {
+      "tests": 205,
+      "pass": 199,
+      "fail": 6,
+      "failedNames": [
+        "CAR STAY coverage report enumerates every vehicle configuration without enforcing inventory coverage",
+        "live audited catalog has safe exact links and each listing fits a compatible baseline profile",
+        "real catalog covers core profiles and preference choices",
+        "family tent preference choices produce distinct top picks",
+        "family gear has multiple genuinely eligible purchase choices",
+        "all CAMP categories keep meaningful preference diversity"
+      ]
+    },
+    "final": {
+      "tests": 205,
+      "pass": 200,
+      "fail": 5,
+      "failedNames": [
+        "CAR STAY coverage report enumerates every vehicle configuration without enforcing inventory coverage",
+        "real catalog covers core profiles and preference choices",
+        "family tent preference choices produce distinct top picks",
+        "family gear has multiple genuinely eligible purchase choices",
+        "all CAMP categories keep meaningful preference diversity"
+      ]
+    },
+    "browserExitCodes": {
+      "shopping": 0,
+      "perf-chromium": 0,
+      "devices": 0,
+      "world-chromium": 0,
+      "placement-chromium": 0,
+      "world-webkit": 0,
+      "placement-webkit": 0,
+      "first-visit": 0,
+      "buy-less": 0
+    },
+    "python": "Ran 330 tests in 25.701s",
+    "sceneTransferBytes": 518614
+  }
+}
