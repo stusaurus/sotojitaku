@@ -6,12 +6,16 @@ on:
       - 'tests/test_stage_camp_api_evidence.py'
       - '.github/workflows/stage-camp-api-evidence.yml'
   push:
-    branches: [main]
+    branches: [main, feat/camp-supply-coverage-20261206]
     paths:
       - 'scripts/stage_camp_api_evidence.py'
       - '.github/workflows/stage-camp-api-evidence.yml'
   workflow_dispatch:
     inputs:
+      supply:
+        description: 'Run the seller-first supply queue on its Draft branch using the same two-request allowance'
+        type: boolean
+        default: false
       offset:
         description: "Number of distinct CAMP categories to skip (0, 2, 4, 6 or 8)"
         type: number
@@ -20,10 +24,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: camp-api-evidence-${{ github.ref }}
-  cancel-in-progress: true
+  group: sotojitaku-products
+  cancel-in-progress: false
 jobs:
   verify-and-stage:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && !inputs.supply)
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -44,3 +49,77 @@ jobs:
           path: reports/camp-api-evidence-candidates.json
           if-no-files-found: error
           retention-days: 14
+
+  supply:
+    if: >-
+      startsWith(github.ref, 'refs/heads/feat/camp-supply-') &&
+      ((github.event_name == 'workflow_dispatch' && inputs.supply) ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[run-supply]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install Pillow
+      - name: Verify supply gates before any network requests
+        run: |
+          python -m unittest discover -s tests -p 'test_camp_supply.py' -v
+          node --test tests/camp-supply.test.mjs
+      - name: Reserve this branch's daily research pass before spending shared calls
+        id: reserve
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PYTHON'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          path = Path("research/camp-supply/last-pass.json")
+          now = datetime.now(timezone.utc)
+          due = not path.exists() or now - datetime.fromisoformat(json.loads(path.read_text())["at"]) >= timedelta(days=1)
+          if due:
+              path.write_text(json.dumps({"at":now.isoformat(),"run":os.environ["GITHUB_RUN_ID"]})+"\n")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("due="+str(due).lower(),file=out)
+          PYTHON
+          if ! git diff --quiet || test -n "$(git ls-files --others --exclude-standard research/camp-supply/last-pass.json)"; then
+            git add research/camp-supply/last-pass.json
+            git commit -m 'Reserve bounded CAMP supply evidence pass'
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
+      - name: Check normal seller pages, then at most two official exact offers
+        if: steps.reserve.outputs.due == 'true'
+        run: python scripts/camp_supply.py
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.reserve.outputs.due == 'true'
+        with:
+          name: camp-supply-review
+          path: reports/camp-supply/*.json
+          retention-days: 14
+      - name: Save the failure ledger and tested offers only on this Draft branch
+        if: steps.reserve.outputs.due == 'true'
+        run: |
+          cp reports/camp-supply/history.json research/camp-supply/history.json
+          cp reports/camp-supply/result.json research/camp-supply/last-result.json
+          git add research/camp-supply
+          git commit -m 'Record independent CAMP seller and API outcomes'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          if test -f reports/camp-supply/products.json; then
+            cp reports/camp-supply/{audited-products,products}.json data/
+            node --test tests/verified-camp-snapshot.test.mjs
+            node --test --test-name-pattern='^live audited catalog has safe exact links and each listing fits a compatible baseline profile$' tests/engine.test.mjs
+            npm run check
+            git add data/audited-products.json data/products.json
+            git commit -m 'Register independently proven CAMP offers in the Draft catalog'
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
