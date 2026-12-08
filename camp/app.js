@@ -1,4 +1,4 @@
-import {DEFAULT,plan,readiness,costs,adjust,desired,schedule,totalPeople,validateStored,selectedRecipes,gearDecision,purchaseDecisionSummary} from '../engine.js?v=7d08d37eb29c';
+import {DEFAULT,EXTRA,plan,readiness,costs,adjust,desired,schedule,totalPeople,validateStored,selectedRecipes,gearDecision,purchaseDecisionSummary} from '../engine.js?v=7d08d37eb29c';
 import {recommend,defaultPreference,reject} from '../products.js?v=ac251aea4046';
 import {createCAMPVisitGate} from './funnel-metrics.js?v=20261106';
 import {renderCampStudioScene,updateQuestionScene,syncMobileWorldFeedback,observeCampScene} from './scene-studio.js?v=82b2f1ed6b59';
@@ -21,7 +21,26 @@ window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window
 if(operator&&window.parent!==window&&window.PerformanceObserver){new PerformanceObserver(list=>{for(const entry of list.getEntries())if(/google-analytics\.com\/g\/collect/.test(entry.name))window.parent.postMessage({type:'sotojitaku-test-event',event:'ga4_network_request',params:{endpoint:entry.name.split('?')[0],status:entry.responseStatus||'cross_origin',duration:Math.round(entry.duration)}},location.origin);}).observe({type:'resource',buffered:true});}
 if(!document.querySelector('script[src*="googletagmanager.com/gtag/js?id=G-6STQ5HXRDH"]')){const analytics=document.createElement('script');analytics.async=true;analytics.src='https://www.googletagmanager.com/gtag/js?id=G-6STQ5HXRDH';document.head.append(analytics);}
 export function track(name,params={}){if(analyticsDisabled())return;if(operator&&window.parent!==window)window.parent.postMessage({type:'sotojitaku-test-event',event:name,params},location.origin);const common={site_id:'sotojitaku_camp',service_id:'camp',operator_test:operator?'1':'0',page_path:location.pathname+location.hash,transport_type:'beacon',...params};window.gtag('event',name,common);const alias={simulator_start:'journey_start',simulator_complete:'journey_complete',question_complete:'journey_step_complete'}[name];if(alias)window.gtag('event',alias,common);}
-function fresh(){return {version:1,answers:structuredClone(DEFAULT),gear:{},recipes:[],productPrefs:{},selectedProducts:{},stage:'question',q:0,finished:false};}
+function fresh(){return {version:1,answers:structuredClone(DEFAULT),gear:{},recipes:[],productPrefs:{},selectedProducts:{},stage:'question',q:0,confirmedSteps:null,finished:false};}
+// Older v1 saves have a question cursor, but a shop-only save also has q=0.
+function restoreConfirmedSteps(saved){
+ if(Object.hasOwn(saved,'confirmedSteps')){
+  return Number.isInteger(saved.confirmedSteps)&&saved.confirmedSteps>=0&&saved.confirmedSteps<=7?saved.confirmedSteps:null;
+ }
+ if(saved.finished||(saved.q===6&&saved.stage!=='question'&&saved.recipes.length))return 7;
+ if(saved.q>0&&saved.q<=6)return saved.q;
+ return saved.studioPartyChosen?0:null;
+}
+
+function openShopQuestions(){
+ const starting=state.confirmedSteps===null;
+ qIndex=state.confirmedSteps??0;
+ if(starting)track('simulator_start',{source:'store'});
+ state.confirmedSteps=qIndex;
+ state.stage='question';
+ persist();
+ go('question');
+}
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
 function persist(){state.q=qIndex;state.updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state));hasSaved=true;}catch{if(!saveFailed)toast('このブラウザでは保存できません。画面を閉じずに準備を続けてください。');saveFailed=true;}}
 function meta(){const a=state.answers,labels={solo:'ひとり',couple:'ふたり',family:'家族',friends:'友人',spring:'春',summer:'夏',autumn:'秋',daytrip:'日帰り',one_night:'1泊2日',car:'車',no_car:'車なし'};return `<div class="plan-meta"><span>${labels[a.party_type]} ${totalPeople(a)}人</span><span>${labels[a.season]}</span><span>${labels[a.stay]}</span><span>${labels[a.transport]}</span></div>`;}
@@ -50,7 +69,7 @@ const preparationStages={
 function prepPage(id,intro,body,back){
  const [,title,scene]=preparationStages[id];
  const a=state.answers,season={spring:'春',summer:'夏',autumn:'秋'}[a.season];
- return `<div class="page prep-page" data-prep="${id}"><nav class="prep-trail" aria-label="準備の工程"><button class="back" data-go="${back}">← 戻る</button><span>${Object.entries(preparationStages).map(([key,[name]])=>key===id?`<b aria-current="step">${name}</b>`:`<span>${name}</span>`).join('<i aria-hidden="true">／</i>')}</span></nav>
+ return `<div class="page prep-page" data-prep="${id}"><nav class="prep-trail" aria-label="準備の工程"><button class="back" data-go="${back}">← 戻る</button><div class="prep-stops">${Object.entries(preparationStages).map(([key,[name]])=>key===id?`<b aria-current="step">${name}</b>`:`<button type="button" data-go="${key}">${name}</button>`).join('')}</div></nav>
  <section class="prep-hero"><img src="${scene}" alt="" width="800" height="360"><div><p>${season} · ${totalPeople(a)}人 · ${a.stay==='one_night'?'1泊2日':'日帰り'}</p><h1>${esc(title)}</h1><span>${esc(intro)}</span></div></section>
  ${body}</div>${footer()}`;
 }
@@ -105,7 +124,8 @@ function costBox(){
  const scale=Math.max(1,c.total,c.limit||0);
  return `<section class="cost-summary field-cost"><div><p>道具の購入・レンタル概算</p><strong>${yen(c.total)}</strong><span>${c.limit?'予算 '+yen(c.limit):'予算上限なし'}</span></div>
  <div class="cost-meter" aria-hidden="true"><i style="width:${c.buy/scale*100}%"></i><i style="width:${c.rent/scale*100}%"></i></div>
- <div class="cost-detail"><span>そろえる ${yen(c.buy)}</span><span>借りる ${yen(c.rent)}</span></div></section>
+ <div class="cost-detail"><span>そろえる ${yen(c.buy)}</span><span>借りる ${yen(c.rent)}</span></div>
+ ${c.limit!==null&&!c.over?`<p class="cost-balance">道具予算の残り <strong>${yen(c.limit-c.total)}</strong></p>`:''}</section>
  <p class="cost-footnote">金額は計画用の目安です。キャンプ場代・交通費・食費・消耗品の追加費用は別途。実売価格・貸出条件は各店舗でご確認ください。</p>
  ${c.over?`<p class="cost-alert">道具予算を${yen(c.total-c.limit)}超える見込みです。</p>`:''}`;
 }
@@ -135,21 +155,27 @@ function cooking(){
  const easy=state.answers.experiences.includes('easy');
  const recipes=data.recipes.recipes.filter(r=>mealTab==='snack'?['snack','drink','rice','meal'].includes(r.meal):r.meal===mealTab).filter(r=>!easy||r.difficulty<=1&&['none','low'].includes(r.cleanup));
  const selected=selectedRecipes(state,data);
- const gearNames=new Map(data.equipment.categories.map(c=>[c.id,c.label]));
+ const gearNames=new Map([...data.equipment.categories,...data.equipment.supporting_items,...EXTRA].map(g=>[g.id,g.label]));
+ const mealRecipes=selected.filter(r=>mealTab==='snack'?!['dinner','breakfast'].includes(r.meal):r.meal===mealTab);
+ const mealGear=new Set(mealRecipes.flatMap(r=>[...r.required_gear,...r.optional_gear]));
+ const kitchenKit=plan(state,data).filter(g=>mealGear.has(g.id));
  const menu=meals.map(([id,label])=>{
   const picks=selected.filter(r=>id==='snack'?!['breakfast','dinner'].includes(r.meal):r.meal===id);
   return `<button type="button" data-meal="${id}" aria-pressed="${id===mealTab}"><small>${label}</small><strong>${picks.length?picks.map(r=>esc(r.name)).join('・'):'選ぶ'}</strong></button>`;
  }).join('');
  return prepPage('cooking','食べたいものを選ぶと、使う道具も荷物に加わります。',
   `<div class="camp-menu" aria-label="当日の献立">${menu}</div>
+  ${kitchenKit.length?`<section class="menu-kit"><h2>この献立の道具</h2><ul>${kitchenKit.map(g=>`<li><button type="button" data-kitchen-gear="${esc(g.id)}"><span>${esc(g.label)}</span><small>${esc(statusLabels[g.status])} →</small></button></li>`).join('')}</ul></section>`:''}
   <section class="menu-page"><h2>${meals.find(([id])=>id===mealTab)[1]}を選ぶ</h2>
   <div class="menu-recipes">${recipes.map(r=>{
    const on=state.recipes.includes(r.id),gear=r.required_gear.map(id=>gearNames.get(id)).filter(Boolean);
+   const extras=r.optional_gear.map(id=>gearNames.get(id)).filter(Boolean);
    return `<article class="recipe field-recipe"><button type="button" data-recipe="${r.id}" aria-pressed="${on}">
    <span class="menu-time">${r.id==='no_cook'?'調理なし':`準備 ${r.prep_time_min}分 · 調理 ${r.cook_time_min}分`}</span>
    <strong>${esc(r.name)}</strong><span class="menu-pick" aria-hidden="true">${on?'✓':'＋'}</span>
    <span class="menu-ingredients">${r.id==='no_cook'?'調理を休んで、そのまま食べられるものを。':esc(r.ingredients.join('・'))}</span>
-   ${gear.length?`<small>使う道具　${gear.map(esc).join('・')}</small>`:''}</button></article>`;
+   ${gear.length?`<small>使う道具　${gear.map(esc).join('・')}</small>`:''}
+   ${extras.length?`<small>あると便利　${extras.map(esc).join('・')}</small>`:''}</button></article>`;
   }).join('')}</div></section>
   <p class="note">夕食・朝食のメインは各1品。食材によって保冷の準備も計画に加わります。</p>
   ${selected.reduce((sum,r)=>sum+r.prep_time_min+r.cook_time_min,0)>90?'<p class="warning">準備と調理が合計90分を超えています。ひと品減らすと、ゆっくり過ごせます。</p>':''}
@@ -168,7 +194,8 @@ function eligibleProduct(id,code){
 function selectedProduct(id){
  return eligibleProduct(id,state.selectedProducts?.[id]);
 }
-function productUnits(product,quantity){return Math.max(1,Math.ceil(Math.max(1,quantity||1)/Math.max(1,Number(product?.spec?.persons_per_unit)||1)));}function pickedSummary(){const rows=plan(state,data).filter(g=>g.status==='buy').map(g=>({gear:g,product:selectedProduct(g.id)})).filter(x=>x.product).map(x=>({...x,units:productUnits(x.product,x.gear.quantity)}));return {rows,total:rows.reduce((s,x)=>s+x.product.price*x.units,0)};}
+function productUnits(product,quantity){return Math.max(1,Math.ceil(Math.max(1,quantity||1)/Math.max(1,Number(product?.spec?.persons_per_unit)||1)));}
+function pickedSummary(items=plan(state,data).filter(g=>g.status==='buy')){const rows=items.map(g=>({gear:g,product:selectedProduct(g.id)})).filter(x=>x.product).map(x=>({...x,units:productUnits(x.product,x.gear.quantity)}));return {rows,total:rows.reduce((s,x)=>s+x.product.price*x.units,0)};}
 function missing(){
  const items=plan(state,data),picked=pickedSummary();
  const catalogIds=new Set(data.equipment.categories.map(c=>c.id));
@@ -198,7 +225,8 @@ function store(){
   <div class="shop-directory-heading"><p class="eyebrow">THE CAMP STORE</p><h1>キャンプの道具売り場</h1><p>どんな時間を過ごしたいですか？</p></div>
   <div class="shop-departments">${depts.map(([id,title,description,img])=>`<button data-dept="${id}">${image(img)}<span><strong>${title} ${arrow}</strong><small>${description}</small></span></button>`).join('')}</div>
   <p class="shop-fine">売り場の風景は利用場面のイメージです。各商品には販売店の商品画像を表示します。</p>
-  ${secondary(state.finished?'わたしのキャンプから道具を選ぶ':'自分のキャンプから考える',state.finished?'data-go="missing"':'data-start')}</div>${footer()}`;
+  ${Object.keys(state.selectedProducts||{}).length&&state.confirmedSteps!==7?secondary('保存した候補を見る','data-go="shopping"'):''}
+  ${state.confirmedSteps===7?secondary('わたしのキャンプから道具を選ぶ',state.finished?'data-go="missing"':'data-go="gear"'):secondary(state.confirmedSteps===null?'自分のキャンプから考える':'診断を続ける','data-shop-questions')}</div>${footer()}`;
 }
 function productPreference(id){return state.productPrefs?.[id]||defaultPreference(id,state.answers);}
 function preferenceSelector(c){
@@ -252,6 +280,7 @@ function useAtCamp(c,p){
  const n=totalPeople(state.answers);
  const spec=p.spec;
  if(c.id==='tent'){
+  if(state.confirmedSteps!==7)return `定員は${spec.capacity}人。泊まる人数に合わせて、マットを並べる幅と荷物の置き場を確認しましょう。`;
   if(state.answers.stay==='daytrip')return '次に湖畔で泊まる日の候補に。今回の日帰り計画ではテントの購入を予定していません。';
   const capacity=p.spec.capacity;
   if(capacity===n)return `${n}人で一つのテントへ。定員ちょうどなので、寝床と荷物の置き場を決めてから設営しましょう。`;
@@ -277,26 +306,27 @@ function productCard(p,c,index,single=false){
  const wide=c.id==='tent'&&wideTentPhotos.has(photo.pathname);
  photo.searchParams.set('_ex','600x600');
  const identity=productIdentity(p);
- const planned=plan(state,data).some(g=>g.id===c.id&&g.status==='buy');
+ const answered=state.confirmedSteps===7;
+ const planned=answered&&plan(state,data).some(g=>g.id===c.id&&g.status==='buy');
  const review=Number.isFinite(p.reviewAverage)&&p.reviewCount>0?`楽天レビュー ${p.reviewAverage.toFixed(2)} / 5（${p.reviewCount.toLocaleString('ja-JP')}件）`:'';
  const date=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric'}).format(new Date(p.verifiedAt));
  return `<article class="shop-item ${hero?'shop-feature':'shop-alternate'}">
   <figure class="shop-photo${wide?' shop-photo-wide':''}"><img src="${esc(photo.href)}" data-original-photo="${esc(p.image)}" alt="${esc(p.name)}の販売店写真" width="600" height="600" loading="${hero?'eager':'lazy'}" decoding="async">
    <figcaption>販売店の商品写真</figcaption><button type="button" class="shop-enlarge" data-shop-enlarge aria-haspopup="dialog" aria-label="${esc(p.name)}の写真を拡大">拡大 ↗</button></figure>
-  <div class="shop-item-body"><div class="shop-byline">${identity.brand?`<span>${esc(identity.brand)}</span>`:''}<small>${single?'確認できた掲載候補1件':esc(p.badge)}</small></div>
+  <div class="shop-item-body"><div class="shop-byline">${identity.brand?`<span>${esc(identity.brand)}</span>`:''}<small>${single?'確認できた掲載候補1件':(hero&&!answered?'表示条件に合う候補':esc(p.badge))}</small></div>
    <h2 tabindex="-1" aria-label="${esc(p.name)}">${esc(identity.name)}</h2>
    <p class="shop-price"><strong>${yen(p.totalPrice)}</strong> <small>税込目安 · ${p.units}点${p.shipping==='included'?' · 送料込み':''}</small></p>
    ${p.units>1?`<p class="unit-note">1点 ${yen(p.price)} × ${p.units}点</p>`:''}
-   ${p.budgetStatus==='over'?'<p class="shop-over">この道具への配分額を超えています。</p>':''}
+   ${p.budgetStatus==='over'?`<p class="shop-over">${answered?'この道具への配分額':'表示条件の予算配分'}を超えています。</p>`:''}
    <div class="shop-actions"><a class="primary shop-buy" href="${esc(p.affiliateUrl)}" data-affiliate="${esc(p.itemCode)}" data-category="${esc(c.id)}" target="_blank" rel="sponsored nofollow noopener">楽天で価格・在庫を見る <span aria-hidden="true">↗︎</span></a>
     <button class="secondary shop-save" data-select-product="${esc(p.itemCode)}" data-category="${esc(c.id)}" aria-pressed="${selected}">${selected?'✓ 候補に保存済み':'＋ 候補に保存'}</button></div>
    <p class="shop-fine">${esc(date)} 販売確認 · 広告リンク<br>最終金額・送料・在庫は販売店でご確認ください。</p>
-   ${selected&&planned?'<button class="back" data-go="shopping">買うものリストを見る →</button>':''}
+   ${selected&&(planned||!answered)?`<button class="back" data-go="shopping">${answered?'買うものリスト':'保存した候補'}を見る →</button>`:''}
    <p class="shop-use">${esc(useAtCamp(c,p))}</p>${shopFacts(c,p.spec)}
    <details class="shop-spec"><summary>選んだ理由・仕様・販売情報</summary>
-    <div class="shop-fit"><h3>このプランに合う理由</h3><ul>${p.matchReasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="shop-fit"><h3>表示条件に合う理由</h3><ul>${p.matchReasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     <p>${esc(p.specSummary||'仕様は販売ページでご確認ください。')}</p>${identity.model?`<p>型番 ${esc(identity.model)}</p>`:''}
-    ${hero&&!single?`<p>診断との適合度 ${esc(p.matchScore)} / 100</p>`:''}
+    ${hero&&!single&&answered?`<p>診断との適合度 ${esc(p.matchScore)} / 100</p>`:''}
     ${review?`<p>${esc(review)}</p>`:''}</details>
   </div></article>`;
 }
@@ -321,7 +351,8 @@ function productsPage(){
  presentedProductCount=recs.length;
  const choice=eligibleChoiceCopy(recs.length);
  const dept=depts.find(d=>d[0]===c.department);
- const moment=hasSaved && schedule(state,data).find(m=>m.gear.includes(c.id));
+ const answered=state.confirmedSteps===7;
+ const moment=answered && schedule(state,data).find(m=>m.gear.includes(c.id));
  const from=history.state?.shopFrom;
  const originLabel={gear:'装備の準備',budget:'旅支度の予算',missing:'そろえる道具',shopping:'買うものリスト'}[from];
  const shopScene=c.id==='tent'?'./world/lake.webp?v=aa8b5e170fca':'../assets/'+(dept?.[3]||'relax')+'.webp';
@@ -330,16 +361,28 @@ function productsPage(){
    <label>カテゴリ <select data-shop-category>${data.equipment.categories.map(g=>`<option value="${esc(g.id)}" ${g.id===c.id?'selected':''}>${esc(g.label)}</option>`).join('')}</select></label></nav>
   <header class="shop-landscape"><div class="shop-heading"><p>${moment?esc(moment.time+'　'+moment.title):esc(dept?.[1]||'キャンプの道具')}</p><h1>${esc(c.label)}を選ぶ</h1></div>
    <div class="shop-scenery"><img src="${shopScene}" width="1536" height="1024" alt=""><span>キャンプ風景イメージ</span></div></header>
-  <div class="shop-plan"><strong>${hasSaved?'あなたのプラン':'表示条件'}</strong>${meta()}${choice.showPreferences?'<button class="shop-jump" data-shop-compare>比べる ↓</button>':''}</div>
+  <div class="shop-plan"><div class="shop-conditions"><strong>${answered?'あなたのプラン':state.confirmedSteps===null?'表示例の条件':'入力途中の条件'}</strong>${meta()}</div>
+   ${answered?'':`<button class="shop-jump" data-shop-questions>${state.confirmedSteps===null?'自分の条件で選ぶ':'診断を続ける'}</button>`}${choice.showPreferences?'<button class="shop-jump" data-shop-compare>比べる ↓</button>':''}</div>
   ${recs.length?`${productCard(recs[0],c,0,choice.status==='single')}
    ${choice.note?`<p class="note" data-choice-single>${esc(choice.note)}</p>`:''}
    ${choice.showPreferences?preferenceSelector(c):''}${shopComparison(recs,c)}
    ${recs.length>1?`<section class="shop-alternatives"><h2>ほかの道具と比べる</h2>${recs.slice(1).map((p,i)=>productCard(p,c,i+1)).join('')}</section>`:''}`:
-   `<section class="shop-empty"><h2>いま紹介できる${esc(c.label)}はありません</h2><p>この条件で、価格・販売状況まで確認できる掲載候補は0件です。</p><h3>準備のポイント</h3><p>${categoryGuide(c.id)}</p>${secondary('手持ち・レンタルの予定を見直す','data-go="gear"')}</section>`}
+   `<section class="shop-empty"><h2>いま紹介できる${esc(c.label)}はありません</h2><p>この条件で、価格・販売状況まで確認できる掲載候補は0件です。</p><h3>準備のポイント</h3><p>${categoryGuide(c.id)}</p>${answered?secondary('手持ち・レンタルの予定を見直す','data-go="gear"'):''}</section>`}
   ${recs.length?`<dialog class="shop-viewer" aria-labelledby="shop-viewer-name"><form method="dialog"><button autofocus>閉じる ×</button></form><img alt=""><h2 id="shop-viewer-name"></h2><p>販売店の商品画像</p></dialog>`:''}
   <div class="shop-exit">${originLabel?secondary(originLabel+'に戻る','data-shop-return'):''}${secondary('ほかの道具売り場へ','data-go="store"')}</div></div>${footer()}`;
 }
-function shopping(){const p=plan(state,data),picked=pickedSummary(),buy=p.filter(g=>g.status==='buy'&&data.equipment.categories.some(c=>c.id===g.id)),unpicked=buy.filter(g=>!selectedProduct(g.id));return shell('買うものリスト','YOUR CAMP SHOPPING LIST',`${meta()}<div class="shopping-total purchase-landscape"><p>選んだ商品の合計</p><strong>${yen(picked.total)}</strong><span>${picked.rows.length}カテゴリ</span></div>${picked.rows.map(({gear,product,units},i)=>`<article class="shopping-item"><span class="shopping-index">${String(i+1).padStart(2,'0')}</span><img class="list-product-photo" src="${esc(product.image)}" alt="${esc(product.name)}の販売店写真" width="160" height="120" loading="lazy"><div><p class="eyebrow">${esc(gear.label)}${gear.quantity>1?' ×'+gear.quantity:''}</p><h2>${esc(product.name)}</h2><p>${yen(product.price*units)} <small>（${units}点分・税込目安）</small></p></div><a class="primary" href="${esc(product.affiliateUrl)}" data-affiliate="${esc(product.itemCode)}" data-category="${gear.id}" target="_blank" rel="sponsored nofollow noopener">楽天で価格・在庫を確認${arrow}</a><button class="back" data-product="${gear.id}">商品を選び直す →</button></article>`).join('')||'<p class="note">まだ商品を選んでいません。</p>'}${unpicked.length?`<section class="unfinished"><h2>あと${unpicked.length}つ、商品を決める</h2>${unpicked.map(g=>`<button class="secondary" data-product="${g.id}">${g.label}のおすすめを見る${arrow}</button>`).join('')}</section>`:'<p class="note">購入予定の主要道具は、商品まで選べています。価格・在庫は楽天の商品ページで最終確認してください。</p>'}${secondary('足りない道具へ戻る','data-go="missing"')}`,'選んだ商品と合計の目安を確認して、販売店へ。','missing');}
+function shopping(){
+ const answered=state.confirmedSteps===7;
+ const buy=plan(state,data).filter(g=>g.status==='buy'&&data.equipment.categories.some(c=>c.id===g.id));
+ const items=answered?buy:data.equipment.categories.filter(c=>state.selectedProducts?.[c.id]).map(c=>({...c,quantity:productQuantity(c.id)}));
+ const picked=pickedSummary(items),unpicked=buy.filter(g=>!selectedProduct(g.id));
+ const back=answered?'missing':'store';
+ return shell(answered?'買うものリスト':'保存した候補','YOUR CAMP SHOPPING LIST',`
+ ${answered?meta():''}<div class="shopping-total purchase-landscape"><p>選んだ商品の合計</p><strong>${yen(picked.total)}</strong><span>${picked.rows.length}カテゴリ</span></div>
+ ${picked.rows.map(({gear,product,units},i)=>`<article class="shopping-item"><span class="shopping-index">${String(i+1).padStart(2,'0')}</span><img class="list-product-photo" src="${esc(product.image)}" alt="${esc(product.name)}の販売店写真" width="160" height="120" loading="lazy"><div><p class="eyebrow">${esc(gear.label)}${gear.quantity>1?' ×'+gear.quantity:''}</p><h2>${esc(product.name)}</h2><p>${yen(product.price*units)} <small>（${units}点分・税込目安）</small></p></div><a class="primary" href="${esc(product.affiliateUrl)}" data-affiliate="${esc(product.itemCode)}" data-category="${gear.id}" target="_blank" rel="sponsored nofollow noopener">楽天で価格・在庫を確認${arrow}</a><button class="back" data-product="${gear.id}">商品を選び直す →</button></article>`).join('')||'<p class="note">現在の表示条件で紹介できる保存候補はありません。</p>'}
+ ${answered?`${unpicked.length?`<section class="unfinished"><h2>あと${unpicked.length}つ、商品を決める</h2>${unpicked.map(g=>`<button class="secondary" data-product="${g.id}">${g.label}のおすすめを見る${arrow}</button>`).join('')}</section>`:'<p class="note">購入予定の主要道具は、商品まで選べています。価格・在庫は楽天の商品ページで最終確認してください。</p>'}`:''}
+ ${secondary(answered?'足りない道具へ戻る':'道具売り場へ戻る','data-go="'+back+'"')}`,'選んだ商品と合計の目安を確認して、販売店へ。',back);
+}
 function categoryGuide(id){return {tent:`${totalPeople(state.answers)}人が眠れる定員と、初心者でも設営できる構造を確認。`,sleeping_bag:'快適使用温度と現地の最低気温を比較。春・秋や標高の高い場所は冷え込みに注意。',mat:'全員分の寝床と断熱性を確認。寝袋とマットは一緒に用意しましょう。',fire_pit:'本体だけでなく、耐熱シート・火ばさみ・耐熱グローブ・消火用の水も。',burner:'器具に対応する燃料を用意し、必ず屋外で使用。',cooler:'人数と食材量に合う容量に、十分な保冷剤を。',hot_sandwich_maker:'直火対応かを確認。電気式は今回の提案対象外です。'}[id]||'人数・重さ・収納サイズと、使いやすさを確認しましょう。';}
 function experiences(){return shell('やりたいことから、<br>休日をつくろう。','WHAT WOULD YOU LOVE?',`<div class="experience-grid">${data.questions.questions[5].options.filter(o=>o.id!=='easy').map(experienceTile).join('')}</div><div class="button-row">${primary('選んだ時間でキャンプをつくる','data-experience-start')}</div>`,'大切にしたい時間を、いくつでも。','home');}
 function guide(){const rows=[['必要なものは、希望から決まる','泊まるならテント・寝袋・マット・灯り。BBQなら保冷・燃料・網。最初から全部買う必要はありません。'],['予算は、買う・借りる・持っているで整える','まず安全と宿泊の基本を残し、高価で借りやすい道具をレンタルへ。道具予算にはキャンプ場代・食費・交通費を含みません。'],['ファミリーの準備','全員の寝床と灯り、人数に合うテント・食卓・保冷容量を確認。火の周りでは子どもから目を離さず、安定した器具を使いましょう。'],['テント・寝袋・マットを選ぶ','テントの定員と収納サイズ、寝袋の快適使用温度、マットの断熱性。季節だけでなく標高・現地の予報を確認してください。'],['料理・BBQを楽しむ','生肉や魚は十分に保冷して運び、中心まで加熱。肉に触れたトングをそのまま食事に使わず、手洗いと分別も準備。'],['焚き火と灯り','キャンプ場のルールを確認し、テントから火を離す。消火用品を用意し、完全に消火するまでそばを離れない。テント内で火気は使いません。'],['朝ごはんとコーヒー','パンとスープでも、ドリップバッグでも十分。ゆっくり起きて、撤収の時間も残しておきましょう。'],['天気と出発前の確認','荒天・強風なら延期や中止を。施設の営業・設備・受付・消灯・撤収時刻を確認。初回は穏やかな日に設備のあるキャンプ場から。']];return shell('はじめての準備を、<br>気楽に、ていねいに。','YOUR FIRST CAMP',rows.map(([t,d])=>`<details class="accordion"><summary>${t}</summary><p>${d}</p></details>`).join('')+primary('わたしのキャンプをつくる','data-start'),'','home');}
@@ -363,13 +406,16 @@ function render(animate=false){syncShopStyles();closeMenu();$('#header').classLi
  main.innerHTML='<section class="page loading" role="status"><h1>販売状況を確認しています</h1></section>';
  observeCampScene(main);return;
 }const pages={home,question,restart,provisional,owned,gear,cooking,budget,complete,schedule:schedulePage,missing,shopping,store,products:productsPage,experiences,guide,about,privacy};const html=(pages[route]||home)();if(route==='question'&&main.querySelector('.question-sheet'))updateQuestionScene(main,html);else main.innerHTML=html;observeCampScene(main);if(route==='question')syncMobileWorldFeedback(main,qIndex===5?lastExperienceUpdate:null);else lastExperienceUpdate=null;if(!animate)main.querySelectorAll('.fade-in').forEach(e=>e.classList.remove('fade-in'));if(route==='question'){if(lastStepKey!==String(qIndex)){lastStepKey=String(qIndex);track('journey_step_view',{step_number:qIndex+1,step_key:data.questions.questions[qIndex].id});}}else lastStepKey='';if(route==='complete'){const key=JSON.stringify([state.answers,state.gear,state.recipes]);if(key!==lastResultKey){lastResultKey=key;track('result_view',{purchase_required:plan(state,data).some(g=>g.status==='buy')?1:0});}}const observation=campVisit({route,category:route==='products'?currentCategory:null,resultCount:route==='products'?presentedProductCount:0});if(observation.pageView)track('page_view',{page_title:main.querySelector('h1')?.textContent||'SOTOJITAKU CAMP',page_location:location.href});if(observation.categoryView)track('product_view',{category_id:currentCategory,result_count:presentedProductCount,preference:productPreference(currentCategory)});}
-function go(next){if(next==='camp'){if(!hasSaved){start();return;}next=state.finished?'complete':state.stage||'question';}if(['provisional','owned','gear','cooking','budget','complete','schedule','missing','shopping'].includes(next)){state.stage=next;persist();}const previous=route;
+function go(next){if(next==='camp'){if(!hasSaved){start();return;}next=state.finished?'complete':state.stage||'question';}if(['provisional','owned','gear','cooking','budget','complete','schedule','missing','shopping'].includes(next)&&!(next==='shopping'&&state.confirmedSteps!==7)){state.stage=next;persist();}const previous=route;
  route=next;
  const hash='#'+next;
  const entry=next==='products'?{route,category:currentCategory,shopFrom:previous==='products'?history.state?.shopFrom:previous,shopEntry:previous==='products'?history.state?.shopEntry:currentCategory}:{route};
  if(location.hash!==hash)history.pushState(entry,'',hash);
  else if(next==='products')history.replaceState(entry,'',hash);render(true);window.scrollTo({top:0,left:0,behavior:'instant'});main.focus({preventScroll:true});}
-function start(){if(hasSaved){go('restart');return;}scenePreviewTime=null;state=fresh();qIndex=0;track('simulator_start');persist();go('question');}
+function start(){
+ if(hasSaved&&state.confirmedSteps!==null){go('restart');return;}
+ scenePreviewTime=null;qIndex=0;state.confirmedSteps=0;state.stage='question';track('simulator_start');persist();go('question');
+}
 function restart(){return shell('キャンプを、新しくつくる？','A NEW WEEKEND',`<p>いま保存している計画を、新しいキャンプに置き換えます。</p><div class="button-row">${primary('新しくつくる','data-new-confirm')}${secondary('つづきから','data-resume')}</div>`,'','home');}
 function unlockEvents(){const ids=readiness(state,data).unlocked;for(const id of ids)if(!lastUnlocked.has(id))track('ability_unlock',{ability_id:id});lastUnlocked=new Set(ids);}
 function closeMenu(){$('#menu').hidden=true;$('.menu-toggle').setAttribute('aria-expanded','false');}
@@ -392,7 +438,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.matches('.menu-toggle')){const open=$('#menu').hidden;$('#menu').hidden=!open;t.setAttribute('aria-expanded',String(open));return;}
  if(t.dataset.go){e.preventDefault();if(t.dataset.question!==undefined)qIndex=Number(t.dataset.question);go(t.dataset.go);return;}
  if(t.hasAttribute('data-start')){start();return;}
- if(t.hasAttribute('data-new-confirm')){scenePreviewTime=null;state=fresh();hasSaved=false;qIndex=0;persist();track('simulator_start');go('question');return;}
+ if(t.hasAttribute('data-shop-questions')){openShopQuestions();return;}
+ if(t.hasAttribute('data-new-confirm')){scenePreviewTime=null;state=fresh();state.confirmedSteps=0;hasSaved=false;qIndex=0;persist();track('simulator_start');go('question');return;}
  if(t.hasAttribute('data-resume')){qIndex=state.q||0;go(state.finished?'complete':state.stage||'question');return;}
  if(t.dataset.inspect){
    const scene=t.closest('.studio-scene'),dialog=scene.querySelector('dialog');
@@ -445,9 +492,17 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
    lastExperienceUpdate={label:choice.label,selected,count:state.answers.experiences.length};
    state.finished=false;persist();track('simulator_answer',{question_id:'experiences',answer_id:id,selected:selected?1:0});render();return;}
  if(t.dataset.step){scenePreviewTime=null;const q=data.questions.questions[1],f=q.fields.find(x=>x.id===t.dataset.step);state.answers[f.id]=Math.max(f.min,Math.min(f.max,state.answers[f.id]+Number(t.dataset.delta)));state.finished=false;persist();track('simulator_answer',{question_id:'party_size',adults:state.answers.adults,children:state.answers.children});render();return;}
- if(t.hasAttribute('data-next')){scenePreviewTime=null;track('question_complete',{question_id:data.questions.questions[qIndex].id,step_number:qIndex+1,step_key:data.questions.questions[qIndex].id});if(qIndex<6){qIndex++;persist();render(true);window.scrollTo({top:0,left:0,behavior:'instant'});}else{if(!state.recipes.length)state.recipes=[state.answers.experiences.includes('bbq')?'bbq':'no_cook'];if(state.answers.stay==='daytrip')state.answers.experiences=state.answers.experiences.filter(x=>!['stargazing','sleep_comfort'].includes(x));if(!state.answers.experiences.length)state.answers.experiences=['relax'];persist();track('gear_plan_generated',{gear_count:plan(state,data).length});unlockEvents();go('provisional');}return;}
+ if(t.hasAttribute('data-next')){
+  if(qIndex===(state.confirmedSteps??0))state.confirmedSteps=qIndex+1;
+  scenePreviewTime=null;track('question_complete',{question_id:data.questions.questions[qIndex].id,step_number:qIndex+1,step_key:data.questions.questions[qIndex].id});if(qIndex<6){qIndex++;persist();render(true);window.scrollTo({top:0,left:0,behavior:'instant'});}else{if(!state.recipes.length)state.recipes=[state.answers.experiences.includes('bbq')?'bbq':'no_cook'];if(state.answers.stay==='daytrip')state.answers.experiences=state.answers.experiences.filter(x=>!['stargazing','sleep_comfort'].includes(x));if(!state.answers.experiences.length)state.answers.experiences=['relax'];persist();track('gear_plan_generated',{gear_count:plan(state,data).length});unlockEvents();go('provisional');}return;}
  if(t.hasAttribute('data-back-question')){scenePreviewTime=null;if(qIndex>0){qIndex--;persist();render(true);window.scrollTo({top:0,left:0,behavior:'instant'});}else go('home');return;}
  if(t.dataset.owned){const id=t.dataset.owned;state.gear[id]=state.gear[id]==='owned'?'buy':'owned';state.finished=false;persist();track('gear_owned',{category_id:id,selected:state.gear[id]==='owned'?1:0});unlockEvents();render();main.querySelector('[data-owned="'+id+'"]')?.focus({preventScroll:true});return;}
+ if(t.dataset.kitchenGear){
+  go('gear');
+  const control=main.querySelector('[data-status="'+CSS.escape(t.dataset.kitchenGear)+'"]');
+  if(control){control.focus({preventScroll:true});control.scrollIntoView({block:'center',behavior:'instant'});}
+  return;
+ }
  if(t.dataset.meal){mealTab=t.dataset.meal;render();main.querySelector('[data-meal="'+mealTab+'"]')?.focus({preventScroll:true});return;}
  if(t.dataset.recipe){const r=data.recipes.recipes.find(x=>x.id===t.dataset.recipe);if(state.recipes.includes(r.id))state.recipes=state.recipes.filter(x=>x!==r.id);else{if(['dinner','breakfast'].includes(r.meal))state.recipes=state.recipes.filter(id=>data.recipes.recipes.find(x=>x.id===id)?.meal!==r.meal);state.recipes.push(r.id);}
  // Dinner choice is authoritative for BBQ; choosing no-cook removes cooking intent.
@@ -469,7 +524,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.hasAttribute('data-shop-compare')){const compare=main.querySelector('.shop-compare');if(compare){compare.open=true;compare.querySelector('summary').focus();}return;}
  if(t.dataset.productPref){state.productPrefs=state.productPrefs||{};state.productPrefs[t.dataset.category]=t.dataset.productPref;persist();track('product_preference',{category_id:t.dataset.category,preference:t.dataset.productPref});render();
   main.querySelector('.shop-feature h2')?.focus();return;}
- if(t.dataset.selectProduct){state.selectedProducts=state.selectedProducts||{};state.selectedProducts[t.dataset.category]=t.dataset.selectProduct;persist();const selection=purchaseSelectionContext(t.dataset.category,plan(state,data));track('product_select',{category_id:t.dataset.category,product_id:t.dataset.selectProduct,planned_buy:selection.plannedBuy?1:0});render();main.querySelector('[data-select-product][aria-pressed="true"]')?.focus({preventScroll:true});toast(selection.message);return;}
+ if(t.dataset.selectProduct){
+  state.selectedProducts??={};
+  state.selectedProducts[t.dataset.category]=t.dataset.selectProduct;
+  persist();
+  const gearPlan=state.confirmedSteps===7?plan(state,data):[];
+  const selection=purchaseSelectionContext(t.dataset.category,gearPlan);
+  track('product_select',{category_id:t.dataset.category,product_id:t.dataset.selectProduct,planned_buy:selection.plannedBuy?1:0});
+  render();
+  main.querySelector('[data-select-product][aria-pressed="true"]')?.focus({preventScroll:true});
+  toast(selection.message);
+  return;
+ }
  if(t.hasAttribute('data-shop-return')){
   const origin=history.state?.shopFrom, gearId=history.state?.shopEntry;
   if(['gear','budget','missing','shopping'].includes(origin)){
@@ -481,7 +547,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  }
  if(t.dataset.product){currentCategory=t.dataset.product;go('products');return;}
  if(t.dataset.dept){currentCategory=data.equipment.categories.find(c=>c.department===t.dataset.dept)?.id||'tent';go('products');return;}
- if(t.hasAttribute('data-experience-start')){if(!state.answers.experiences.length){toast('やりたい時間をひとつ選んでください。');return;}qIndex=0;track('simulator_start',{source:'experience'});persist();go('question');return;}
+ if(t.hasAttribute('data-experience-start')){if(!state.answers.experiences.length){toast('やりたい時間をひとつ選んでください。');return;}qIndex=0;state.confirmedSteps??=0;track('simulator_start',{source:'experience'});persist();go('question');return;}
  if(t.dataset.affiliate){track('affiliate_click',{affiliate:'rakuten',category_id:t.dataset.category,product_id:t.dataset.affiliate,conversion_source:affiliateClickSource(route),link_url:t.href});return;}
  if(t.hasAttribute('data-print')){window.print();return;}
  if(t.hasAttribute('data-export')){track('plan_save',{save_method:'download'});const p=plan(state,data),s=schedule(state,data);const text=['SOTOJITAKU CAMP','はじめてのキャンプを、あなた仕立てに。',`大人${state.answers.adults}人 / 子ども${state.answers.children}人 / ${state.answers.stay==='one_night'?'1泊2日':'日帰り'}`,`道具予算目安 ${yen(costs(state,data).total)}（実売・予約価格ではありません）`,'','装備計画',...p.map(g=>`${statusLabels[g.status]}：${g.label} ×${g.quantity}`),'','過ごし方',...s.map(m=>`${m.time} ${m.title}\n${m.body}`),'','出発前に天候・施設ルール・予約・在庫を確認。荒天・強風なら延期や中止。','https://stusaurus.github.io/sotojitaku/'].join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='SOTOJITAKU-my-camp.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('キャンプの計画を保存しました。');return;}
@@ -520,5 +586,5 @@ function refreshPreviewCatalog(){
  });
 }
 
-async function init(){try{const entries=await Promise.all(['questions','equipment','abilities','recipes','recommendation-rules','product-preferences'].map(async id=>{const r=await fetch(`../data/${id}.json`);if(!r.ok)throw Error(id);return [id==='recommendation-rules'?'rules':id==='product-preferences'?'productPreferences':id,await r.json()];}));data=Object.fromEntries(entries);try{data.products=await readCatalog(localCatalog);}catch{data.products={products:[]};}refreshPreviewCatalog();try{const saved=validateStored(JSON.parse(localStorage.getItem(KEY)),data);if(saved){state=saved;hasSaved=true;qIndex=Math.max(0,Math.min(6,Number(state.q)||0));}}catch{}state=state||fresh();if(operator&&window.parent!==window)window.parent.postMessage({type:'sotojitaku-test-event',event:'storage_restore',params:{restored:hasSaved,stage:state.stage,finished:state.finished,owned:Object.keys(state.gear).filter(k=>state.gear[k]==='owned').length}},location.origin);lastUnlocked=new Set(readiness(state,data).unlocked);route=location.hash.slice(1)||'home';if(route==='products')currentCategory=history.state?.category||'tent';if(route==='camp')route=hasSaved?(state.finished?'complete':state.stage||'question'):'home';render();}catch(e){main.innerHTML=shell('準備データを読み込めませんでした。','PLEASE TRY AGAIN','<p>通信を確認して、もう一度開いてください。保存済みのキャンプは削除していません。</p><button class="primary" data-retry>もう一度読み込む →</button>');document.querySelector('[data-retry]').onclick=()=>location.reload();}}
+async function init(){try{const entries=await Promise.all(['questions','equipment','abilities','recipes','recommendation-rules','product-preferences'].map(async id=>{const r=await fetch(`../data/${id}.json`);if(!r.ok)throw Error(id);return [id==='recommendation-rules'?'rules':id==='product-preferences'?'productPreferences':id,await r.json()];}));data=Object.fromEntries(entries);try{data.products=await readCatalog(localCatalog);}catch{data.products={products:[]};}refreshPreviewCatalog();try{const saved=validateStored(JSON.parse(localStorage.getItem(KEY)),data);if(saved){state=saved;state.confirmedSteps=restoreConfirmedSteps(saved);hasSaved=true;qIndex=Math.max(0,Math.min(6,Number(state.q)||0));}}catch{}state=state||fresh();if(operator&&window.parent!==window)window.parent.postMessage({type:'sotojitaku-test-event',event:'storage_restore',params:{restored:hasSaved,stage:state.stage,finished:state.finished,owned:Object.keys(state.gear).filter(k=>state.gear[k]==='owned').length}},location.origin);lastUnlocked=new Set(readiness(state,data).unlocked);route=location.hash.slice(1)||'home';if(route==='products')currentCategory=history.state?.category||'tent';if(route==='camp')route=hasSaved?(state.finished?'complete':state.stage||'question'):'home';render();}catch(e){main.innerHTML=shell('準備データを読み込めませんでした。','PLEASE TRY AGAIN','<p>通信を確認して、もう一度開いてください。保存済みのキャンプは削除していません。</p><button class="primary" data-retry>もう一度読み込む →</button>');document.querySelector('[data-retry]').onclick=()=>location.reload();}}
 await init();

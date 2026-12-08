@@ -93,3 +93,30 @@ footer p{font-size:11px;color:#b8c0b9;margin:0}footer nav{grid-column:2;grid-row
 .hero-guide-link{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid rgba(255,255,255,.72);font-size:13px;font-weight:600;letter-spacing:.03em;text-decoration:none}
 .hero-quick-actions a:focus-visible{outline:3px solid white;outline-offset:3px}
 @media(max-width:800px){.hero-quick-actions{gap:2px 20px;margin-top:12px}.hero-quick-actions .hero-cta,.hero-guide-link{font-size:12px;min-height:40px}}
+
+/* Shade the reading area locally so the landscape stays open beside it. */
+.hero-shade {
+  display:block;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(13,32,25,.83) 0%,rgba(13,32,25,.76) 31%,transparent 68%);
+}
+.world-copy {isolation:isolate;text-shadow:none}
+.world-copy::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-32px auto -30px -22px;
+  width:min(108%,340px);
+  mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
+  border-radius:3px;
+  background:linear-gradient(100deg,#162a21ee 0%,#162a21d9 68%,transparent);
+  pointer-events:none;
+}
+.world-copy small {opacity:1}
+@media(max-width:800px){
+  .hero-shade {background:linear-gradient(90deg,#10271ee8 0%,#10271ecc 60%,#10271e38 94%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+  .hero .eyebrow,.world-copy small {font-size:10px}
+  .hero-quick-actions .hero-cta,.hero-guide-link {min-height:44px}
+}

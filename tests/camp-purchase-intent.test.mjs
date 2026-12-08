@@ -45,7 +45,8 @@ test('attribution reports the actual product-card or shopping-list click context
 
 test('real UI obtains live purchase plan and uses correct event source without false success',()=>{
  const app=readFileSync(new URL('../camp/app.js',import.meta.url),'utf8');
- assert.match(app,/purchaseSelectionContext\(t\.dataset\.category,plan\(state,data\)\)/);
+ assert.match(app,/const gearPlan=state\.confirmedSteps===7\?plan\(state,data\):\[\]/);
+ assert.match(app,/purchaseSelectionContext\(t\.dataset\.category,gearPlan\)/);
  assert.match(app,/toast\(selection\.message\)/);
  assert.match(app,/planned_buy:selection\.plannedBuy\?1:0/);
  assert.match(app,/conversion_source:affiliateClickSource\(route\)/);

@@ -1008,3 +1008,15 @@
 @media(prefers-reduced-motion:no-preference){
  .studio-scene[data-in-view="true"][data-motion-quality="normal"] .world-light-spill {will-change:opacity}
 }
+
+.home-hero .scene-shade {
+  background:linear-gradient(90deg,#10251edb 0%,#10251ecc 34%,transparent 72%),
+             linear-gradient(0deg,#10251e9c,transparent 65%);
+}
+.home-hero .hero-copy .muted {color:#f2f1e6}
+@media(max-width:760px){
+  .home-hero .scene-shade {
+    background:linear-gradient(0deg,#10251ef0 4%,#10251eba 52%,transparent 84%),
+               linear-gradient(90deg,#10251e85,transparent 90%);
+  }
+}
