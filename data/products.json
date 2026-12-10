@@ -120,124 +120,6 @@
       "verificationMode": "sales_page_and_official_item_api"
     },
     {
-      "category": "chair",
-      "itemCode": "naturum-outdoor:10639044",
-      "model": "2190857",
-      "query": "2190857",
-      "family": "chair-2190857",
-      "name": "Coleman ヒーリングチェアNX オリーブ 2190857",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 5280,
-      "spec": {
-        "weight": 2500,
-        "packed_size": "約25×14×65cm",
-        "load_capacity": 100
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
-        "specification": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
-        "fields": {
-          "weight": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
-          "packed_size": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
-          "load_capacity": "https://ec.coleman.co.jp/category/CAMP/2190857.html"
-        }
-      },
-      "scores": {
-        "fit": 0.96,
-        "beginner": 0.96,
-        "comfort": 0.96,
-        "portability": 0.66,
-        "value": 0.88,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "comfort"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-08T11:16:16.498967+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 48048060507",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
-      "specSummary": "約2.5kg / 収納約25×14×65cm / 耐荷重約100kg。背もたれも折れて比較的コンパクト。",
-      "identityTerms": [
-        "ヒーリングチェアNX",
-        "2190857"
-      ],
-      "price": 5259,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3360729%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10639044%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/033607/29_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-08T11:16:16.498967+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "table",
-      "itemCode": "naturum-outdoor:10697876",
-      "model": "2205816",
-      "query": "2205816",
-      "family": "table-2205816",
-      "name": "Coleman ナチュラルパズルテーブル/90 2205816",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 8800,
-      "spec": {
-        "table_size": "約90×70×41/60/70cm",
-        "weight": 4100,
-        "packed_size": "約70×6.5×45.5cm",
-        "table_capacity": 2
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3454307/",
-        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html",
-        "fields": {
-          "table_size": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html",
-          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html",
-          "packed_size": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html"
-        }
-      },
-      "scores": {
-        "fit": 0.93,
-        "beginner": 0.95,
-        "comfort": 0.84,
-        "portability": 0.35,
-        "value": 0.84,
-        "trust": 0.95
-      },
-      "traits": [
-        "easy",
-        "value"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-08T11:16:16.498967+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 48048060507",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454307/",
-      "specSummary": "使用約90×70×41/60/70cm / 約4.1kg / 収納約70×6.5×45.5cm。",
-      "identityTerms": [
-        "ナチュラルパズルテーブル",
-        "90",
-        "2205816"
-      ],
-      "price": 8800,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3454307%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10697876%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/034543/07_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-08T11:16:16.498967+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "burner",
       "itemCode": "cheeky:10427303",
       "model": "ST-350",
@@ -472,65 +354,6 @@
       "verificationMode": "sales_page_and_official_item_api"
     },
     {
-      "category": "mat",
-      "itemCode": "cross-one:10020252",
-      "model": "2000036153",
-      "query": "2000036153",
-      "family": "mat-2000036153",
-      "name": "Coleman キャンパーインフレーターマットハイピーク/シングル 2000036153",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 15238,
-      "spec": {
-        "length": 198,
-        "width": 68,
-        "weight": 2700
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-        "fields": {
-          "length": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "width": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.95,
-        "comfort": 0.98,
-        "portability": 0.3,
-        "value": 0.7,
-        "trust": 0.96
-      },
-      "traits": [
-        "comfort",
-        "easy"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-07T08:55:53.667267+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 47784857644",
-      "itemUrl": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-      "specSummary": "約198×68cm / 約2.7kg。",
-      "identityTerms": [
-        "キャンパーインフレーターマットハイピーク",
-        "シングル",
-        "2000036153"
-      ],
-      "price": 15238,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u2doo.7cx6m858.g00u2doo.7cx6ne19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcross-one%2Fcsbf936d818e%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcross-one%2Fi%2F10020252%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-07T08:55:53.667267+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "cooler",
       "itemCode": "naturum-outdoor:10744086",
       "model": "2238149",
@@ -702,6 +525,183 @@
       "verifiedAt": "2026-12-09T11:58:36.933818+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "chair",
+      "itemCode": "naturum-outdoor:10639044",
+      "model": "2190857",
+      "query": "2190857",
+      "family": "chair-2190857",
+      "name": "Coleman ヒーリングチェアNX オリーブ 2190857",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 5280,
+      "spec": {
+        "weight": 2500,
+        "packed_size": "約25×14×65cm",
+        "load_capacity": 100
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
+        "specification": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
+        "fields": {
+          "weight": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
+          "packed_size": "https://ec.coleman.co.jp/category/CAMP/2190857.html",
+          "load_capacity": "https://ec.coleman.co.jp/category/CAMP/2190857.html"
+        }
+      },
+      "scores": {
+        "fit": 0.96,
+        "beginner": 0.96,
+        "comfort": 0.96,
+        "portability": 0.66,
+        "value": 0.88,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "comfort"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-10T14:50:57.362592+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 48572788536",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3360729/",
+      "specSummary": "約2.5kg / 収納約25×14×65cm / 耐荷重約100kg。背もたれも折れて比較的コンパクト。",
+      "identityTerms": [
+        "ヒーリングチェアNX",
+        "2190857"
+      ],
+      "price": 5259,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3360729%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10639044%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/033607/29_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-10T14:50:57.362592+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "mat",
+      "itemCode": "cross-one:10020252",
+      "model": "2000036153",
+      "query": "2000036153",
+      "family": "mat-2000036153",
+      "name": "Coleman キャンパーインフレーターマットハイピーク/シングル 2000036153",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 15238,
+      "spec": {
+        "length": 198,
+        "width": 68,
+        "weight": 2700
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
+        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
+        "fields": {
+          "length": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
+          "width": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
+          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.95,
+        "comfort": 0.98,
+        "portability": 0.3,
+        "value": 0.7,
+        "trust": 0.96
+      },
+      "traits": [
+        "comfort",
+        "easy"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-10T14:50:57.362592+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 48572788536",
+      "itemUrl": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
+      "specSummary": "約198×68cm / 約2.7kg。",
+      "identityTerms": [
+        "キャンパーインフレーターマットハイピーク",
+        "シングル",
+        "2000036153"
+      ],
+      "price": 15238,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u2doo.7cx6m858.g00u2doo.7cx6ne19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcross-one%2Fcsbf936d818e%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcross-one%2Fi%2F10020252%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-10T14:50:57.362592+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "table",
+      "itemCode": "naturum-outdoor:10697876",
+      "model": "2205816",
+      "query": "2205816",
+      "family": "table-2205816",
+      "name": "Coleman ナチュラルパズルテーブル/90 2205816",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 8800,
+      "spec": {
+        "table_size": "約90×70×41/60/70cm",
+        "weight": 4100,
+        "packed_size": "約70×6.5×45.5cm",
+        "table_capacity": 2
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/3454307/",
+        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html",
+        "fields": {
+          "table_size": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html",
+          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html",
+          "packed_size": "https://ec.coleman.co.jp/category/ACTIVITY/2205816.html"
+        }
+      },
+      "scores": {
+        "fit": 0.93,
+        "beginner": 0.95,
+        "comfort": 0.84,
+        "portability": 0.35,
+        "value": 0.84,
+        "trust": 0.95
+      },
+      "traits": [
+        "easy",
+        "value"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-10T14:50:57.362592+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 48572788536",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/3454307/",
+      "specSummary": "使用約90×70×41/60/70cm / 約4.1kg / 収納約70×6.5×45.5cm。",
+      "identityTerms": [
+        "ナチュラルパズルテーブル",
+        "90",
+        "2205816"
+      ],
+      "price": 8800,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F3454307%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10697876%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/034543/07_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-10T14:50:57.362592+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "partial_error",
@@ -750,8 +750,7 @@
     "table:2205811": "upstream_circuit_open",
     "cooler:2244060": "upstream_circuit_open",
     "cooler:2238145": "upstream_circuit_open",
-    "fire_pit:ST-032RS": "upstream_circuit_open",
-    "mat:2000036153": "seller_page_conditions_unverified"
+    "fire_pit:ST-032RS": "upstream_circuit_open"
   },
-  "updatedAt": "2026-12-09T11:58:36.933818+00:00"
+  "updatedAt": "2026-12-10T14:50:57.362592+00:00"
 }
