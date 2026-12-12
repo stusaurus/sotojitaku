@@ -42,11 +42,16 @@ export function readiness(state,data){const p=plan(state,data),d=desired(state,d
 }
 export function costs(state,data){const p=plan(state,data);const buy=p.filter(g=>g.status==='buy').reduce((s,g)=>s+g.estimate,0),rent=p.filter(g=>g.status==='rent').reduce((s,g)=>s+g.rentalEstimate,0);const limit=state.answers.budget==='comfort'?null:Number(state.answers.budget);return {buy,rent,total:buy+rent,limit,over:limit!==null&&buy+rent>limit};}
 export function adjust(state,data){const s=structuredClone(state);const limit=costs(s,data).limit;if(limit===null)return s;
- const gear=plan(s,data).filter(g=>g.status==='buy'&&g.rental_score>=55).sort((a,b)=>(b.estimate-b.rentalEstimate)-(a.estimate-a.rentalEstimate));
+ const gear=plan(s,data).filter(g=>g.status==='buy'&&g.rental_score>=55&&g.rentalEstimate>0&&g.rentalEstimate<g.estimate&&!s.selectedProducts?.[g.id]).sort((a,b)=>(b.estimate-b.rentalEstimate)-(a.estimate-a.rentalEstimate));
  for(const g of gear){if(!costs(s,data).over)break;s.gear[g.id]='rent';}
- // Safety and desired experiences are never silently removed.
- for(const g of plan(s,data).filter(g=>!g.required&&g.status==='buy').sort((a,b)=>b.estimate-a.estimate)){if(!costs(s,data).over)break;s.gear[g.id]='skip';}
+ // Never automatically defer gear, including first aid or a selected purchase.
  return s;
+}
+// A read-only proposal: rental prices are planning estimates, never actual offers.
+export function budgetProposal(state,data){
+ const before=costs(state,data),proposed=adjust(state,data),after=costs(proposed,data);
+ const changed=plan(state,data).filter(g=>g.status==='buy'&&proposed.gear[g.id]==='rent').map(g=>({id:g.id,label:g.label,quantity:g.quantity,buy:g.estimate,rent:g.rentalEstimate,savings:g.estimate-g.rentalEstimate}));
+ return {before,after,changed,savings:before.total-after.total,remaining:after.limit===null?0:Math.max(0,after.total-after.limit)};
 }
 export function schedule(state,data){const a=state.answers,r=readiness(state,data),p=plan(state,data),recipes=selectedRecipes(state,data);const available=id=>r.unlocked.includes(id);const out=[];
  const push=(time,title,body='',gear=[],image='relax')=>{out.push({time,title,body,gear,image,missing:p.filter(g=>gear.includes(g.id)&&['skip','undecided'].includes(g.status)).map(g=>g.label)});};

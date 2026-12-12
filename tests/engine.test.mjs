@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
-import {DEFAULT,plan,readiness,costs,adjust,schedule,validateStored,gearDecision,purchaseDecisionSummary} from '../engine.js';
+import {DEFAULT,plan,readiness,costs,adjust,budgetProposal,schedule,validateStored,gearDecision,purchaseDecisionSummary} from '../engine.js';
 import {reject,recommend,safeUrl,defaultPreference} from '../products.js';
 const data=Object.fromEntries(['questions','equipment','abilities','recipes','recommendation-rules'].map(k=>[k==='recommendation-rules'?'rules':k,JSON.parse(fs.readFileSync(new URL(`../data/${k}.json`,import.meta.url)))]));
 const state=a=>({version:1,answers:{...structuredClone(DEFAULT),...a},gear:{},recipes:[]});
@@ -164,4 +164,65 @@ test('CAMP page displays decision explanations and avoids unsupported savings to
   assert.match(app,/gearDecision\(g\)\.detail/);
   assert.match(app,/節約額や安全・適合を確認した結果ではありません/);
   assert.match(app,/summary\.counts\.blocked/);
+});
+
+test('explicit zero allocation is over budget, while absent or null allocation stays open',()=>{
+ const p=product(),a=B().answers;
+ for(const [targetBudget,expected] of [[0,'over'],[undefined,'open'],[null,'open'],[-1,'open'],[20000,'within']]){
+  const [r]=recommend([p],'tent',a,data.equipment,data.rules,{targetBudget,quantity:1},now);
+  assert.equal(r.budgetStatus,expected);
+  if(expected==='over')assert.ok(r.matchReasons.includes('必要条件を優先して予算超過を表示'));
+ }
+});
+test('shared units use identical total in budget reason and displayed total',()=>{
+ const p=product();p.spec.persons_per_unit=4;
+ const [r]=recommend([p],'tent',B().answers,data.equipment,data.rules,{quantity:4,targetBudget:20000},now);
+ assert.equal(r.units,1);assert.equal(r.totalPrice,20000);assert.equal(r.budgetStatus,'within');
+ assert.ok(r.matchReasons.includes('この道具の予算目安内'));
+});
+test('lower-price alternative uses verified required total, excludes unsafe and stale offers',()=>{
+ const offer=(id,price,comfort,value)=>{const p=product();p.itemCode='test:'+id;p.family=id;p.itemUrl='https://item.rakuten.co.jp/test/'+id+'/';p.affiliateUrl='https://hb.afl.rakuten.co.jp/hgc/x/?pc='+encodeURIComponent(p.itemUrl);p.evidence.listing=p.itemUrl;p.price=price;p.referencePrice=price;p.scores={fit:.9,beginner:.8,comfort,portability:.8,value,trust:.8};return p;};
+ const top=offer('top',20000,1,.8),cheap=offer('cheap',9000,.1,.1),value=offer('value',15000,.2,1),unsafe=offer('unsafe',1000,1,1),stale=offer('stale',2000,1,1);
+ unsafe.spec.capacity=1;stale.verifiedAt=new Date(now-8*86400000).toISOString();
+ const r=recommend([top,cheap,value,unsafe,stale],'tent',B().answers,data.equipment,data.rules,{quantity:1,preference:'comfort',targetBudget:10000},now);
+ assert.equal(r[0].itemCode,top.itemCode);assert.equal(r[0].budgetStatus,'over');
+ assert.equal(r[1].itemCode,cheap.itemCode);assert.equal(r[1].budgetStatus,'within');assert.equal(r[1].badge,'価格を抑えるなら');
+ assert.ok(r.every(p=>!['unsafe','stale'].includes(p.family)));assert.equal(new Set(r.map(p=>p.family)).size,r.length);
+ const picks=recommend([cheap,value],'tent',B().answers,data.equipment,data.rules,{quantity:1,preference:'balanced',targetBudget:9000},now);
+ assert.ok(picks.slice(1).every(p=>p.badge!=='価格を抑えるなら'||p.totalPrice<picks[0].totalPrice));
+});
+
+test('budget proposal previews purchase-to-rental changes without mutating state or skipping gear',()=>{
+ const s=A();s.recipes=['bbq'];const before=structuredClone(s);
+ const p=budgetProposal(s,data);
+ assert.deepEqual(s,before);assert.ok(p.changed.length>0);
+ assert.ok(p.changed.every(g=>g.savings>0&&g.buy>g.rent&&g.rent>0));
+ assert.equal(p.savings,p.changed.reduce((sum,g)=>sum+g.savings,0));
+ assert.equal(p.after.total,p.before.total-p.savings);
+ const a=adjust(s,data);assert.deepEqual(costs(a,data),p.after);
+ assert.deepEqual(readiness(a,data),readiness(s,data));assert.ok(!Object.values(a.gear).includes('skip'));
+});
+test('impossible budget retains necessary gear and reports remaining shortfall',()=>{
+ const s=B();s.answers.budget='0';s.gear.tent='owned';s.selectedProducts={chair:'selected-chair'};
+ const p=budgetProposal(s,data),a=adjust(s,data);
+ assert.ok(p.remaining>0);assert.equal(p.remaining,p.after.total);
+ assert.equal(a.gear.tent,'owned');assert.equal(plan(a,data).find(g=>g.id==='chair').status,'buy');
+ assert.equal(plan(a,data).find(g=>g.id==='first_aid').status,'buy');
+ assert.ok(!Object.values(a.gear).includes('skip'));
+ assert.deepEqual(readiness(a,data),readiness(s,data));
+});
+test('unlimited and already affordable plans have no rental changes',()=>{
+ for(const budget of ['comfort','999999']){
+  const s=A();s.answers.budget=budget;const p=budgetProposal(s,data);
+  assert.deepEqual(p.changed,[]);assert.equal(p.savings,0);assert.equal(p.remaining,0);
+  assert.deepEqual(adjust(s,data),s);
+ }
+});
+test('budget renderers present a proposal before applying it',()=>{
+ for(const path of ['../app.js','../camp/app.js']){
+ const code=fs.readFileSync(new URL(path,import.meta.url),'utf8');
+ assert.match(code,/budgetProposal\(state,data\)/);assert.match(code,/このレンタル案を適用する/);
+ assert.match(code,/適用するまでは現在の計画は変わりません/);
+ assert.match(code,/必要装備は自動で削りません/);
+ }
 });

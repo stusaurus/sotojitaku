@@ -43,9 +43,12 @@ function prefBonus(p,pref){
  const map={easy:s.beginner*36+s.trust*4,comfort:s.comfort*40+s.fit*4,compact:s.portability*42+s.fit*2,value:s.value*38+s.fit*4,balanced:s.fit*5+s.beginner*3};
  return (map[pref]??map.balanced)+(t.includes(pref)?18:0);
 }
+const hasBudget=n=>Number.isFinite(n)&&n>=0;
+const requiredUnits=(p,quantity)=>Math.max(1,Math.ceil(Math.max(1,quantity||1)/Math.max(1,Number(p.spec?.persons_per_unit)||1)));
+const requiredPrice=(p,quantity)=>p.price*requiredUnits(p,quantity);
 function budgetBonus(p,quantity,targetBudget,pref='balanced'){
- if(!Number.isFinite(targetBudget)||targetBudget<=0)return 0;
- const personsPerUnit=Math.max(1,Number(p.spec?.persons_per_unit)||1),units=Math.max(1,Math.ceil(Math.max(1,quantity||1)/personsPerUnit)),total=p.price*units,ratio=total/targetBudget,penaltyScale={comfort:.25,easy:.7,compact:.75,value:1.25}[pref]||1;
+ if(!hasBudget(targetBudget)||targetBudget===0)return 0;
+ const total=requiredPrice(p,quantity),ratio=total/targetBudget,penaltyScale={comfort:.25,easy:.7,compact:.75,value:1.25}[pref]||1;
  return ratio<=1?8-Math.max(0,ratio-.75)*8:-Math.min(24,(ratio-1)*24)*penaltyScale;
 }
 function popularityBonus(p){
@@ -71,16 +74,16 @@ function reasonParts(p,c,a,pref,quantity,targetBudget){
  parts.push(`${labels[pref]||labels.balanced}を優先`);
  if(a.transport==='no_car')parts.push('車なしの重量条件を通過');
  else if(Number(a.children)>0&&['burner','fire_pit'].includes(c))parts.push('火器は大人が操作し、子どもの動線から離して使用');else if(Number(a.children)>0)parts.push('家族の人数条件を反映');
- if(Number.isFinite(targetBudget)&&targetBudget>0){const total=p.price*Math.max(1,quantity||1);parts.push(total<=targetBudget?'この道具の予算目安内':'必要条件を優先して予算超過を表示');}
+ if(hasBudget(targetBudget)){const total=requiredPrice(p,quantity);parts.push(total<=targetBudget?'この道具の予算目安内':'必要条件を優先して予算超過を表示');}
  return parts;
 }
 function decorate(p,badge,c,a,pref,quantity,targetBudget,score){
- const personsPerUnit=Math.max(1,Number(p.spec?.persons_per_unit)||1),units=Math.max(1,Math.ceil(Math.max(1,quantity||1)/personsPerUnit)),totalPrice=p.price*units,parts=reasonParts(p,c,a,pref,quantity,targetBudget);
- return {...p,badge,units,totalPrice,matchScore:Math.max(0,Math.min(100,Math.round(score))),matchReasons:parts,reason:parts.join('。')+'。',budgetStatus:Number.isFinite(targetBudget)&&targetBudget>0?(totalPrice<=targetBudget?'within':'over'):'open'};
+ const units=requiredUnits(p,quantity),totalPrice=requiredPrice(p,quantity),parts=reasonParts(p,c,a,pref,quantity,targetBudget);
+ return {...p,badge,units,totalPrice,matchScore:Math.max(0,Math.min(100,Math.round(score))),matchReasons:parts,reason:parts.join('。')+'。',budgetStatus:hasBudget(targetBudget)?(totalPrice<=targetBudget?'within':'over'):'open'};
 }
 export function recommend(products,category,a,equipment,rules,options={},now=Date.now()){
  if(typeof options==='number'){now=options;options={};}
- const quantity=Math.max(1,Number(options.quantity)||1),targetBudget=Number(options.targetBudget),pref=options.preference||defaultPreference(category,a);
+ const quantity=Math.max(1,Number(options.quantity)||1),targetBudget=typeof options.targetBudget==='number'?options.targetBudget:NaN,pref=options.preference||defaultPreference(category,a);
  const distinct=new Map();for(const p of products){if(reject(p,category,a,equipment,now))continue;const key=new URL(p.itemUrl).pathname;const previous=distinct.get(key);if(!previous||previous.price>p.price)distinct.set(key,p);}
  const pool=[...distinct.values()],profile=a.transport==='no_car'?'no_car':a.experiences.includes('easy')?'easy_mode':a.budget==='comfort'?'comfort':'default',weights=rules.profiles[profile]||rules.profiles.default;
  const score=p=>baseScore(p,weights)+prefBonus(p,pref)+budgetBonus(p,quantity,targetBudget,pref)+popularityBonus(p);
@@ -96,7 +99,10 @@ export function recommend(products,category,a,equipment,rules,options={},now=Dat
    const sy=kind==='value'?y.scores.value*70+y.scores.fit*30:kind==='comfort'?y.scores.comfort*65+y.scores.fit*35:y.scores.portability*65+y.scores.fit*35;
    return sy-sx;
  })[0];families.add(p.family);return decorate(p,badge,category,a,pref,quantity,targetBudget,score(p));})();
- const a2=alternate('value','価格を抑えるなら');if(a2)result.push(a2);
+ // Compare actual required-quantity prices, not the subjective value score.
+ const cheaper=[...ranked].filter(p=>!families.has(p.family)&&requiredPrice(p,quantity)<result[0].totalPrice).sort((x,y)=>requiredPrice(x,quantity)-requiredPrice(y,quantity)||score(y)-score(x))[0];
+ if(cheaper){families.add(cheaper.family);result.push(decorate(cheaper,'価格を抑えるなら',category,a,pref,quantity,targetBudget,score(cheaper)));}
+ else{const a2=alternate('value','コスパも比較するなら');if(a2)result.push(a2);}
  const a3=alternate(a.transport==='no_car'?'compact':'comfort',a.transport==='no_car'?'軽く運ぶなら':'快適さを上げるなら');if(a3)result.push(a3);
  return result.slice(0,3);
 }
