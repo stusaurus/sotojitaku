@@ -2,64 +2,6 @@
   "version": 1,
   "products": [
     {
-      "category": "hot_sandwich_maker",
-      "itemCode": "sorabostore:10004146",
-      "model": "1709435",
-      "query": "1709435",
-      "family": "hot_sandwich_maker-1709435",
-      "name": "Coleman ホットサンドイッチクッカー 1709435",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4011,
-      "spec": {
-        "heat_source": "direct_flame",
-        "weight": 550
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-        "specification": "https://ec.coleman.co.jp/item/1709435.html",
-        "fields": {
-          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
-          "weight": "https://ec.coleman.co.jp/item/1709435.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.96,
-        "comfort": 0.9,
-        "portability": 0.9,
-        "value": 0.82,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "compact"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-14T14:53:29.398885+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49314471871",
-      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
-      "identityTerms": [
-        "ホットサンド",
-        "クッカー"
-      ],
-      "lookupName": true,
-      "brand": "Coleman",
-      "price": 9344,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-14T14:53:29.398885+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "sleeping_bag",
       "itemCode": "plant-online:10014010",
       "model": "2000034772",
@@ -570,17 +512,75 @@
       ],
       "reviewCount": null,
       "reviewAverage": null,
-      "listingAuditedAt": "2026-12-14T14:53:29.398885+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49314471871",
+      "listingAuditedAt": "2026-12-17T06:35:26.914321+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49993243651",
       "itemUrl": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
       "specSummary": "約0.9kg / 収納約φ32×10cm。火気ルールと消火用品を確認。",
       "identityTerms": [
         "ファイアーディスクソロ"
       ],
-      "price": 5359,
+      "price": 5151,
       "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upfzo.7cx6m64d.g00upfzo.7cx6nddd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanedestore%2Fkaaaf5196875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkanedestore%2Fi%2F10014957%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
       "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kanedestore/cabinet/onesell024/kaaaf5196875_0.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-14T14:53:29.398885+00:00",
+      "verifiedAt": "2026-12-17T06:35:26.914321+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "hot_sandwich_maker",
+      "itemCode": "sorabostore:10004146",
+      "model": "1709435",
+      "query": "1709435",
+      "family": "hot_sandwich_maker-1709435",
+      "name": "Coleman ホットサンドイッチクッカー 1709435",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4011,
+      "spec": {
+        "heat_source": "direct_flame",
+        "weight": 550
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+        "specification": "https://ec.coleman.co.jp/item/1709435.html",
+        "fields": {
+          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
+          "weight": "https://ec.coleman.co.jp/item/1709435.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.96,
+        "comfort": 0.9,
+        "portability": 0.9,
+        "value": 0.82,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "compact"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-17T06:35:26.914321+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49993243651",
+      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
+      "identityTerms": [
+        "ホットサンド",
+        "クッカー"
+      ],
+      "lookupName": true,
+      "brand": "Coleman",
+      "price": 9344,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-17T06:35:26.914321+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
     }
@@ -618,7 +618,7 @@
     "tent:2206748": "upstream_circuit_open",
     "tent:2185613": "upstream_circuit_open",
     "tent:2185614": "upstream_circuit_open",
-    "tent:2000036439": "upstream_circuit_open",
+    "tent:2000036439": "rate_limited",
     "sleeping_bag:2000034777": "upstream_circuit_open",
     "sleeping_bag:2000038771": "upstream_circuit_open",
     "sleeping_bag:2000022267": "upstream_circuit_open",
@@ -635,8 +635,7 @@
     "table:2205811": "upstream_circuit_open",
     "cooler:2244060": "upstream_circuit_open",
     "cooler:2238145": "upstream_circuit_open",
-    "fire_pit:ST-032RS": "upstream_circuit_open",
-    "fire_pit:2000037404": "rate_limited"
+    "fire_pit:ST-032RS": "upstream_circuit_open"
   },
-  "updatedAt": "2026-12-16T11:55:39.650355+00:00"
+  "updatedAt": "2026-12-17T06:35:26.914321+00:00"
 }
