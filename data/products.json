@@ -3,182 +3,6 @@
   "products": [
     {
       "category": "sleeping_bag",
-      "itemCode": "plant-online:10014010",
-      "model": "2000034772",
-      "query": "2000034772",
-      "family": "sleeping_bag-2000034772",
-      "name": "Coleman コージーII/C5 オレンジ 2000034772",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 8204,
-      "spec": {
-        "comfort_temperature": 5,
-        "weight": 2000,
-        "packed_size": "約φ26×42cm"
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/plant-online/p64211/",
-        "specification": "https://ec.coleman.co.jp/item/2000034772.html",
-        "fields": {
-          "comfort_temperature": "https://ec.coleman.co.jp/item/2000034772.html",
-          "weight": "https://ec.coleman.co.jp/item/2000034772.html",
-          "packed_size": "https://ec.coleman.co.jp/item/2000034772.html"
-        }
-      },
-      "scores": {
-        "fit": 0.94,
-        "beginner": 0.94,
-        "comfort": 0.97,
-        "portability": 0.42,
-        "value": 0.72,
-        "trust": 0.95
-      },
-      "traits": [
-        "comfort",
-        "easy"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-14T14:56:08.284997+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49314471871",
-      "itemUrl": "https://item.rakuten.co.jp/plant-online/p64211/",
-      "specSummary": "快適使用温度5℃以上 / 約2.0kg / 収納約φ26×42cm。",
-      "identityTerms": [
-        "コージーII/C5",
-        "2000034772"
-      ],
-      "price": 8204,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ukdzo.7cx6me21.g00ukdzo.7cx6n7b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplant-online%2Fp64211%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fplant-online%2Fi%2F10014010%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/plant-online/cabinet/image3/p64211_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-14T14:56:08.284997+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "table",
-      "itemCode": "naturum-outdoor:10744105",
-      "model": "2238333",
-      "query": "2238333",
-      "family": "table-2238333",
-      "name": "Coleman バタフライテーブルNX/120 2238333",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 19910,
-      "spec": {
-        "table_size": "約120×60×70/60/41cm",
-        "weight": 5000,
-        "packed_size": "約60×60×5.7cm",
-        "table_capacity": 4
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
-        "specification": "https://ec.coleman.co.jp/item/2238333.html",
-        "fields": {
-          "table_size": "https://ec.coleman.co.jp/item/2238333.html",
-          "weight": "https://ec.coleman.co.jp/item/2238333.html",
-          "packed_size": "https://ec.coleman.co.jp/item/2238333.html"
-        }
-      },
-      "scores": {
-        "fit": 0.98,
-        "beginner": 0.98,
-        "comfort": 0.97,
-        "portability": 0.65,
-        "value": 0.72,
-        "trust": 0.97
-      },
-      "traits": [
-        "easy",
-        "comfort"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-15T19:50:18.702983+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49632020663",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
-      "specSummary": "約120×60cm / 約5kg / 収納厚約5.7cm。ワンアクションロックで設営しやすい4人向けテーブル。",
-      "identityTerms": [
-        "バタフライテーブル",
-        "120",
-        "2238333"
-      ],
-      "price": 18390,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F10000078%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10744105%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/100000/78_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-15T19:50:18.702983+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "hot_sandwich_maker",
-      "itemCode": "sorabostore:10004146",
-      "model": "1709435",
-      "query": "1709435",
-      "family": "hot_sandwich_maker-1709435",
-      "name": "Coleman ホットサンドイッチクッカー 1709435",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4011,
-      "spec": {
-        "heat_source": "direct_flame",
-        "weight": 550
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-        "specification": "https://ec.coleman.co.jp/item/1709435.html",
-        "fields": {
-          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
-          "weight": "https://ec.coleman.co.jp/item/1709435.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.96,
-        "comfort": 0.9,
-        "portability": 0.9,
-        "value": 0.82,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "compact"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-17T06:35:26.914321+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49993243651",
-      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
-      "identityTerms": [
-        "ホットサンド",
-        "クッカー"
-      ],
-      "lookupName": true,
-      "brand": "Coleman",
-      "price": 9344,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-17T06:35:26.914321+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "sleeping_bag",
       "itemCode": "naturum-outdoor:10241000",
       "model": "2000034774",
       "query": "2000034774",
@@ -570,28 +394,263 @@
       ],
       "reviewCount": null,
       "reviewAverage": null,
-      "listingAuditedAt": "2026-12-17T06:35:26.914321+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 49993243651",
+      "listingAuditedAt": "2026-12-21T06:17:46.397676+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
       "itemUrl": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
       "specSummary": "約0.9kg / 収納約φ32×10cm。火気ルールと消火用品を確認。",
       "identityTerms": [
         "ファイアーディスクソロ"
       ],
-      "price": 5151,
+      "price": 4882,
       "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upfzo.7cx6m64d.g00upfzo.7cx6nddd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanedestore%2Fkaaaf5196875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkanedestore%2Fi%2F10014957%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
       "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kanedestore/cabinet/onesell024/kaaaf5196875_0.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-17T06:35:26.914321+00:00",
+      "verifiedAt": "2026-12-21T06:17:46.397676+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "hot_sandwich_maker",
+      "itemCode": "sorabostore:10004146",
+      "model": "1709435",
+      "query": "1709435",
+      "family": "hot_sandwich_maker-1709435",
+      "name": "Coleman ホットサンドイッチクッカー 1709435",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4011,
+      "spec": {
+        "heat_source": "direct_flame",
+        "weight": 550
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+        "specification": "https://ec.coleman.co.jp/item/1709435.html",
+        "fields": {
+          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
+          "weight": "https://ec.coleman.co.jp/item/1709435.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.96,
+        "comfort": 0.9,
+        "portability": 0.9,
+        "value": 0.82,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "compact"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-21T06:17:46.397676+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
+      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
+      "identityTerms": [
+        "ホットサンド",
+        "クッカー"
+      ],
+      "lookupName": true,
+      "brand": "Coleman",
+      "price": 9344,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-21T06:17:46.397676+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "table",
+      "itemCode": "naturum-outdoor:10744105",
+      "model": "2238333",
+      "query": "2238333",
+      "family": "table-2238333",
+      "name": "Coleman バタフライテーブルNX/120 2238333",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 19910,
+      "spec": {
+        "table_size": "約120×60×70/60/41cm",
+        "weight": 5000,
+        "packed_size": "約60×60×5.7cm",
+        "table_capacity": 4
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
+        "specification": "https://ec.coleman.co.jp/item/2238333.html",
+        "fields": {
+          "table_size": "https://ec.coleman.co.jp/item/2238333.html",
+          "weight": "https://ec.coleman.co.jp/item/2238333.html",
+          "packed_size": "https://ec.coleman.co.jp/item/2238333.html"
+        }
+      },
+      "scores": {
+        "fit": 0.98,
+        "beginner": 0.98,
+        "comfort": 0.97,
+        "portability": 0.65,
+        "value": 0.72,
+        "trust": 0.97
+      },
+      "traits": [
+        "easy",
+        "comfort"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-21T06:18:32.688605+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
+      "specSummary": "約120×60cm / 約5kg / 収納厚約5.7cm。ワンアクションロックで設営しやすい4人向けテーブル。",
+      "identityTerms": [
+        "バタフライテーブル",
+        "120",
+        "2238333"
+      ],
+      "price": 18390,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F10000078%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10744105%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/100000/78_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-21T06:18:32.688605+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "sleeping_bag",
+      "itemCode": "plant-online:10014010",
+      "model": "2000034772",
+      "query": "2000034772",
+      "family": "sleeping_bag-2000034772",
+      "name": "Coleman コージーII/C5 オレンジ 2000034772",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 8204,
+      "spec": {
+        "comfort_temperature": 5,
+        "weight": 2000,
+        "packed_size": "約φ26×42cm"
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/plant-online/p64211/",
+        "specification": "https://ec.coleman.co.jp/item/2000034772.html",
+        "fields": {
+          "comfort_temperature": "https://ec.coleman.co.jp/item/2000034772.html",
+          "weight": "https://ec.coleman.co.jp/item/2000034772.html",
+          "packed_size": "https://ec.coleman.co.jp/item/2000034772.html"
+        }
+      },
+      "scores": {
+        "fit": 0.94,
+        "beginner": 0.94,
+        "comfort": 0.97,
+        "portability": 0.42,
+        "value": 0.72,
+        "trust": 0.95
+      },
+      "traits": [
+        "comfort",
+        "easy"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-21T06:18:32.688605+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
+      "itemUrl": "https://item.rakuten.co.jp/plant-online/p64211/",
+      "specSummary": "快適使用温度5℃以上 / 約2.0kg / 収納約φ26×42cm。",
+      "identityTerms": [
+        "コージーII/C5",
+        "2000034772"
+      ],
+      "price": 8204,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ukdzo.7cx6me21.g00ukdzo.7cx6n7b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplant-online%2Fp64211%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fplant-online%2Fi%2F10014010%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/plant-online/cabinet/image3/p64211_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-21T06:18:32.688605+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "burner",
+      "itemCode": "passageshop:10012178",
+      "model": "ST-340",
+      "query": "ST-340",
+      "family": "burner-st-340",
+      "name": "SOTO レギュレーターストーブ Range ST-340",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 9790,
+      "spec": {
+        "fuel_type": "CB",
+        "ignition_type": "圧電点火方式",
+        "weight": 360
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/passageshop/10012178/",
+        "specification": "https://shop.shinfuji.co.jp/products/st-340",
+        "fields": {
+          "fuel_type": "https://shop.shinfuji.co.jp/products/st-340",
+          "ignition_type": "https://shop.shinfuji.co.jp/products/st-340",
+          "weight": "https://shop.shinfuji.co.jp/products/st-340"
+        }
+      },
+      "scores": {
+        "fit": 0.96,
+        "beginner": 0.97,
+        "comfort": 0.95,
+        "portability": 0.9,
+        "value": 0.78,
+        "trust": 0.97
+      },
+      "traits": [
+        "easy",
+        "comfort"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-21T06:18:32.688605+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
+      "itemUrl": "https://item.rakuten.co.jp/passageshop/10012178/",
+      "specSummary": "約360g / CB缶 / 圧電点火方式 / 屋外専用。",
+      "identityTerms": [
+        "レギュレーターストーブ",
+        "Range",
+        "ST-340"
+      ],
+      "lookupName": true,
+      "brand": "SOTO",
+      "price": 9790,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r0loo.7cx6md7f.g00r0loo.7cx6n3c8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpassageshop%2F10012178%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpassageshop%2Fi%2F10012178%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/passageshop/cabinet/kihon35/p10012178-rankin.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-21T06:18:32.688605+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "partial_error",
   "failedCategories": [
-    "burner",
     "led_lantern"
   ],
   "failureReasons": {
-    "burner": "exact_item_not_found",
     "led_lantern": "exact_item_not_found"
   },
   "itemFailures": {
@@ -610,7 +669,6 @@
     "table:2000038844": "upstream_circuit_open",
     "mat:2000038137": "upstream_circuit_open",
     "cooler:2238147": "upstream_circuit_open",
-    "burner:ST-340": "exact_item_not_found",
     "burner:ST-350": "exact_item_not_found",
     "mat:1124667": "upstream_circuit_open",
     "tent:2000038429": "exact_item_not_found",
@@ -635,8 +693,7 @@
     "table:2205811": "upstream_circuit_open",
     "cooler:2244060": "upstream_circuit_open",
     "cooler:2238145": "upstream_circuit_open",
-    "fire_pit:ST-032RS": "upstream_circuit_open",
-    "fire_pit:2000037404": "rate_limited"
+    "fire_pit:ST-032RS": "upstream_circuit_open"
   },
-  "updatedAt": "2026-12-20T05:38:27.303202+00:00"
+  "updatedAt": "2026-12-21T06:18:32.688605+00:00"
 }
