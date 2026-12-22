@@ -41,7 +41,7 @@ jobs:
           node-version: '22'
       - name: Verify live HOME, services and affiliate destinations
         env:
-          SOTOJITAKU_BASE: https://stusaurus.github.io/sotojitaku/
+          SOTOJITAKU_BASE: https://choice-kurashi.com/sotojitaku/
         run: node tests/public-http.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -74,7 +74,7 @@ jobs:
           CAMP_BASE=http://127.0.0.1:4173/sotojitaku/ node tests/camp-buy-less-browser.mjs
       - name: Inspect all four published experiences and catalog links
         env:
-          SOTOJITAKU_BASE: https://stusaurus.github.io/sotojitaku/
+          SOTOJITAKU_BASE: https://choice-kurashi.com/sotojitaku/
         run: node tests/public-smoke.cjs
       - name: Save browser proof and JSON results
         uses: actions/upload-artifact@v4

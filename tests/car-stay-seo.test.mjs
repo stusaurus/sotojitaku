@@ -182,7 +182,7 @@ test('N-BOX SEO copy treats Slope as a separate validation path',()=>{
 test('CAR STAY sitemap entries carry the current publish date',()=>{
   const sitemap=read('sitemap.xml');
   for(const line of sitemap.split('\n').filter(line=>line.includes('/car-stay/'))){
-    const expected=line.includes('/car-stay/power/')?'2026-11-03':line.includes('<loc>https://stusaurus.github.io/sotojitaku/car-stay/</loc>')?'2026-10-10':'2026-10-06';
+    const expected=line.includes('/car-stay/power/')?'2026-11-03':line.includes('<loc>https://choice-kurashi.com/sotojitaku/car-stay/</loc>')?'2026-10-10':'2026-10-06';
     assert.ok(line.includes('<lastmod>'+expected+'</lastmod>'));
   }
 });
@@ -287,8 +287,8 @@ test('CAR STAY dedicated sitemap stays exactly in sync with CAR STAY URLs in roo
   const root=read('sitemap.xml');
   const child=read('car-stay/sitemap.xml');
   const urls=xml=>[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
-  const rootCar=urls(root).filter(url=>url.startsWith('https://stusaurus.github.io/sotojitaku/car-stay/'));
+  const rootCar=urls(root).filter(url=>url.startsWith('https://choice-kurashi.com/sotojitaku/car-stay/'));
   const childCar=urls(child);
   assert.deepEqual(childCar,rootCar);
-  assert.ok(childCar.includes('https://stusaurus.github.io/sotojitaku/car-stay/car/freed/7people/'));
+  assert.ok(childCar.includes('https://choice-kurashi.com/sotojitaku/car-stay/car/freed/7people/'));
 });

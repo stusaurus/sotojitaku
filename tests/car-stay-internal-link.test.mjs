@@ -27,7 +27,7 @@ test("CAR STAY vehicle pages labeled CAMP lead to the CAMP page, not SOTOJITAKU 
     const anchors=[...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*CAMP\s*<\/a>/g)];
     assert.equal(anchors.length,1,path+": exactly one CAMP cross-service link");
     const resolved=new URL(anchors[0][1],canonical);
-    assert.equal(resolved.origin,"https://stusaurus.github.io",path);
+    assert.equal(resolved.origin,"https://choice-kurashi.com",path);
     assert.equal(resolved.pathname,"/sotojitaku/camp/",path+": CAMP label must match destination");
     assert.ok(html.includes("<h1"),path+": primary content should remain intact");
   }

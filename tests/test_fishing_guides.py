@@ -15,7 +15,7 @@ class FishingGuideTest(unittest.TestCase):
     def test_all_guides_have_canonical_and_shared_analytics(self):
         for slug in self.slugs:
             html=(self.guide_root/slug/"index.html").read_text()
-            self.assertIn(f"https://stusaurus.github.io/sotojitaku/fishing/guides/{slug}/",html)
+            self.assertIn(f"https://choice-kurashi.com/sotojitaku/fishing/guides/{slug}/",html)
             self.assertIn("guide-analytics.js",html)
 
     def test_guide_hub_has_all_commercial_entries(self):

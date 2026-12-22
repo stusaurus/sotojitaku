@@ -21,7 +21,7 @@ const fs=require('node:fs');
    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom}};
    return {image:{loaded:document.querySelector('.landscape-image img').complete,width:document.querySelector('.landscape-image img').naturalWidth,src:document.querySelector('.landscape-image img').currentSrc},landscape:rect(document.querySelector('.landscape')),worlds:[...document.querySelectorAll('.world')].map(e=>({r:rect(e),copy:rect(e.querySelector('.world-copy')),radius:getComputedStyle(e).borderRadius})),canonical:document.querySelector('[rel=canonical]').href};
   });
-  assert(proof.image.loaded&&proof.image.width>0,'image failed');assert.equal(proof.canonical,'https://stusaurus.github.io/sotojitaku/');
+  assert(proof.image.loaded&&proof.image.width>0,'image failed');assert.equal(proof.canonical,'https://choice-kurashi.com/sotojitaku/');
   assert(proof.image.src.includes(width<=800?'mobile':'desktop'));
   for(let i=0;i<3;i++){let w=proof.worlds[i];assert.equal(w.radius,'0px');assert(w.copy.x>=w.r.x&&w.copy.x+w.copy.w<=w.r.x+w.r.w+1);assert(w.copy.y>=w.r.y&&w.copy.b<=w.r.b+1);if(i>0){let prev=proof.worlds[i-1].r;assert(Math.abs(width<=800?w.r.y-prev.b:w.r.x-(prev.x+prev.w))<.1,'gap at boundary')}}
   await page.screenshot({path:`browser-proof/home/${width}.png`,fullPage:true});

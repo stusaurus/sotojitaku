@@ -5,11 +5,11 @@ import {readFileSync} from "node:fs";
 import {setTimeout as delay} from "node:timers/promises";
 
 const local = JSON.parse(readFileSync(new URL("../fishing/data/audited-products.json",import.meta.url),"utf8"));
-const base = process.env.FISHING_BASE || "https://stusaurus.github.io/sotojitaku/fishing/";
+const base = process.env.FISHING_BASE || "https://choice-kurashi.com/sotojitaku/fishing/";
 const remote = new URL("data/audited-products.json",base);
 
 assert.equal(remote.protocol,"https:","public catalog must be fetched using HTTPS");
-assert.equal(remote.hostname,"stusaurus.github.io","unexpected public origin");
+assert.equal(remote.hostname,"choice-kurashi.com","unexpected public origin");
 
 function validateCatalog(data){
   assert.ok(Array.isArray(data.products)&&data.products.length>0,"empty public merchandise");

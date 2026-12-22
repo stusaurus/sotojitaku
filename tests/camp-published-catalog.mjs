@@ -6,7 +6,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import {setTimeout as sleep} from "node:timers/promises";
 
-const base=new URL(process.env.CAMP_BASE||"https://stusaurus.github.io/sotojitaku/");
+const base=new URL(process.env.CAMP_BASE||"https://choice-kurashi.com/sotojitaku/");
 const files=["data/audited-products.json","data/products.json"];
 const source=Object.fromEntries(files.map(file=>[
   file,JSON.parse(fs.readFileSync(file,"utf8"))

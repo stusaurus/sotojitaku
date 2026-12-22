@@ -6,7 +6,7 @@ import path from "node:path";
 import {setTimeout as sleep} from "node:timers/promises";
 
 const source=JSON.parse(fs.readFileSync("car-stay/data/audited-products.json","utf8"));
-const base=new URL(process.env.CAR_STAY_BASE||"https://stusaurus.github.io/sotojitaku/car-stay/");
+const base=new URL(process.env.CAR_STAY_BASE||"https://choice-kurashi.com/sotojitaku/car-stay/");
 const endpoint=new URL("data/audited-products.json",base);
 endpoint.searchParams.set("release",process.env.GITHUB_SHA?.slice(0,12)||"manual");
 const attempts=8;
