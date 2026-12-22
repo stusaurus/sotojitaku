@@ -76,7 +76,7 @@ class ReleaseWorkflowContractTest(unittest.TestCase):
             "node tests/home-guide-browser.cjs", workflow,
         )
         self.assertIn(
-            "SOTOJITAKU_BASE: https://stusaurus.github.io/sotojitaku/",
+            "SOTOJITAKU_BASE: https://choice-kurashi.com/sotojitaku/",
             workflow,
         )
         smoke = read("tests/public-smoke.cjs")

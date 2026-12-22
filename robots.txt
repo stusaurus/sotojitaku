@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://stusaurus.github.io/sotojitaku/sitemap.xml
+Sitemap: https://choice-kurashi.com/sotojitaku/sitemap.xml
 
 Disallow: /qa.html
-Sitemap: https://stusaurus.github.io/sotojitaku/car-stay/sitemap.xml
+Sitemap: https://choice-kurashi.com/sotojitaku/car-stay/sitemap.xml

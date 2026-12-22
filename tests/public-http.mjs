@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 
-const base = process.env.SOTOJITAKU_BASE || 'https://stusaurus.github.io/sotojitaku/';
+const base = process.env.SOTOJITAKU_BASE || 'https://choice-kurashi.com/sotojitaku/';
 const output = 'browser-proof/public';
 fs.mkdirSync(output, { recursive: true });
 const proof = { checkedAt: new Date().toISOString(), base, checks: [] };

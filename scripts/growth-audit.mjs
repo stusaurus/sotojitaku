@@ -12,7 +12,7 @@ const json=p=>JSON.parse(read(p));
 const errors=[],warnings=[],checks=[],catalogs=[],bias=[];
 const report={checkedAt:new Date().toISOString(),mode:process.argv.includes('--network')?'network':'offline',errors,warnings,checks,catalogs,bias};
 const must=(ok,message)=>{if(!ok)errors.push(message);};
-const base='https://stusaurus.github.io/sotojitaku/';
+const base='https://choice-kurashi.com/sotojitaku/';
 for(const [file,url] of [['index.html',base],['camp/index.html',base+'camp/'],['car-stay/index.html',base+'car-stay/'],['fishing/index.html',base+'fishing/']]){
  const html=read(file);
  must(/<title>[^<]+<\/title>/.test(html),file+': missing title');

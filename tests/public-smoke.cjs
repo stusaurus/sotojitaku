@@ -3,7 +3,7 @@
 const { chromium, request } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const BASE = process.env.SOTOJITAKU_BASE || 'https://stusaurus.github.io/sotojitaku/';
+const BASE = process.env.SOTOJITAKU_BASE || 'https://choice-kurashi.com/sotojitaku/';
 const pages = [
   { id:'home', path:'', ready:'.world[data-service="fishing"]', image:'.landscape-image img' },
   { id:'camp', path:'camp/', ready:'#main [data-start]', image:'.home-hero .scene-image' },

@@ -13,7 +13,7 @@ class FishingUiTest(unittest.TestCase):
         cls.gear=json.loads((ROOT/"fishing/data/gear.json").read_text())
 
     def test_canonical_and_ga_are_present(self):
-        self.assertIn('https://stusaurus.github.io/sotojitaku/fishing/', self.index)
+        self.assertIn('https://choice-kurashi.com/sotojitaku/fishing/', self.index)
         self.assertIn('G-6STQ5HXRDH', self.index)
 
     def test_approved_generated_hero_is_used(self):

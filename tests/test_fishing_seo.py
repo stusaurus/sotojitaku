@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-SITE_ROOT="https://stusaurus.github.io/sotojitaku/"
+SITE_ROOT="https://choice-kurashi.com/sotojitaku/"
 
 def expected_url(path: Path) -> str:
     rel=path.relative_to(ROOT).as_posix()

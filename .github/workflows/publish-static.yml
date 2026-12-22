@@ -80,10 +80,17 @@ jobs:
           mkdir public
           cp home.css index.html qa.html app.js engine.js products.js style.css robots.txt sitemap.xml googlef35e71acece62b67.html .nojekyll public/
           cp -r assets data guides camp car-stay fishing public/
+      - name: Build the moved-page copy for the former address
+        if: steps.release_head.outputs.publish == 'true'
+        run: >-
+          python scripts/build_moved_stubs.py --site public --out moved
+          --old https://stusaurus.github.io/sotojitaku/
+          --new https://choice-kurashi.com/sotojitaku/
+          --name "SOTOJITAKU"
       - uses: actions/upload-pages-artifact@v3
         if: steps.release_head.outputs.publish == 'true'
         with:
-          path: public
+          path: moved
       # A product update can land while the Pages artifact is uploading.
       # Recheck immediately before deploy; concurrency cancels older runs
       # when the newer push schedules its own release.
@@ -91,14 +98,31 @@ jobs:
         id: release_head_final
         if: steps.release_head.outputs.publish == 'true'
         run: python scripts/check_release_head.py
-      - name: Publish complete site
+      # The real site lives at https://choice-kurashi.com/sotojitaku/.
+      # Deploy it first; the former address gets moved pages only after this
+      # succeeds, so it never points at a missing new page.
+      - name: Deploy verified site to the new address (Cloudflare)
+        if: steps.release_head_final.outputs.publish == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set; refusing to publish."
+            exit 1
+          fi
+          rm -rf cf-dist && mkdir -p cf-dist
+          cp -R public cf-dist/sotojitaku
+          npx --yes wrangler@4 deploy --config cloudflare/wrangler.jsonc
+      - name: Publish moved pages to the former address
         if: steps.release_head_final.outputs.publish == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Verify published HOME editorial links and their destinations
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          HOME_BASE: https://stusaurus.github.io/sotojitaku/
+          HOME_BASE: https://choice-kurashi.com/sotojitaku/
         run: node tests/home-guide-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -109,33 +133,33 @@ jobs:
       - name: Verify published CAMP audit and seller catalogs exactly match verified main
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          CAMP_BASE: https://stusaurus.github.io/sotojitaku/
+          CAMP_BASE: https://choice-kurashi.com/sotojitaku/
         run: node tests/camp-published-catalog.mjs
       - name: Verify published CAR STAY catalog exactly matches verified main
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          CAR_STAY_BASE: https://stusaurus.github.io/sotojitaku/car-stay/
+          CAR_STAY_BASE: https://choice-kurashi.com/sotojitaku/car-stay/
         run: node tests/car-stay-published-catalog.mjs
       - name: Verify published FISHING catalog exactly matches verified main
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          FISHING_BASE: https://stusaurus.github.io/sotojitaku/fishing/
+          FISHING_BASE: https://choice-kurashi.com/sotojitaku/fishing/
         run: node tests/fishing-published-catalog.mjs
       - name: Verify published FISHING desktop and mobile purchase journeys
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          FISHING_BASE: https://stusaurus.github.io/sotojitaku/fishing/
+          FISHING_BASE: https://choice-kurashi.com/sotojitaku/fishing/
           FISHING_WIDTHS: '320,390,1440'
         run: node tests/fishing-browser.mjs
       - name: Verify published CAR STAY desktop and mobile journeys
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          CAR_STAY_BASE: https://stusaurus.github.io/sotojitaku/car-stay/
+          CAR_STAY_BASE: https://choice-kurashi.com/sotojitaku/car-stay/
         run: node tests/car-stay-browser.mjs
       - name: Verify published CAR STAY power calculator at three screen widths
         if: steps.release_head_final.outputs.publish == 'true'
         env:
-          CAR_STAY_POWER_BASE: https://stusaurus.github.io/sotojitaku/car-stay/power/
+          CAR_STAY_POWER_BASE: https://choice-kurashi.com/sotojitaku/car-stay/power/
         run: node tests/car-stay-power-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()

@@ -47,7 +47,7 @@ test("Power landing page has one indexable canonical and a direct Builder handof
   const parent=read("car-stay/index.html");
   const hub=read("car-stay/car/index.html");
   const sitemap=read("sitemap.xml");
-  const target="https://stusaurus.github.io/sotojitaku/car-stay/power/";
+  const target="https://choice-kurashi.com/sotojitaku/car-stay/power/";
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
   assert.ok(html.includes(`rel="canonical" href="${target}"`));
   assert.ok(sitemap.includes(`<loc>${target}</loc><lastmod>2026-11-03</lastmod>`));

@@ -2,7 +2,7 @@
 
 はじめてのキャンプを、あなた仕立てに。
 
-Static, mobile-first camping experience planner. GitHub Pages serves repository root, with no build dependency. Production: https://stusaurus.github.io/sotojitaku/
+Static, mobile-first camping experience planner. GitHub Pages serves repository root, with no build dependency. Production: https://choice-kurashi.com/sotojitaku/
 
 ## Local development
 

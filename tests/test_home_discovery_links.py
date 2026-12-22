@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://stusaurus.github.io/sotojitaku/"
+BASE = "https://choice-kurashi.com/sotojitaku/"
 TARGETS = {
     "guides/": "キャンプ初心者の準備ガイド",
     "guides/gear/": "キャンプに必要なもの",
