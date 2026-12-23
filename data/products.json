@@ -2,121 +2,6 @@
   "version": 1,
   "products": [
     {
-      "category": "fire_pit",
-      "itemCode": "kanedestore:10014957",
-      "model": "2000037404",
-      "query": "2000037404",
-      "family": "fire_pit-2000037404",
-      "name": "Coleman ファイアーディスクソロ 2000037404",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4869,
-      "spec": {
-        "weight": 900,
-        "packed_size": "約φ32×10cm",
-        "capacity": 1
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
-        "specification": "https://ec.coleman.co.jp/item/2000037404.html",
-        "fields": {
-          "weight": "https://ec.coleman.co.jp/item/2000037404.html",
-          "packed_size": "https://ec.coleman.co.jp/item/2000037404.html"
-        }
-      },
-      "scores": {
-        "fit": 0.93,
-        "beginner": 0.97,
-        "comfort": 0.76,
-        "portability": 0.98,
-        "value": 0.94,
-        "trust": 0.95
-      },
-      "traits": [
-        "compact",
-        "easy",
-        "value"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-21T06:17:46.397676+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
-      "itemUrl": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
-      "specSummary": "約0.9kg / 収納約φ32×10cm。火気ルールと消火用品を確認。",
-      "identityTerms": [
-        "ファイアーディスクソロ"
-      ],
-      "price": 4882,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upfzo.7cx6m64d.g00upfzo.7cx6nddd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanedestore%2Fkaaaf5196875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkanedestore%2Fi%2F10014957%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kanedestore/cabinet/onesell024/kaaaf5196875_0.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-21T06:17:46.397676+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "hot_sandwich_maker",
-      "itemCode": "sorabostore:10004146",
-      "model": "1709435",
-      "query": "1709435",
-      "family": "hot_sandwich_maker-1709435",
-      "name": "Coleman ホットサンドイッチクッカー 1709435",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4011,
-      "spec": {
-        "heat_source": "direct_flame",
-        "weight": 550
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-        "specification": "https://ec.coleman.co.jp/item/1709435.html",
-        "fields": {
-          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
-          "weight": "https://ec.coleman.co.jp/item/1709435.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.96,
-        "comfort": 0.9,
-        "portability": 0.9,
-        "value": 0.82,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "compact"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-21T06:17:46.397676+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 50741725810",
-      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
-      "identityTerms": [
-        "ホットサンド",
-        "クッカー"
-      ],
-      "lookupName": true,
-      "brand": "Coleman",
-      "price": 9344,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-21T06:17:46.397676+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "table",
       "itemCode": "naturum-outdoor:10744105",
       "model": "2238333",
@@ -644,6 +529,179 @@
       "verifiedAt": "2026-12-22T07:01:16.455201+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "fire_pit",
+      "itemCode": "kanedestore:10014957",
+      "model": "2000037404",
+      "query": "2000037404",
+      "family": "fire_pit-2000037404",
+      "name": "Coleman ファイアーディスクソロ 2000037404",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4869,
+      "spec": {
+        "weight": 900,
+        "packed_size": "約φ32×10cm",
+        "capacity": 1
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
+        "specification": "https://ec.coleman.co.jp/item/2000037404.html",
+        "fields": {
+          "weight": "https://ec.coleman.co.jp/item/2000037404.html",
+          "packed_size": "https://ec.coleman.co.jp/item/2000037404.html"
+        }
+      },
+      "scores": {
+        "fit": 0.93,
+        "beginner": 0.97,
+        "comfort": 0.76,
+        "portability": 0.98,
+        "value": 0.94,
+        "trust": 0.95
+      },
+      "traits": [
+        "compact",
+        "easy",
+        "value"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-23T06:31:35.865173+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51266606902",
+      "itemUrl": "https://item.rakuten.co.jp/kanedestore/kaaaf5196875/",
+      "specSummary": "約0.9kg / 収納約φ32×10cm。火気ルールと消火用品を確認。",
+      "identityTerms": [
+        "ファイアーディスクソロ"
+      ],
+      "price": 5359,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00upfzo.7cx6m64d.g00upfzo.7cx6nddd/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkanedestore%2Fkaaaf5196875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkanedestore%2Fi%2F10014957%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kanedestore/cabinet/onesell024/kaaaf5196875_0.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-23T06:31:35.865173+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "hot_sandwich_maker",
+      "itemCode": "sorabostore:10004146",
+      "model": "1709435",
+      "query": "1709435",
+      "family": "hot_sandwich_maker-1709435",
+      "name": "Coleman ホットサンドイッチクッカー 1709435",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4011,
+      "spec": {
+        "heat_source": "direct_flame",
+        "weight": 550
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+        "specification": "https://ec.coleman.co.jp/item/1709435.html",
+        "fields": {
+          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
+          "weight": "https://ec.coleman.co.jp/item/1709435.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.96,
+        "comfort": 0.9,
+        "portability": 0.9,
+        "value": 0.82,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "compact"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-23T06:31:35.865173+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51266606902",
+      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
+      "identityTerms": [
+        "ホットサンド",
+        "クッカー"
+      ],
+      "lookupName": true,
+      "brand": "Coleman",
+      "price": 3789,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-23T06:31:35.865173+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "tent",
+      "itemCode": "goose:10002974",
+      "model": "2000036439",
+      "query": "2000036439",
+      "family": "tent-2000036439",
+      "name": "Coleman パーティーキャビン/3025 2000036439",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 32800,
+      "spec": {
+        "capacity": 5,
+        "weight": 16500,
+        "packed_size": "約24×21×100cm"
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/goose/0535-007008/",
+        "specification": "https://www.coleman.co.jp/customersupport/howtomovie/%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%93%E3%83%B3-3025/",
+        "fields": {
+          "capacity": "https://www.coleman.co.jp/customersupport/howtomovie/%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%93%E3%83%B3-3025/",
+          "weight": "https://www.coleman.co.jp/customersupport/howtomovie/%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%93%E3%83%B3-3025/",
+          "packed_size": "https://www.coleman.co.jp/customersupport/howtomovie/%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%93%E3%83%B3-3025/"
+        }
+      },
+      "scores": {
+        "fit": 0.93,
+        "beginner": 1,
+        "comfort": 0.92,
+        "portability": 0.08,
+        "value": 0.88,
+        "trust": 0.93
+      },
+      "traits": [
+        "easy"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-23T06:32:12.488760+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51266606902",
+      "itemUrl": "https://item.rakuten.co.jp/goose/0535-007008/",
+      "specSummary": "定員4〜5人 / 約16.5kg / 収納約24×21×100cm。広げるだけの簡単組立を重視したロッジ型。",
+      "identityTerms": [
+        "パーティーキャビン",
+        "3025",
+        "2000036439"
+      ],
+      "price": 32800,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00td38o.7cx6mb55.g00td38o.7cx6na8e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgoose%2F0535-007008%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgoose%2Fi%2F10002974%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/goose/cabinet/07497217/08948924/imgrc0099313169.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-23T06:32:12.488760+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "partial_error",
@@ -676,7 +734,6 @@
     "tent:2206748": "upstream_circuit_open",
     "tent:2185613": "upstream_circuit_open",
     "tent:2185614": "exact_item_not_found",
-    "tent:2000036439": "rate_limited",
     "sleeping_bag:2000034777": "upstream_circuit_open",
     "sleeping_bag:2000038771": "upstream_circuit_open",
     "sleeping_bag:2000022267": "upstream_circuit_open",
@@ -695,5 +752,5 @@
     "cooler:2238145": "upstream_circuit_open",
     "fire_pit:ST-032RS": "upstream_circuit_open"
   },
-  "updatedAt": "2026-12-22T07:01:16.455201+00:00"
+  "updatedAt": "2026-12-23T06:32:12.488760+00:00"
 }
