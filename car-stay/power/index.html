@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>車中泊の電気毛布に必要なポータブル電源は何Wh？無料容量計算｜SOTOJITAKU</title>
-<meta name="description" content="電気毛布の消費電力W・使用時間・枚数と手持ちの電源容量Whから、必要Whと定格出力Wを無料で計算。買い替え前の不足確認、変換損失、低温やけどの注意点も解説。">
+<meta name="description" content="50Wの電気毛布を寝る前に2時間使うなら、300Whのポータブル電源で2枚まで足りる計算です。容量別の早見表と、W数・時間・枚数から必要Whと定格出力を出せる無料計算。">
 <link rel="canonical" href="https://choice-kurashi.com/sotojitaku/car-stay/power/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="車中泊の電気毛布・ポータブル電源必要容量を計算｜SOTOJITAKU">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#10202a">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/brand/brand-header.css?v=integration-20261010">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=20261226">
 <script src="../../assets/analytics-context.js?v=b3ba61be0f9a"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6STQ5HXRDH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6STQ5HXRDH',{site_id:'sotojitaku_car_stay',service_id:'car_stay',operator_test:window.SOTOJITAKU_ANALYTICS?.operatorTest?'1':'0',send_page_view:true});</script>
@@ -34,17 +34,20 @@
       <p class="kicker">CAR STAY / POWER PLANNER</p>
       <h1>車中泊の電気毛布、<br><em>ポータブル電源は何Wh必要？</em></h1>
       <p class="intro">「500Whで足りる？」「家にある電源は使える？」を、あなたの機器の<strong>W・時間・枚数</strong>から計算。定格出力も一緒に確認します。</p>
-      <p class="disclaimer">この計算は容量検討用です。睡眠中の電気毛布の使用を推奨するものではありません。NITEは低温やけど防止のため、就寝中はスイッチを切るよう注意喚起しています。</p>
+      <p class="disclaimer">この計算は容量検討用です。睡眠中の電気毛布の使用を推奨するものではありません。NITEは低温やけど防止のため、就寝中はスイッチを切るよう注意喚起しています。早見表の長い時間は、容量を比べるための計算です。</p>
     </div>
-    <aside class="hero-summary" aria-label="容量計算の基本">
-      <span class="hero-summary-label">必要容量の概算</span>
-      <strong>W × 時間 × 枚数 <span>÷ 0.8</span></strong>
-      <p>蓄電池の公称容量すべてを取り出せるわけではないため、利用できる容量を<strong>80%</strong>と仮定した計算です。実機の効率を保証する数字ではありません。</p>
-    </aside>
+    <section class="hero-summary" aria-labelledby="answer-heading">
+      <h2 id="answer-heading">寝る前の2時間なら、300Whで足ります</h2>
+      <p class="answer-lead">50Wの電気毛布なら、2枚まで足りる計算です。</p>
+      <table class="answer-table"><thead><tr><th scope="col">電源の容量</th><th scope="col">1枚</th><th scope="col">2枚同時</th></tr></thead><tbody><tr data-size="300"><th scope="row">300Wh</th><td data-hours="4.5">約4.5時間</td><td data-hours="2">約2時間</td></tr><tr data-size="500"><th scope="row">500Wh</th><td data-hours="8">約8時間</td><td data-hours="4">約4時間</td></tr><tr data-size="1000"><th scope="row">1,000Wh</th><td data-hours="16">約16時間</td><td data-hours="8">約8時間</td></tr></tbody></table>
+      <p>使える時間 ＝ 容量 × 0.8 ÷ 電気毛布のW数の合計。容量の80%を使えると仮定した目安です。</p>
+      <p>電源の定格出力も、1枚なら50W以上、2枚なら100W以上が必要です。</p>
+      <p class="answer-jumps"><a class="answer-jump" href="#calculator-heading">自分の毛布のW数で計算する ↓</a><a class="answer-jump" href="#powerProducts">足りる電源を見る ↓</a></p>
+    </section>
   </div>
 </div>
 <section class="calculator-wrap" aria-labelledby="calculator-heading">
- <div class="section-heading"><p class="kicker">01 / INPUT</p><h2 id="calculator-heading">手持ちの条件で計算する</h2><p>製品の定格ラベルを確認してください。入力値はこの端末上で計算し、商品購入には進みません。</p></div>
+ <div class="section-heading"><p class="kicker">01 / INPUT</p><h2 id="calculator-heading">手持ちの条件で計算する</h2><p>製品の定格ラベルを確認してください。入力値はこの端末上で計算し、外部に送りません。</p></div>
  <form id="powerForm" novalidate>
    <div class="form-grid">
      <label class="field"><span>電気毛布1枚の消費電力 <b>W</b></span><input id="watts" name="watts" type="number" inputmode="decimal" min="1" max="300" step="1" value="50" required><small>例：50W。定格値で計算すると保守的な目安になります。</small></label>
@@ -62,6 +65,9 @@
    <p id="powerEquation" class="equation"></p>
    <p id="ownedAssessment" class="assessment" role="status"></p>
    <p class="fine-print">実際の電源の利用効率・気温・残量・製品の出力端子・定格出力を確認してください。「Whを満たす」は安全な車中泊や連続使用の保証ではありません。</p>
+ </div>
+ <div id="powerProducts" class="offers" hidden></div>
+ <div class="diagnosis-wrap">
    <a class="diagnosis-link" href="../?from=power-calculator&amp;entry=blanket-power">車種・気温・寝具まで含めて車中泊の準備を診断する <span aria-hidden="true">→</span></a>
  </div>
  <p id="powerError" class="error" role="alert" hidden></p>
@@ -88,11 +94,11 @@
    <li><a href="https://www.jackery.jp/blogs/outdoor/how-many-hours-can-you-use-electric-blanket-while-camping" rel="noopener noreferrer">Jackery公式：電気毛布の消費電力・ポータブル電源の使用時間</a></li>
    <li><a href="https://www.nite.go.jp/jiko/chuikanki/mailmagazin/2025fy/vol493_260127.html" rel="noopener noreferrer">NITE（製品評価技術基盤機構）：電気毛布の低温やけど・コード事故の注意喚起</a></li>
  </ul>
- <p class="fine-print">調査日：2026年11月3日。商品価格・販売可否のランキングではありません。掲載商品を推薦する場合は、別途、販売先・在庫・適合を確認します。</p>
+ <p class="fine-print">調査日：2026年11月3日。商品は、販売ページと価格を7日以内に確認できたものだけを表示します。</p>
 </section>
 <section class="next-step"><p class="kicker">SOTOJITAKU / NEXT</p><h2>容量が分かったら、<br>クルマ全体の準備を。</h2><p>電源だけ整っても、寒さや寝床・目隠しが足りない場合があります。車種・人数・気温・手持ち品から必要な準備を整理します。</p><a href="../?from=power-calculator&amp;entry=blanket-power">無料の車中泊診断を始める →</a></section>
 </main>
-<footer><a href="../../">SOTOJITAKU</a><nav><a href="../">車中泊診断</a><a href="../car/">車種別</a><a href="../../camp/">CAMP</a><a href="../../fishing/">FISHING</a></nav><small>PR：当サイトの診断先にはアフィリエイト広告が含まれることがあります。この計算ページは商品購入リンクを掲載していません。</small></footer>
-<script type="module" src="./app.js"></script>
+<footer><a href="../../">SOTOJITAKU</a><nav><a href="../">車中泊診断</a><a href="../car/">車種別</a><a href="../../camp/">CAMP</a><a href="../../fishing/">FISHING</a></nav><small>PR：このページの商品リンクは楽天アフィリエイト広告です。購入されると当サイトに報酬が入ることがあります。</small></footer>
+<script type="module" src="./app.js?v=20261226"></script>
 </body>
 </html>
