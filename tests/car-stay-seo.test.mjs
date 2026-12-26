@@ -150,6 +150,16 @@ test('high-intent SEO pages share the verified-product renderer',()=>{
   assert.match(js,/LIVE AUDITED PICKS/);
 });
 
+test('only shade pages place verified products right after the answer',()=>{
+  const js=read('car-stay/seo.js');
+  assert.match(js,/ctx\.intent_slug==="shade"\?document\.querySelector\("\.lead-card"\):null/);
+  assert.match(js,/else anchor\.parentNode\.insertBefore\(section,anchor\)/);
+  for(const slug of slugs){
+    const p=read('car-stay/car/'+slug+'/shade/index.html');
+    assert.ok(p.indexOf('class="lead-card"')>0&&p.indexOf('class="lead-card"')<p.indexOf('class="builder-box"'),slug);
+  }
+});
+
 test('current live catalog is safe for direct SEO purchase cards',()=>{
   const data=JSON.parse(read('car-stay/data/audited-products.json'));
   for(const p of data.products||[]){
