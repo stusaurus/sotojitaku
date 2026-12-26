@@ -211,7 +211,10 @@ async function renderVerifiedProducts(){
     const section=document.createElement("section");
     section.className="section seo-products";
     section.innerHTML="<div class='seo-products-head'><div><p class='seo-products-kicker'>LIVE AUDITED PICKS</p><h2>いま確認できる適合候補</h2><p><span class='seo-pr'>PR</span> 無料対策を試したあと、それでも必要なら。販売・価格・楽天リンクを7日以内に監査できた初泊向け商品だけです。</p></div><span class='seo-products-count' data-product-count>—</span></div>"+(needPicker?"<div class='seo-fit-picker'><b>あなたの仕様を選ぶ</b><p>仕様が合う商品だけに絞ります。選択内容はBuilderにも引き継ぎます。</p><div class='seo-fit-options'>"+options.map(o=>"<button type='button' data-seo-fit='"+html(o.key)+"'>"+html(o.label)+"</button>").join("")+"</div></div>":"")+"<div class='seo-product-grid' data-product-grid></div><p class='seo-products-note'>※楽天アフィリエイトを利用しています。ここは購入意図が高い検索向けの短縮導線です。人数・身長・寝床・気温まで合わせる最終判定は下のBuilderで行います。</p>";
-    anchor.parentNode.insertBefore(section,anchor);
+    // Shade readers have already decided they need cover, so the fitting products follow the answer.
+    const lead=ctx.intent_slug==="shade"?document.querySelector(".lead-card"):null;
+    if(lead)lead.after(section);
+    else anchor.parentNode.insertBefore(section,anchor);
 
     const grid=section.querySelector("[data-product-grid]");
     const count=section.querySelector("[data-product-count]");
