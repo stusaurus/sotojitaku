@@ -51,7 +51,35 @@ try{
     assert.equal(await page.locator("#powerError").isHidden(),true);
 
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"horizontal overflow "+width);
-    assert.equal(await page.locator('a[href^="https://hb.afl.rakuten.co.jp/"]').count(),0,"no fabricated offers");
+    // Offers follow the live audited catalog, so an empty catalog is allowed; a wrong offer is not.
+    await page.waitForFunction(()=>document.getElementById("powerProducts").dataset.state);
+    const offers=page.locator("#powerProducts [data-product]");
+    const fits=async(wh,w)=>{for(const el of await offers.all()){
+      assert.ok(Number(await el.getAttribute("data-wh"))>=wh);assert.ok(Number(await el.getAttribute("data-w"))>=w);
+      assert.match(await el.getAttribute("href"),/^https:\/\/hb\.afl\.rakuten\.co\.jp\//);
+      assert.match(await el.getAttribute("rel"),/sponsored/);}};
+    await fits(138,55);
+    const shown=await offers.count();
+    if(process.env.CAR_STAY_POWER_REQUIRE_OFFERS)assert.ok(shown>0,"offers expected");
+    if(shown){
+      assert.match(await page.locator("#powerProducts").innerText(),/PR/);
+      await page.evaluate(()=>document.addEventListener("click",e=>{if(e.target.closest("[data-product]"))e.preventDefault()}));
+      await offers.first().click();
+      const clicks=await page.evaluate(()=>window.dataLayer.filter(a=>a[0]==="event"&&a[1]==="affiliate_click").map(a=>a[2]));
+      assert.equal(clicks.length,1);assert.equal(clicks[0].operator_test,"1");assert.equal(clicks[0].conversion_source,"car_stay_power");
+      assert.ok(!("required_wh" in clicks[0]));
+    }
+    await page.locator("#ownedWh").fill("512");await page.locator("#ownedOutput").fill("500");
+    await page.locator("#powerForm button[type=submit]").click();
+    assert.equal(await offers.count(),0,"nothing to buy when owned gear is enough");
+    assert.match(await page.locator("#powerProducts").innerText(),/買い足しは不要/);
+    await page.locator("#ownedWh").fill("");await page.locator("#ownedOutput").fill("");
+    await page.locator("#watts").fill("300");await page.locator("#hours").fill("24");await page.locator("#count").selectOption("4");
+    await page.locator("#powerForm button[type=submit]").click();
+    assert.equal(await offers.count(),0);
+    assert.match(await page.locator("#powerProducts").innerText(),/確認できていません/);
+    await page.locator("#watts").fill("50");await page.locator("#hours").fill("2");await page.locator("#count").selectOption("1");
+    await page.locator("#powerForm button[type=submit]").click();
     assert.equal(await page.locator('a[href^="../?from=power-calculator"]').count(),2);
     const qaEvents=await page.evaluate(()=>window.dataLayer.filter(args=>args[0]==="event"&&args[1]==="car_stay_power_calculation"));
     assert.ok(qaEvents.length>0);
