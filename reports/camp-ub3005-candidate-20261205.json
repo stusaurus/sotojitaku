@@ -1,0 +1,21 @@
+{
+  "type": "research_only_new_model",
+  "model": "UB-3005",
+  "date": "2026-12-05",
+  "manufacturer": "https://www.captainstag.net/products/UB-3005.html",
+  "spec": {
+    "length": 188,
+    "width": 58,
+    "weight": 900,
+    "thickness_cm": 2.5,
+    "packed_size": "12×59cm",
+    "jan": "4560464230536"
+  },
+  "referencePrice": 6380,
+  "sellerCandidates": [
+    "https://item.rakuten.co.jp/naturum/2411631/",
+    "https://item.rakuten.co.jp/11store/pal-ub3005--/"
+  ],
+  "notes": "Manufacturer specification checked; seller pages surfaced by public search, stock and total price not yet confirmed. Do not classify cold-weather use based on thickness alone.",
+  "verifiedForPublication": false
+}

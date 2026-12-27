@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "research_only",
+  "model": "UB-3005",
+  "previousRun": 47523629128,
+  "previousArtifact": 15933963740,
+  "result": "both candidates failed undifferentiated API checks; actual causes unknown",
+  "next": "one bounded diagnostic run, max two exact requests; no catalog writes; retire temporary push trigger afterwards",
+  "verificationGates": "unchanged",
+  "verifiedForPublication": false
+}

@@ -1,0 +1,19 @@
+{
+  "type": "research_only_closed",
+  "model": "UB-3005",
+  "run": 47525934811,
+  "artifact": 15934669856,
+  "testsPassed": 7,
+  "outcomes": [
+    {
+      "seller": "kaola",
+      "status": "exact_item_not_found"
+    },
+    {
+      "seller": "barg-k",
+      "status": "postage_inclusion_unverified"
+    }
+  ],
+  "decision": "Retire automatic live probes; four distinct merchants failed publication gates. No catalog changes. Next evaluate alternate lightweight model with manufacturer weight and seasonal evidence.",
+  "verifiedForPublication": false
+}
