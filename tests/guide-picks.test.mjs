@@ -12,13 +12,20 @@ test('camp guide picks reuse the diagnosis gate and hide stale products',()=>{
  }
  assert.equal(picksHtml(CAMP_PICKS.tent,[]),'');
 });
+// A fixed, in-memory tent: the live catalog may legitimately list no tent on a given day.
+function tentFixture(now){
+ const itemUrl='https://item.rakuten.co.jp/test-fixture/test-tent/',source='https://example.com/spec';
+ return {category:'tent',itemCode:'test-fixture:1',family:'test-tent',name:'TEST テント',audited:true,bodyConfirmed:true,condition:'new',fixedVariant:true,available:true,quantityPerListing:1,priceAudit:true,referencePrice:30000,price:30000,
+  spec:{capacity:4,weight:9000,packed_size:'70cm'},evidence:{listing:itemUrl,specification:source,fields:{capacity:source,weight:source,packed_size:source}},
+  scores:{fit:.9,beginner:.9,comfort:.9,portability:.5,value:.8,trust:.9},itemUrl,affiliateUrl:'https://hb.afl.rakuten.co.jp/hgc/test/?pc='+encodeURIComponent(itemUrl),image:'https://thumbnail.image.rakuten.co.jp/test.jpg',verifiedAt:new Date(now-3600000).toISOString()};
+}
 test('unsuitable tents and unaudited products are never picked',()=>{
- const now=newest(camp),tent=camp.find(p=>p.category==='tent');
- const fresh={...tent,verifiedAt:new Date(now).toISOString()};
- assert.equal(campPicks([fresh],equipment,'tent',now).length,1);
- assert.equal(campPicks([{...fresh,spec:{...fresh.spec,capacity:2}}],equipment,'tent',now).length,0);
- assert.equal(campPicks([{...fresh,audited:false}],equipment,'tent',now).length,0);
- assert.equal(campPicks([{...fresh,affiliateUrl:'https://example.com/'}],equipment,'tent',now).length,0);
+ const now=Date.parse('2026-12-28T00:00:00Z'),fresh=tentFixture(now),pick=p=>campPicks([p],equipment,'tent',now).length;
+ assert.equal(pick(fresh),1);
+ assert.equal(pick({...fresh,spec:{...fresh.spec,capacity:2}}),0);
+ assert.equal(pick({...fresh,audited:false}),0);
+ assert.equal(pick({...fresh,affiliateUrl:'https://example.com/'}),0);
+ assert.equal(pick({...fresh,verifiedAt:new Date(now-8*86400000).toISOString()}),0);
 });
 test('fishing picks stay with the method, adult size and freshness',()=>{
  const now=newest(fishing);
