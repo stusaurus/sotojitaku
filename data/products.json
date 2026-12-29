@@ -184,65 +184,6 @@
       "verificationMode": "sales_page_and_official_item_api"
     },
     {
-      "category": "mat",
-      "itemCode": "cross-one:10020252",
-      "model": "2000036153",
-      "query": "2000036153",
-      "family": "mat-2000036153",
-      "name": "Coleman キャンパーインフレーターマットハイピーク/シングル 2000036153",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 15238,
-      "spec": {
-        "length": 198,
-        "width": 68,
-        "weight": 2700
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-        "fields": {
-          "length": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "width": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
-          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.95,
-        "comfort": 0.98,
-        "portability": 0.3,
-        "value": 0.7,
-        "trust": 0.96
-      },
-      "traits": [
-        "comfort",
-        "easy"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-27T06:32:15.835343+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52069286472",
-      "itemUrl": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
-      "specSummary": "約198×68cm / 約2.7kg。",
-      "identityTerms": [
-        "キャンパーインフレーターマットハイピーク",
-        "シングル",
-        "2000036153"
-      ],
-      "price": 15238,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u2doo.7cx6m858.g00u2doo.7cx6ne19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcross-one%2Fcsbf936d818e%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcross-one%2Fi%2F10020252%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-27T06:32:15.835343+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "sleeping_bag",
       "itemCode": "plant-online:10014010",
       "model": "2000034772",
@@ -297,64 +238,6 @@
       "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00ukdzo.7cx6me21.g00ukdzo.7cx6n7b7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplant-online%2Fp64211%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fplant-online%2Fi%2F10014010%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
       "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/plant-online/cabinet/image3/p64211_1.jpg?_ex=128x128",
       "verifiedAt": "2026-12-27T06:33:10.585135+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "sleeping_bag",
-      "itemCode": "naturum-outdoor:10241000",
-      "model": "2000034774",
-      "query": "2000034774",
-      "family": "coleman-2000034774",
-      "name": "コールマン Coleman シュラフ パフォーマーIII/C5 オレンジ 2000034774",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 6380,
-      "spec": {
-        "comfort_temperature": 5,
-        "weight": 1400,
-        "packed_size": "φ24×41cm"
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
-        "specification": "https://ec.coleman.co.jp/category/240/2000034774.html",
-        "fields": {
-          "comfort_temperature": "https://ec.coleman.co.jp/category/240/2000034774.html",
-          "weight": "https://ec.coleman.co.jp/category/240/2000034774.html",
-          "packed_size": "https://ec.coleman.co.jp/category/240/2000034774.html"
-        }
-      },
-      "scores": {
-        "fit": 0.9,
-        "beginner": 0.85,
-        "comfort": 0.85,
-        "portability": 0.55,
-        "value": 0.8,
-        "trust": 0.9
-      },
-      "listingAuditedAt": "2026-12-26T06:38:07.869031+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51910237529",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
-      "specSummary": "快適使用温度5℃以上 / 約1.4kg / 収納φ24×41cm。現地の最低気温を必ず確認。",
-      "identityTerms": [
-        "パフォーマーIII/C5",
-        "2000034774"
-      ],
-      "traits": [
-        "value",
-        "easy"
-      ],
-      "price": 5490,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F2941537%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10241000%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/029415/37_1.jpg?_ex=128x128",
-      "reviewCount": null,
-      "reviewAverage": null,
-      "verifiedAt": "2026-12-26T06:38:07.869031+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
     },
@@ -649,64 +532,6 @@
       "verificationMode": "sales_page_and_official_item_api"
     },
     {
-      "category": "hot_sandwich_maker",
-      "itemCode": "sorabostore:10004146",
-      "model": "1709435",
-      "query": "1709435",
-      "family": "hot_sandwich_maker-1709435",
-      "name": "Coleman ホットサンドイッチクッカー 1709435",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 4011,
-      "spec": {
-        "heat_source": "direct_flame",
-        "weight": 550
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-        "specification": "https://ec.coleman.co.jp/item/1709435.html",
-        "fields": {
-          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
-          "weight": "https://ec.coleman.co.jp/item/1709435.html"
-        }
-      },
-      "scores": {
-        "fit": 0.95,
-        "beginner": 0.96,
-        "comfort": 0.9,
-        "portability": 0.9,
-        "value": 0.82,
-        "trust": 0.96
-      },
-      "traits": [
-        "easy",
-        "compact"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-25T06:56:45.040085+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51743328828",
-      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
-      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
-      "identityTerms": [
-        "ホットサンド",
-        "クッカー"
-      ],
-      "lookupName": true,
-      "brand": "Coleman",
-      "price": 3778,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-25T06:56:45.040085+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "tent",
       "itemCode": "goose:10002974",
       "model": "2000036439",
@@ -763,6 +588,181 @@
       "verifiedAt": "2026-12-28T07:24:50.774875+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "sleeping_bag",
+      "itemCode": "naturum-outdoor:10241000",
+      "model": "2000034774",
+      "query": "2000034774",
+      "family": "coleman-2000034774",
+      "name": "コールマン Coleman シュラフ パフォーマーIII/C5 オレンジ 2000034774",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 6380,
+      "spec": {
+        "comfort_temperature": 5,
+        "weight": 1400,
+        "packed_size": "φ24×41cm"
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
+        "specification": "https://ec.coleman.co.jp/category/240/2000034774.html",
+        "fields": {
+          "comfort_temperature": "https://ec.coleman.co.jp/category/240/2000034774.html",
+          "weight": "https://ec.coleman.co.jp/category/240/2000034774.html",
+          "packed_size": "https://ec.coleman.co.jp/category/240/2000034774.html"
+        }
+      },
+      "scores": {
+        "fit": 0.9,
+        "beginner": 0.85,
+        "comfort": 0.85,
+        "portability": 0.55,
+        "value": 0.8,
+        "trust": 0.9
+      },
+      "listingAuditedAt": "2026-12-29T07:39:32.980014+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52474597775",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
+      "specSummary": "快適使用温度5℃以上 / 約1.4kg / 収納φ24×41cm。現地の最低気温を必ず確認。",
+      "identityTerms": [
+        "パフォーマーIII/C5",
+        "2000034774"
+      ],
+      "traits": [
+        "value",
+        "easy"
+      ],
+      "price": 5490,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F2941537%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10241000%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/029415/37_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-12-29T07:39:32.980014+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "mat",
+      "itemCode": "cross-one:10020252",
+      "model": "2000036153",
+      "query": "2000036153",
+      "family": "mat-2000036153",
+      "name": "Coleman キャンパーインフレーターマットハイピーク/シングル 2000036153",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 15238,
+      "spec": {
+        "length": 198,
+        "width": 68,
+        "weight": 2700
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
+        "specification": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
+        "fields": {
+          "length": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
+          "width": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html",
+          "weight": "https://ec.coleman.co.jp/category/ACTIVITY/2000036153.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.95,
+        "comfort": 0.98,
+        "portability": 0.3,
+        "value": 0.7,
+        "trust": 0.96
+      },
+      "traits": [
+        "comfort",
+        "easy"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-27T06:32:15.835343+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52069286472",
+      "itemUrl": "https://item.rakuten.co.jp/cross-one/csbf936d818e/",
+      "specSummary": "約198×68cm / 約2.7kg。",
+      "identityTerms": [
+        "キャンパーインフレーターマットハイピーク",
+        "シングル",
+        "2000036153"
+      ],
+      "price": 15238,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00u2doo.7cx6m858.g00u2doo.7cx6ne19/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcross-one%2Fcsbf936d818e%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcross-one%2Fi%2F10020252%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cross-one/cabinet/onesell007/csbf936d818e.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-27T06:32:15.835343+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "hot_sandwich_maker",
+      "itemCode": "sorabostore:10004146",
+      "model": "1709435",
+      "query": "1709435",
+      "family": "hot_sandwich_maker-1709435",
+      "name": "Coleman ホットサンドイッチクッカー 1709435",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 4011,
+      "spec": {
+        "heat_source": "direct_flame",
+        "weight": 550
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+        "specification": "https://ec.coleman.co.jp/item/1709435.html",
+        "fields": {
+          "heat_source": "https://ec.coleman.co.jp/item/1709435.html",
+          "weight": "https://ec.coleman.co.jp/item/1709435.html"
+        }
+      },
+      "scores": {
+        "fit": 0.95,
+        "beginner": 0.96,
+        "comfort": 0.9,
+        "portability": 0.9,
+        "value": 0.82,
+        "trust": 0.96
+      },
+      "traits": [
+        "easy",
+        "compact"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-25T06:56:45.040085+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51743328828",
+      "itemUrl": "https://item.rakuten.co.jp/sorabostore/b004iwr4ve/",
+      "specSummary": "約550g / 直火対応。使用するバーナーの安定性も確認。",
+      "identityTerms": [
+        "ホットサンド",
+        "クッカー"
+      ],
+      "lookupName": true,
+      "brand": "Coleman",
+      "price": 3778,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00und4o.7cx6m6e6.g00und4o.7cx6nb57/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsorabostore%2Fb004iwr4ve%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsorabostore%2Fi%2F10004146%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/sorabostore/cabinet/onesell067/b004iwr4ve.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-25T06:56:45.040085+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "ok",
@@ -807,8 +807,8 @@
     "cooler:2244060": "upstream_circuit_open",
     "cooler:2238145": "upstream_circuit_open",
     "fire_pit:ST-032RS": "upstream_circuit_open",
-    "hot_sandwich_maker:1709435": "seller_page_conditions_unverified",
-    "sleeping_bag:2000034774": "seller_page_conditions_unverified"
+    "hot_sandwich_maker:1709435": "rate_limited",
+    "mat:2000036153": "seller_page_conditions_unverified"
   },
-  "updatedAt": "2026-12-28T07:24:50.774875+00:00"
+  "updatedAt": "2026-12-29T07:39:32.980014+00:00"
 }
