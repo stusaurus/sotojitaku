@@ -2,127 +2,6 @@
   "version": 1,
   "products": [
     {
-      "category": "burner",
-      "itemCode": "passageshop:10012178",
-      "model": "ST-340",
-      "query": "ST-340",
-      "family": "burner-st-340",
-      "name": "SOTO レギュレーターストーブ Range ST-340",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 9790,
-      "spec": {
-        "fuel_type": "CB",
-        "ignition_type": "圧電点火方式",
-        "weight": 360
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/passageshop/10012178/",
-        "specification": "https://shop.shinfuji.co.jp/products/st-340",
-        "fields": {
-          "fuel_type": "https://shop.shinfuji.co.jp/products/st-340",
-          "ignition_type": "https://shop.shinfuji.co.jp/products/st-340",
-          "weight": "https://shop.shinfuji.co.jp/products/st-340"
-        }
-      },
-      "scores": {
-        "fit": 0.96,
-        "beginner": 0.97,
-        "comfort": 0.95,
-        "portability": 0.9,
-        "value": 0.78,
-        "trust": 0.97
-      },
-      "traits": [
-        "easy",
-        "comfort"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-26T06:40:04.552940+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51910237529",
-      "itemUrl": "https://item.rakuten.co.jp/passageshop/10012178/",
-      "specSummary": "約360g / CB缶 / 圧電点火方式 / 屋外専用。",
-      "identityTerms": [
-        "レギュレーターストーブ",
-        "Range",
-        "ST-340"
-      ],
-      "lookupName": true,
-      "brand": "SOTO",
-      "price": 9790,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r0loo.7cx6md7f.g00r0loo.7cx6n3c8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpassageshop%2F10012178%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpassageshop%2Fi%2F10012178%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/passageshop/cabinet/kihon35/p10012178-rankin.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-26T06:40:04.552940+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "table",
-      "itemCode": "naturum-outdoor:10744105",
-      "model": "2238333",
-      "query": "2238333",
-      "family": "table-2238333",
-      "name": "Coleman バタフライテーブルNX/120 2238333",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 19910,
-      "spec": {
-        "table_size": "約120×60×70/60/41cm",
-        "weight": 5000,
-        "packed_size": "約60×60×5.7cm",
-        "table_capacity": 4
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
-        "specification": "https://ec.coleman.co.jp/item/2238333.html",
-        "fields": {
-          "table_size": "https://ec.coleman.co.jp/item/2238333.html",
-          "weight": "https://ec.coleman.co.jp/item/2238333.html",
-          "packed_size": "https://ec.coleman.co.jp/item/2238333.html"
-        }
-      },
-      "scores": {
-        "fit": 0.98,
-        "beginner": 0.98,
-        "comfort": 0.97,
-        "portability": 0.65,
-        "value": 0.72,
-        "trust": 0.97
-      },
-      "traits": [
-        "easy",
-        "comfort"
-      ],
-      "reviewCount": null,
-      "reviewAverage": null,
-      "listingAuditedAt": "2026-12-26T06:40:04.552940+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 51910237529",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
-      "specSummary": "約120×60cm / 約5kg / 収納厚約5.7cm。ワンアクションロックで設営しやすい4人向けテーブル。",
-      "identityTerms": [
-        "バタフライテーブル",
-        "120",
-        "2238333"
-      ],
-      "price": 18099,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F10000078%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10744105%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/100000/78_1.jpg?_ex=128x128",
-      "verifiedAt": "2026-12-26T06:40:04.552940+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
       "category": "sleeping_bag",
       "itemCode": "plant-online:10014010",
       "model": "2000034772",
@@ -235,64 +114,6 @@
       "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00td38o.7cx6mb55.g00td38o.7cx6na8e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fgoose%2F0535-007008%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fgoose%2Fi%2F10002974%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
       "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/goose/cabinet/07497217/08948924/imgrc0099313169.jpg?_ex=128x128",
       "verifiedAt": "2026-12-28T07:24:50.774875+00:00",
-      "shipping": "included",
-      "verificationMode": "sales_page_and_official_item_api"
-    },
-    {
-      "category": "sleeping_bag",
-      "itemCode": "naturum-outdoor:10241000",
-      "model": "2000034774",
-      "query": "2000034774",
-      "family": "coleman-2000034774",
-      "name": "コールマン Coleman シュラフ パフォーマーIII/C5 オレンジ 2000034774",
-      "audited": true,
-      "bodyConfirmed": true,
-      "condition": "new",
-      "fixedVariant": true,
-      "available": true,
-      "quantityPerListing": 1,
-      "priceAudit": true,
-      "referencePrice": 6380,
-      "spec": {
-        "comfort_temperature": 5,
-        "weight": 1400,
-        "packed_size": "φ24×41cm"
-      },
-      "evidence": {
-        "listing": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
-        "specification": "https://ec.coleman.co.jp/category/240/2000034774.html",
-        "fields": {
-          "comfort_temperature": "https://ec.coleman.co.jp/category/240/2000034774.html",
-          "weight": "https://ec.coleman.co.jp/category/240/2000034774.html",
-          "packed_size": "https://ec.coleman.co.jp/category/240/2000034774.html"
-        }
-      },
-      "scores": {
-        "fit": 0.9,
-        "beginner": 0.85,
-        "comfort": 0.85,
-        "portability": 0.55,
-        "value": 0.8,
-        "trust": 0.9
-      },
-      "listingAuditedAt": "2026-12-29T07:39:32.980014+00:00",
-      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52474597775",
-      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
-      "specSummary": "快適使用温度5℃以上 / 約1.4kg / 収納φ24×41cm。現地の最低気温を必ず確認。",
-      "identityTerms": [
-        "パフォーマーIII/C5",
-        "2000034774"
-      ],
-      "traits": [
-        "value",
-        "easy"
-      ],
-      "price": 5490,
-      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F2941537%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10241000%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
-      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/029415/37_1.jpg?_ex=128x128",
-      "reviewCount": null,
-      "reviewAverage": null,
-      "verifiedAt": "2026-12-29T07:39:32.980014+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
     },
@@ -763,6 +584,185 @@
       "verifiedAt": "2026-12-30T07:17:01.776034+00:00",
       "shipping": "included",
       "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "sleeping_bag",
+      "itemCode": "naturum-outdoor:10241000",
+      "model": "2000034774",
+      "query": "2000034774",
+      "family": "coleman-2000034774",
+      "name": "コールマン Coleman シュラフ パフォーマーIII/C5 オレンジ 2000034774",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 6380,
+      "spec": {
+        "comfort_temperature": 5,
+        "weight": 1400,
+        "packed_size": "φ24×41cm"
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
+        "specification": "https://ec.coleman.co.jp/category/240/2000034774.html",
+        "fields": {
+          "comfort_temperature": "https://ec.coleman.co.jp/category/240/2000034774.html",
+          "weight": "https://ec.coleman.co.jp/category/240/2000034774.html",
+          "packed_size": "https://ec.coleman.co.jp/category/240/2000034774.html"
+        }
+      },
+      "scores": {
+        "fit": 0.9,
+        "beginner": 0.85,
+        "comfort": 0.85,
+        "portability": 0.55,
+        "value": 0.8,
+        "trust": 0.9
+      },
+      "listingAuditedAt": "2026-12-31T07:19:20.742516+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52922448473",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/2941537/",
+      "specSummary": "快適使用温度5℃以上 / 約1.4kg / 収納φ24×41cm。現地の最低気温を必ず確認。",
+      "identityTerms": [
+        "パフォーマーIII/C5",
+        "2000034774"
+      ],
+      "traits": [
+        "value",
+        "easy"
+      ],
+      "price": 5490,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F2941537%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10241000%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/029415/37_1.jpg?_ex=128x128",
+      "reviewCount": null,
+      "reviewAverage": null,
+      "verifiedAt": "2026-12-31T07:19:20.742516+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "burner",
+      "itemCode": "passageshop:10012178",
+      "model": "ST-340",
+      "query": "ST-340",
+      "family": "burner-st-340",
+      "name": "SOTO レギュレーターストーブ Range ST-340",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 9790,
+      "spec": {
+        "fuel_type": "CB",
+        "ignition_type": "圧電点火方式",
+        "weight": 360
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/passageshop/10012178/",
+        "specification": "https://shop.shinfuji.co.jp/products/st-340",
+        "fields": {
+          "fuel_type": "https://shop.shinfuji.co.jp/products/st-340",
+          "ignition_type": "https://shop.shinfuji.co.jp/products/st-340",
+          "weight": "https://shop.shinfuji.co.jp/products/st-340"
+        }
+      },
+      "scores": {
+        "fit": 0.96,
+        "beginner": 0.97,
+        "comfort": 0.95,
+        "portability": 0.9,
+        "value": 0.78,
+        "trust": 0.97
+      },
+      "traits": [
+        "easy",
+        "comfort"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-31T07:19:43.356510+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52922448473",
+      "itemUrl": "https://item.rakuten.co.jp/passageshop/10012178/",
+      "specSummary": "約360g / CB缶 / 圧電点火方式 / 屋外専用。",
+      "identityTerms": [
+        "レギュレーターストーブ",
+        "Range",
+        "ST-340"
+      ],
+      "lookupName": true,
+      "brand": "SOTO",
+      "price": 9790,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00r0loo.7cx6md7f.g00r0loo.7cx6n3c8/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpassageshop%2F10012178%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpassageshop%2Fi%2F10012178%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/passageshop/cabinet/kihon35/p10012178-rankin.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-31T07:19:43.356510+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
+    },
+    {
+      "category": "table",
+      "itemCode": "naturum-outdoor:10744105",
+      "model": "2238333",
+      "query": "2238333",
+      "family": "table-2238333",
+      "name": "Coleman バタフライテーブルNX/120 2238333",
+      "audited": true,
+      "bodyConfirmed": true,
+      "condition": "new",
+      "fixedVariant": true,
+      "available": true,
+      "quantityPerListing": 1,
+      "priceAudit": true,
+      "referencePrice": 19910,
+      "spec": {
+        "table_size": "約120×60×70/60/41cm",
+        "weight": 5000,
+        "packed_size": "約60×60×5.7cm",
+        "table_capacity": 4
+      },
+      "evidence": {
+        "listing": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
+        "specification": "https://ec.coleman.co.jp/item/2238333.html",
+        "fields": {
+          "table_size": "https://ec.coleman.co.jp/item/2238333.html",
+          "weight": "https://ec.coleman.co.jp/item/2238333.html",
+          "packed_size": "https://ec.coleman.co.jp/item/2238333.html"
+        }
+      },
+      "scores": {
+        "fit": 0.98,
+        "beginner": 0.98,
+        "comfort": 0.97,
+        "portability": 0.65,
+        "value": 0.72,
+        "trust": 0.97
+      },
+      "traits": [
+        "easy",
+        "comfort"
+      ],
+      "reviewCount": null,
+      "reviewAverage": null,
+      "listingAuditedAt": "2026-12-31T07:19:43.356510+00:00",
+      "listingAudit": "Verified by the original merchant's fixed SKU, inventory and price plus exact official Rakuten Item API; GitHub Actions run 52922448473",
+      "itemUrl": "https://item.rakuten.co.jp/naturum-outdoor/10000078/",
+      "specSummary": "約120×60cm / 約5kg / 収納厚約5.7cm。ワンアクションロックで設営しやすい4人向けテーブル。",
+      "identityTerms": [
+        "バタフライテーブル",
+        "120",
+        "2238333"
+      ],
+      "price": 18099,
+      "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/g00tabvo.7cx6m2ba.g00tabvo.7cx6nd14/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fnaturum-outdoor%2F10000078%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fnaturum-outdoor%2Fi%2F10744105%2F&rafcid=wsc_i_is_3fdd6218-dff7-43fd-8f3a-b4d75c514e43",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/naturum-outdoor/cabinet/goods/100000/78_1.jpg?_ex=128x128",
+      "verifiedAt": "2026-12-31T07:19:43.356510+00:00",
+      "shipping": "included",
+      "verificationMode": "sales_page_and_official_item_api"
     }
   ],
   "status": "ok",
@@ -808,5 +808,5 @@
     "cooler:2238145": "upstream_circuit_open",
     "fire_pit:ST-032RS": "upstream_circuit_open"
   },
-  "updatedAt": "2026-12-30T07:17:01.776034+00:00"
+  "updatedAt": "2026-12-31T07:19:43.356510+00:00"
 }
